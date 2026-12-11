@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under a Red Sun · Art by Prafulla Pathak</title>
+<meta name="description" content="Under a Red Sun: selected drawings and paintings by Prafulla Pathak on India's ancient cities, gods and temple towns.">
+<link rel="canonical" href="https://prafullapathak.com/art">
+<meta property="og:title" content="Under a Red Sun · Art by Prafulla Pathak">
+<meta property="og:description" content="Selected drawings and paintings on India's ancient cities, gods and temple towns.">
+<meta property="og:url" content="https://prafullapathak.com/art">
+<meta property="og:image" content="https://prafullapathak.com/art/work-3.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23100E0D'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23D9483B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&family=Hind:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100E0D;--bg2:#181514;--text:#ECE7E1;--muted:#9F968D;--line:rgba(236,231,225,.13);
+--sun:#D9483B;--sun2:#B8322A;--ochre:#E2A24C;
+--blue:#B9CBE6;--sage:#BFD6C4;--lilac:#CFC6EC;--peach:#F2C9B8;
+--d:"Fraunces","Tiro Devanagari Hindi",Georgia,serif;--c:"Cormorant Garamond","Tiro Devanagari Hindi",Georgia,serif;--dv:"Tiro Devanagari Hindi","Noto Serif Devanagari",serif;--f:"Hanken Grotesk","Hind",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
+::selection{background:var(--sun);color:#fff}
+.top.solid{background:rgba(16,14,13,.74)}
+@media(max-width:760px){.top.solid{background:rgba(16,14,13,.95)!important}}
+.nav{background:rgba(16,14,13,.55)}
+.top .nav .pill{background:linear-gradient(120deg,var(--sun),#E0703F 55%,var(--ochre));box-shadow:0 4px 18px rgba(217,72,59,.3)}
+.top .nav a.hl{color:#fff}
+.mono{background:rgba(16,14,13,.85)}
+.top .mono::before{background:conic-gradient(from var(--a),var(--sun),var(--ochre),#F3D9B0,var(--sun2),var(--sun))}
+
+/* HERO */
+.hero{position:relative;height:min(46svh,420px);min-height:340px;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;padding:90px 20px 10px}
+.sunw{position:absolute;left:50%;top:58%;width:min(46vw,260px);aspect-ratio:1;transform:translate(-50%,-54%);z-index:-1}
+.sun{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#E2533F,var(--sun) 50%,var(--sun2));box-shadow:0 0 90px rgba(217,72,59,.22);animation:rise 2.2s cubic-bezier(.16,.84,.24,1) both}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.hz{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:-1;background:linear-gradient(to bottom,rgba(16,14,13,0),var(--bg) 60%)}
+.hin{position:relative;max-width:640px}
+.eyebrow{margin:0 0 14px;font:500 12px/1 var(--f);letter-spacing:.24em;text-transform:uppercase;color:#F6E3D6}
+h1{margin:0;font:500 clamp(40px,5vw,64px)/.95 var(--c);letter-spacing:-.01em;color:#FBF6F0;text-shadow:0 2px 30px rgba(16,14,13,.35)}
+h1 i{font-style:italic;font-weight:400}
+.note{margin:16px auto 0;font:italic 400 clamp(18px,1.6vw,21px)/1.45 var(--c);color:#E4DCD3}
+.hint{margin-top:18px;font:500 11.5px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hint b{display:inline-block;font-weight:400;color:var(--ochre);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+
+/* HALL: scroll down, walk sideways */
+.hall{position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.disc{position:absolute;top:13%;left:0;width:min(30vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#E2533F,var(--sun) 50%,var(--sun2));opacity:.1;filter:blur(2px);transform:translateX(var(--dx,60vw));pointer-events:none}
+.track{display:flex;align-items:center;gap:clamp(90px,10vw,180px);will-change:transform;padding-top:40px;width:max-content}
+.pnl{flex:none;display:flex;align-items:center;gap:clamp(28px,3vw,48px);opacity:.25;transform:scale(.9);filter:grayscale(.7);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s}
+.pnl.on{opacity:1;transform:none;filter:none}
+.frame{display:block;cursor:zoom-in;perspective:1200px;padding:11px}
+.tilt{display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transform-style:preserve-3d}
+.frame img{display:block;width:min(54vw,calc(min(60vh,620px) * var(--ar)));height:auto;padding:clamp(10px,1.4vw,18px);background:#F3F0EB;border-radius:1px;
+ box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 2px 6px rgba(0,0,0,.18),0 0 0 9px #2A2521,0 0 0 10px #3B342E,0 0 0 11px rgba(0,0,0,.6),0 40px 70px -26px rgba(0,0,0,.95)}
+.label{width:300px;transition:opacity .6s .1s,transform .6s .1s}
+.pnl:not(.on) .label{opacity:0;transform:translateX(-12px)}
+.dv{margin:0 0 6px;font:400 21px/1.3 var(--dv);color:var(--ochre)}
+.label h2{margin:0 0 12px;font:500 clamp(30px,2.6vw,38px)/1 var(--c)}
+.desc{margin:0;font:italic 400 19px/1.45 var(--c);color:#DCD3CA}
+/* the rail along the floor */
+.floor{position:absolute;left:50%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);width:min(560px,70vw);height:24px}
+.floor::before,.floor i{content:"";position:absolute;left:0;top:50%;height:1px;background:rgba(236,231,225,.2);width:100%}
+.floor i{background:var(--sun);width:calc(var(--p,0) * 100%);height:2px;margin-top:-.5px}
+.ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+.ticks button{position:relative;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid rgba(236,231,225,.45);transition:background .4s,border-color .4s,transform .4s}
+.ticks button.on{background:var(--sun);border-color:var(--sun);transform:scale(1.35)}
+.ticks span{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font:italic 400 15px/1 var(--c);opacity:0;transition:opacity .3s;pointer-events:none}
+.ticks button:hover span,.ticks button:focus-visible span{opacity:1}
+
+.colo{text-align:center;padding:60px 20px 70px}
+.seal{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#FBF1E6}
+.seal .sig{width:30px;height:auto;margin-left:3px}
+.colo small{font-size:13px;color:var(--muted)}
+
+/* phones and narrow screens: one work after another, top to bottom */
+@media(max-width:860px){
+ .hero{height:auto;min-height:0;padding:100px 20px 20px}
+ .hint{display:none}
+ .stick{position:relative;height:auto;overflow:visible}
+ .disc,.floor,.dots{display:none!important}
+ .track{width:auto;flex-direction:column;align-items:stretch;gap:56px;padding:20px 20px 10px;transform:none!important}
+ .pnl{flex-direction:column;align-items:center;gap:18px;opacity:1;transform:none;filter:none;text-align:center}
+ .pnl:not(.on) .label{opacity:1;transform:none}
+ .frame{display:flex;justify-content:center;width:100%;padding:11px}
+ .frame img{width:auto;max-width:100%;max-height:72vh;padding:10px}
+ .label{width:auto;max-width:34em}
+ .label h2{font-size:30px;margin-bottom:8px}
+ .js .pnl{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+ .js .pnl.seen{opacity:1;transform:none}
+}
+.dots{display:none;justify-content:center;gap:8px;margin:4px 0 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(236,231,225,.3);transition:background .3s,transform .3s}
+.dots i.on{background:var(--sun);transform:scale(1.3)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(12,10,9,.96);display:none;align-items:center;justify-content:center;padding:60px 80px}
+.lb.on{display:flex;animation:lbf .4s ease both}
+@keyframes lbf{from{opacity:0}to{opacity:1}}
+.lbf{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100vh - 180px);min-height:0}
+.lbf figcaption{text-align:center;font:italic 400 24px/1.2 var(--c)}
+.lbf figcaption b{display:block;font:400 18px/1.4 var(--dv);color:var(--ochre);margin-bottom:2px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);font-size:19px;background:rgba(16,14,13,.6);transition:background .3s,color .3s}
+.lb button:hover{background:var(--sun);border-color:var(--sun);color:#fff}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;transform:translateY(-50%)}.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:600px){.lb{padding:70px 12px 80px}.lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes turn{to{--a:360deg}}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+.top.solid{background:rgba(20,25,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(237,240,244,.1)}
+.top .in{max-width:1280px;margin:0 auto;padding:12px clamp(16px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
+.brand{justify-self:start;display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+.mono{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(23,29,37,.85);color:var(--text);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mono .sig{width:23px;height:auto;margin:0 0 1px 2px;display:block}
+.mono::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a),var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 10s linear infinite}
+.brand:hover .mono{transform:rotate(-12deg) scale(1.06)}
+.wm{font:400 21px/1.05 var(--d);font-variation-settings:"opsz" 144;letter-spacing:-.01em}
+.wm small{display:block;font:400 12.5px/1.3 var(--f);letter-spacing:.02em;color:#B6BEC9;margin-top:3px}
+.nav{position:relative;display:flex;gap:2px;background:rgba(16,20,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(237,240,244,.2);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.nav a{position:relative;z-index:1;font:500 15.5px/1 var(--f);text-decoration:none;padding:11px 17px;border-radius:40px;white-space:nowrap;color:#E4E9EF;transition:color .3s}
+.nav a:hover{color:var(--text)}
+.nav a.hl{color:#171D25}
+.nav .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:40px;background:linear-gradient(120deg,var(--blue),var(--lilac) 60%,var(--peach));opacity:0;transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s;box-shadow:0 4px 18px rgba(207,198,236,.25)}
+.ctl{justify-self:end;display:flex;align-items:center;gap:8px}
+.lamp{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid rgba(237,240,244,.14);background:rgba(16,20,24,.45);display:grid;place-items:center;color:var(--text);overflow:visible}
+.lamp svg{width:22px;height:22px;overflow:visible}
+.lamp .cord{transform-origin:12px 0;transition:transform .2s}
+.lamp:hover .cord{animation:sway 1.2s ease-in-out}
+.lamp.pull .cord{animation:pull .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sway{25%{transform:rotate(14deg)}60%{transform:rotate(-9deg)}100%{transform:none}}
+@keyframes pull{40%{transform:translateY(4px)}100%{transform:none}}
+.lamp .glow{opacity:0;transition:opacity .4s}
+html.light .lamp .glow{opacity:1}
+.lamp .tip{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font:400 12px/1 var(--f);color:var(--muted);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.lamp:hover .tip,.lamp:focus-visible .tip{opacity:1;transform:none}
+/* light mode: the whole page flips; pictures flip back */
+html.light{filter:invert(1) hue-rotate(180deg);background:#fff}
+html.light img,html.light .keep,html.light video,html.light .fig,html.light .feat .art,html.light .post-row .pv,html.light .bth{filter:invert(1) hue-rotate(180deg)}
+html.light .fig img{filter:none}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:760px){
+ .top.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,25,32,.95)}
+ .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:10px 8px}
+ .wm{display:none}
+ .mono{width:40px;height:40px}.mono .sig{width:22px}
+ .nav{justify-self:stretch;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding:4px;gap:0}
+ .nav::-webkit-scrollbar{display:none}
+ .nav .pill{top:4px;bottom:4px}
+ .nav a{flex:1 0 auto;text-align:center;padding:12px 4px;font-size:13px;font-weight:650;color:#F1F4F8;letter-spacing:-.005em}
+ .nav{background:rgba(16,20,24,.88);border-color:rgba(237,240,244,.28)}
+ .lamp{width:40px;height:40px}.lamp svg{width:20px;height:20px}
+ .lamp .tip{display:none}
+}
+@media(max-width:380px){.nav a{padding:12px 3px;font-size:12px}.mono,.lamp{width:36px;height:36px}}
+}
+/* each section has its own colour in the sliding highlight */
+.nav .pill{transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s,background .45s,box-shadow .45s}
+.nav .pill[data-c=home]{background:linear-gradient(120deg,#B9CBE6,#CFC6EC 60%,#F2C9B8)!important;box-shadow:0 4px 18px rgba(207,198,236,.3)!important}
+.nav .pill[data-c=blog]{background:linear-gradient(120deg,#F2C9B8,#F2A88A)!important;box-shadow:0 4px 18px rgba(242,168,138,.3)!important}
+.nav .pill[data-c=comm]{background:linear-gradient(120deg,#C9D8F2,#9DB8EC)!important;box-shadow:0 4px 18px rgba(157,184,236,.3)!important}
+.nav .pill[data-c=art]{background:linear-gradient(120deg,#D9483B,#E0703F 55%,#E2A24C)!important;box-shadow:0 4px 18px rgba(217,72,59,.35)!important}
+.nav .pill[data-c=cont]{background:linear-gradient(120deg,#DCD5F3,#B3A6E0)!important;box-shadow:0 4px 18px rgba(179,166,224,.3)!important}
+.top .nav a.hl{color:#171D25!important}
+.top .nav a.hl[data-c=art]{color:#fff!important}
+/* light mode: keep the section colours true and the label legible */
+html.light .nav .pill{filter:invert(1) hue-rotate(180deg)}
+html.light .top .nav a.hl{color:#E8EDF3!important}
+html.light .top .nav a.hl[data-c=art]{color:#000!important}
+/* headings a touch heavier for readability (all pages) */
+h1,h2,h3{font-weight:550!important}
+.tag,.tagline,.dek,.note,.foot,.feat .go{font-weight:400!important}
+@media (prefers-reduced-motion:reduce){.mono::before{animation:none}.nav .pill{transition:none}}
+</style>
+<header class="top" id="topbar"><div class="in">
+ <a class="brand" href="index.html" aria-label="Prafulla Pathak, home"><span class="mono" aria-hidden="true"><svg class="sig" viewBox="0 0 520 540" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round" d="M121 501C124 498 123 493 119 488C118 485 116 482 115 480C114 477 112 472 110 469C106 462 106 462 105 433C105 400 105 394 110 383C112 379 114 373 115 369C117 359 133 327 142 315C148 307 159 304 183 304C191 304 193 304 198 306C206 311 216 319 223 328C231 338 233 341 233 347C233 363 243 371 252 362C259 356 262 345 263 322C264 306 264 306 268 297C272 289 272 287 273 277C274 268 274 266 278 258C280 253 282 247 283 243C285 234 287 231 298 219C309 206 318 195 321 188C323 185 326 180 328 177C330 173 336 162 341 151C351 132 351 131 352 122C353 116 353 110 353 108C351 97 342 89 335 90C331 91 319 102 315 108C313 111 310 116 308 119C306 121 303 126 302 130C300 133 298 138 296 141C294 144 292 147 291 149C291 151 289 155 287 159C285 163 283 168 282 170C281 173 279 178 278 181C276 185 274 191 273 195C271 201 270 206 267 210C265 214 263 218 262 220C260 227 250 236 225 252C210 262 204 265 198 268C195 269 190 271 187 273C183 276 182 276 168 277C154 278 154 278 146 282C134 289 130 289 112 280C98 274 95 271 90 262C86 253 85 248 86 224C87 203 87 202 90 194C94 185 95 179 95 166C96 157 96 154 99 148C101 144 103 137 105 133C112 115 122 110 154 109C169 108 174 108 178 106C196 99 194 100 215 99C234 98 234 98 245 94C255 90 256 90 273 90C289 89 290 89 299 86C313 81 317 80 334 79C350 78 352 78 362 74C372 71 373 71 392 70C404 69 415 69 419 68C423 68 426 68 429 70C436 72 442 71 449 67C453 65 458 62 461 61C480 57 487 44 478 35C471 29 465 28 453 34C444 38 444 38 425 39C398 40 396 41 385 45C376 48 375 48 356 49C335 50 332 50 320 56C314 58 312 58 295 59C277 60 277 60 267 64C256 68 256 68 238 69C219 70 220 70 204 76C199 78 196 78 180 79C160 80 160 80 152 84C139 89 132 89 123 83C111 75 105 76 95 87C86 98 84 98 60 99C40 100 37 100 33 106C27 112 27 122 32 127C35 130 38 130 49 125C60 120 67 119 72 120C78 122 78 122 77 141C76 158 76 158 72 166C68 174 68 174 67 208C66 249 67 266 70 272C74 282 90 296 104 303C114 307 114 309 108 325C106 329 103 335 102 338C99 342 98 346 97 352C96 358 94 363 91 368C87 376 87 376 87 402C86 416 86 436 87 447C88 466 88 466 91 471C92 473 94 478 95 480C98 487 99 489 104 495C112 504 117 506 121 501ZM409 319C412 317 413 314 415 302C417 289 407 278 394 278C381 278 372 287 376 295C377 297 400 320 402 321C405 323 407 322 409 319ZM229 298C221 290 222 281 232 276C243 271 246 274 245 285C243 302 238 306 229 298Z"/></svg></span><span class="wm">Prafulla Pathak<small>Policy · Writing · Art</small></span></a>
+ <nav class="nav" aria-label="Site" id="sitenav"><span class="pill" aria-hidden="true"></span><a href="index.html#about" data-c="home">About</a><a href="blog.html" data-c="blog">Blog</a><a href="commentary.html" data-c="comm">Commentary</a><a href="art.html" class=on data-c="art">Art</a><a href="contact.html" data-c="cont">Contact</a></nav>
+ <div class="ctl"><button type="button" class="lamp" id="lamp" aria-label="Switch on the lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="cord"><path d="M12 0v5" stroke="currentColor" stroke-width="1.4"/><circle class="glow" cx="12" cy="13.5" r="9" fill="rgba(255,220,150,.35)"/><path d="M12 5.2a5.6 5.6 0 0 0-3.4 10.1c.6.5 1 1.2 1 2v.7h4.8v-.7c0-.8.4-1.5 1-2A5.6 5.6 0 0 0 12 5.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20.6h4M10.6 22.6h2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></svg><span class="tip">Lights on</span></button></div>
+</div></header>
+
+<main>
+<section class="hero" aria-label="Introduction">
+ <div class="sunw" id="sunw" aria-hidden="true"><div class="sun keep"></div></div>
+ <div class="hz" aria-hidden="true"></div>
+ <div class="hin">
+  <p class="eyebrow">Art</p>
+  <h1>Under a <i>Red Sun</i></h1>
+  <p class="note">Drawings and paintings of India’s ancient cities, gods and temple towns.</p>
+  <p class="hint"><span>Scroll to walk through</span> <b>→</b></p>
+ </div>
+</section>
+<section class="hall" id="hall" aria-label="Works">
+ <div class="stick">
+  <span class="disc keep" id="disc" aria-hidden="true"></span>
+  <div class="track" id="track">
+<article class="pnl" data-i="0" style="--ar:0.6639" aria-label="Kannauj, the Ancient City">
+ <button class="frame" data-i="0" aria-label="View Kannauj, the Ancient City larger"><span class="tilt"><img src="art/work-1.webp" width="717" height="1080" alt="Ink drawing of a temple with a peacock above and a koi fish below, over two red circles" loading="eager" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">कान्यकुब्ज</p>
+  <h2>Kannauj, the Ancient City</h2>
+  <p class="desc">The imperial city every early medieval kingdom fought to hold, remembered between two suns.</p>
+ </div>
+</article>
+<article class="pnl" data-i="1" style="--ar:0.9607" aria-label="Indra">
+ <button class="frame" data-i="1" aria-label="View Indra larger"><span class="tilt"><img src="art/work-2.webp" width="1345" height="1400" alt="Coloured drawing of a figure in yellow and blue drapery, seen from behind, before a dark red disc" loading="eager" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">इन्द्र</p>
+  <h2>Indra</h2>
+  <p class="desc">The king of the gods at rest, the thunderbolt almost an afterthought.</p>
+ </div>
+</article>
+<article class="pnl" data-i="2" style="--ar:0.9432" aria-label="Devaraja on Airavata">
+ <button class="frame" data-i="2" aria-label="View Devaraja on Airavata larger"><span class="tilt"><img src="art/work-3.webp" width="1080" height="1145" alt="Ink drawing of a many-faced, many-armed crowned figure rising from a group of elephants before a red sun" loading="lazy" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">देवराज</p>
+  <h2>Devaraja on Airavata</h2>
+  <p class="desc">Indra in full sovereignty, rising above the celestial elephant Airavata.</p>
+ </div>
+</article>
+<article class="pnl" data-i="3" style="--ar:1.2316" aria-label="Nepala">
+ <button class="frame" data-i="3" aria-label="View Nepala larger"><span class="tilt"><img src="art/work-4.webp" width="1053" height="855" alt="Ink drawing of temples, a stupa and pagodas before snow mountains beneath a red sun" loading="lazy" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">नेपाल</p>
+  <h2>Nepala</h2>
+  <p class="desc">The valley’s temples and Himalayan peaks gathered into a single skyline.</p>
+ </div>
+</article>
+<article class="pnl" data-i="4" style="--ar:1.1182" aria-label="Agni">
+ <button class="frame" data-i="4" aria-label="View Agni larger"><span class="tilt"><img src="art/work-5.webp" width="1400" height="1252" alt="Ochre line drawing of a dancing figure framed by an arch of flames on deep red" loading="lazy" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">अग्नि</p>
+  <h2>Agni</h2>
+  <p class="desc">Fire imagined as a dancer, framed by an arch of flame.</p>
+ </div>
+</article>
+<article class="pnl" data-i="5" style="--ar:0.6719" aria-label="The Lotus Pond">
+ <button class="frame" data-i="5" aria-label="View The Lotus Pond larger"><span class="tilt"><img src="art/work-6.webp" width="768" height="1143" alt="Illustration of a boy gathering red water lilies at a pond beneath a large red moon" loading="lazy" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">पद्म सरोवर</p>
+  <h2>The Lotus Pond</h2>
+  <p class="desc">A boy gathering water lilies at dusk, beneath a red moon.</p>
+ </div>
+</article>
+<article class="pnl" data-i="6" style="--ar:1.2658" aria-label="Bharatavarsha">
+ <button class="frame" data-i="6" aria-label="View Bharatavarsha larger"><span class="tilt"><img src="art/work-7.webp" width="1400" height="1106" alt="Painted collage of a crowned stone head, an elephant coin, a temple map, a Nandi and a pillared shrine in blue, ochre and red" loading="lazy" decoding="async"></span></button>
+ <div class="label">
+  <p class="dv" lang="hi">भारतवर्ष</p>
+  <h2>Bharatavarsha</h2>
+  <p class="desc">Fragments of India’s long past, stone, coin, map and shrine, gathered into one landscape.</p>
+ </div>
+</article>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="floor" style="--p:0" id="floor"><i></i><div class="ticks" id="ticks"><button data-i="0" aria-label="Kannauj, the Ancient City"><span>Kannauj, the Ancient City</span></button><button data-i="1" aria-label="Indra"><span>Indra</span></button><button data-i="2" aria-label="Devaraja on Airavata"><span>Devaraja on Airavata</span></button><button data-i="3" aria-label="Nepala"><span>Nepala</span></button><button data-i="4" aria-label="Agni"><span>Agni</span></button><button data-i="5" aria-label="The Lotus Pond"><span>The Lotus Pond</span></button><button data-i="6" aria-label="Bharatavarsha"><span>Bharatavarsha</span></button></div></div>
+ </div>
+</section>
+<footer class="colo"><span class="seal keep" aria-hidden="true"><svg class="sig" viewBox="0 0 520 540" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round" d="M121 501C124 498 123 493 119 488C118 485 116 482 115 480C114 477 112 472 110 469C106 462 106 462 105 433C105 400 105 394 110 383C112 379 114 373 115 369C117 359 133 327 142 315C148 307 159 304 183 304C191 304 193 304 198 306C206 311 216 319 223 328C231 338 233 341 233 347C233 363 243 371 252 362C259 356 262 345 263 322C264 306 264 306 268 297C272 289 272 287 273 277C274 268 274 266 278 258C280 253 282 247 283 243C285 234 287 231 298 219C309 206 318 195 321 188C323 185 326 180 328 177C330 173 336 162 341 151C351 132 351 131 352 122C353 116 353 110 353 108C351 97 342 89 335 90C331 91 319 102 315 108C313 111 310 116 308 119C306 121 303 126 302 130C300 133 298 138 296 141C294 144 292 147 291 149C291 151 289 155 287 159C285 163 283 168 282 170C281 173 279 178 278 181C276 185 274 191 273 195C271 201 270 206 267 210C265 214 263 218 262 220C260 227 250 236 225 252C210 262 204 265 198 268C195 269 190 271 187 273C183 276 182 276 168 277C154 278 154 278 146 282C134 289 130 289 112 280C98 274 95 271 90 262C86 253 85 248 86 224C87 203 87 202 90 194C94 185 95 179 95 166C96 157 96 154 99 148C101 144 103 137 105 133C112 115 122 110 154 109C169 108 174 108 178 106C196 99 194 100 215 99C234 98 234 98 245 94C255 90 256 90 273 90C289 89 290 89 299 86C313 81 317 80 334 79C350 78 352 78 362 74C372 71 373 71 392 70C404 69 415 69 419 68C423 68 426 68 429 70C436 72 442 71 449 67C453 65 458 62 461 61C480 57 487 44 478 35C471 29 465 28 453 34C444 38 444 38 425 39C398 40 396 41 385 45C376 48 375 48 356 49C335 50 332 50 320 56C314 58 312 58 295 59C277 60 277 60 267 64C256 68 256 68 238 69C219 70 220 70 204 76C199 78 196 78 180 79C160 80 160 80 152 84C139 89 132 89 123 83C111 75 105 76 95 87C86 98 84 98 60 99C40 100 37 100 33 106C27 112 27 122 32 127C35 130 38 130 49 125C60 120 67 119 72 120C78 122 78 122 77 141C76 158 76 158 72 166C68 174 68 174 67 208C66 249 67 266 70 272C74 282 90 296 104 303C114 307 114 309 108 325C106 329 103 335 102 338C99 342 98 346 97 352C96 358 94 363 91 368C87 376 87 376 87 402C86 416 86 436 87 447C88 466 88 466 91 471C92 473 94 478 95 480C98 487 99 489 104 495C112 504 117 506 121 501ZM409 319C412 317 413 314 415 302C417 289 407 278 394 278C381 278 372 287 376 295C377 297 400 320 402 321C405 323 407 322 409 319ZM229 298C221 290 222 281 232 276C243 271 246 274 245 285C243 302 238 306 229 298Z"/></svg></span><small>© Prafulla Pathak</small></footer>
+</main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork"><figure class="lbf"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="x" id="lbx" aria-label="Close">✕</button><button class="pv" id="lbp" aria-label="Previous">←</button><button class="nx" id="lbn" aria-label="Next">→</button></div>
+<script>
+const ART=[{"src": "art/work-1.webp", "t": "Kannauj, the Ancient City", "dv": "कान्यकुब्ज", "alt": "Ink drawing of a temple with a peacock above and a koi fish below, over two red circles", "ht": "कान्यकुब्ज, प्राचीन नगर"}, {"src": "art/work-2.webp", "t": "Indra", "dv": "इन्द्र", "alt": "Coloured drawing of a figure in yellow and blue drapery, seen from behind, before a dark red disc", "ht": "इन्द्र"}, {"src": "art/work-3.webp", "t": "Devaraja on Airavata", "dv": "देवराज", "alt": "Ink drawing of a many-faced, many-armed crowned figure rising from a group of elephants before a red sun", "ht": "ऐरावत पर देवराज"}, {"src": "art/work-4.webp", "t": "Nepala", "dv": "नेपाल", "alt": "Ink drawing of temples, a stupa and pagodas before snow mountains beneath a red sun", "ht": "नेपाल"}, {"src": "art/work-5.webp", "t": "Agni", "dv": "अग्नि", "alt": "Ochre line drawing of a dancing figure framed by an arch of flames on deep red", "ht": "अग्नि"}, {"src": "art/work-6.webp", "t": "The Lotus Pond", "dv": "पद्म सरोवर", "alt": "Illustration of a boy gathering red water lilies at a pond beneath a large red moon", "ht": "कमल सरोवर"}, {"src": "art/work-7.webp", "t": "Bharatavarsha", "dv": "भारतवर्ष", "alt": "Painted collage of a crowned stone head, an elephant coin, a temple map, a Nandi and a pillared shrine in blue, ochre and red", "ht": "भारतवर्ष"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hall=$('#hall'),track=$('#track'),pnls=$$('.pnl'),ticks=$$('#ticks button'),floor=$('#floor'),disc=$('#disc'),sunw=$('#sunw');
+const wide=matchMedia('(min-width:861px)');
+let tk=false;
+const setOn=i=>{pnls.forEach((p,k)=>p.classList.toggle('on',k===i));ticks.forEach((t,k)=>t.classList.toggle('on',k===i));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+$('#dots').innerHTML=pnls.map(()=>'<i></i>').join('');
+let C=[],seg=1;
+const measure=()=>{
+ if(!wide.matches){hall.style.height='';return}
+ seg=innerHeight*.85;C=pnls.map(el=>el.offsetLeft+el.offsetWidth/2);
+ hall.style.height=((pnls.length-1)*seg+innerHeight)+'px';frame()};
+const ease=t=>{t=Math.min(1,Math.max(0,(t-.22)/.56));return t*t*(3-2*t)};
+const frame=()=>{tk=false;
+ sunw.style.transform=`translate(-50%,calc(-54% + ${Math.min(scrollY,innerHeight)*.3}px))`;
+ if(!wide.matches||!C.length)return;
+ const n=pnls.length,s=Math.min(n-1,Math.max(0,(scrollY-hall.offsetTop)/seg)),i=Math.min(n-2,Math.floor(s)),f=s-i,e=ease(f);
+ const x=C[i]+(C[i+1]-C[i])*e-innerWidth/2;
+ track.style.transform=`translate3d(${-x}px,0,0)`;floor.style.setProperty('--p',s/(n-1));disc.style.setProperty('--dx',(innerWidth*.62-s/(n-1)*innerWidth*.5)+'px');
+ setOn(Math.round(i+e))};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',measure);wide.addEventListener('change',measure);
+addEventListener('load',measure);measure();setOn(0);
+/* jump along the floor */
+ticks.forEach((t,i)=>t.addEventListener('click',()=>scrollTo({top:hall.offsetTop+i*seg,behavior:'smooth'})));
+/* phones: reveal each work as it arrives */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});pnls.forEach(p=>io.observe(p))}
+/* phones: swipe, with dots */
+track.addEventListener('scroll',()=>{if(wide.matches)return;let best=0,bd=1e9;pnls.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2);if(d<bd){bd=d;best=i}});setOn(best)},{passive:true});
+/* a gentle tilt under the cursor */
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$$('.frame').forEach(f=>{const t=f.querySelector('.tilt');
+ f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*8).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+ f.addEventListener('pointerleave',()=>{t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')})});
+/* lightbox */
+{let cur=0;const lb=$('#lb'),im=$('#lbimg'),cap=$('#lbcap');
+ const show=i=>{cur=(i+ART.length)%ART.length;const a=ART[cur];im.src=a.src;im.alt=a.alt;cap.innerHTML='';const b=document.createElement('b');b.lang='hi';b.textContent=a.dv;cap.append(b,a.t);lb.classList.add('on');document.body.style.overflow='hidden'};
+ const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+ track.addEventListener('click',e=>{const f=e.target.closest('.frame');if(f){show(+f.dataset.i);$('#lbx').focus()}});
+ $('#lbx').addEventListener('click',close);$('#lbp').addEventListener('click',()=>show(cur-1));$('#lbn').addEventListener('click',()=>show(cur+1));
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbf'))close()});
+ addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)})}
+
+/* masthead: sliding highlight, frosted on scroll, latest-essay pill */
+{const nav=document.getElementById('sitenav'),pill=nav.querySelector('.pill'),bar=document.getElementById('topbar');let hov=null;
+ const place=a=>{nav.querySelectorAll('a').forEach(x=>x.classList.toggle('hl',x===a));if(!a){pill.style.opacity=0;return}pill.dataset.c=a.dataset.c||'home';pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';pill.style.opacity=1};
+ const rest=()=>place(hov||nav.querySelector('a.on'));
+ nav.querySelectorAll('a').forEach(a=>{a.addEventListener('mouseenter',()=>{hov=a;rest()});a.addEventListener('focus',()=>{hov=a;rest()})});
+ nav.addEventListener('mouseleave',()=>{hov=null;rest()});
+ new MutationObserver(rest).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+ addEventListener('resize',rest);if(document.fonts)document.fonts.ready.then(rest);setTimeout(rest,60);
+ const sc=()=>bar.classList.toggle('solid',scrollY>30);addEventListener('scroll',sc,{passive:true});sc();
+}
+{const st=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* the lamp: pull the cord, the lights come on */
+ const lamp=document.getElementById('lamp'),R=document.documentElement;
+ const apply=on=>{R.classList.toggle('light',on);lamp.setAttribute('aria-pressed',on);lamp.querySelector('.tip').textContent=on?'Lights off':'Lights on';lamp.setAttribute('aria-label',on?'Switch off the lights':'Switch on the lights');sv('pp-light',on?'1':'0')};
+ if(st('pp-light')==='1')apply(true);
+ lamp.addEventListener('click',()=>{lamp.classList.remove('pull');void lamp.offsetWidth;lamp.classList.add('pull');
+  const on=!R.classList.contains('light'),r=lamp.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(on);return}
+  const t=document.startViewTransition(()=>apply(on));
+  t.ready.then(()=>{const e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));R.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${e}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})}
+
+</script>
+</body>
+</html>
