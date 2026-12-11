@@ -222,12 +222,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .gal button:hover,.gal button:focus-visible{flex-grow:3.2}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);filter:grayscale(.55) brightness(.82);transition:filter .7s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .gal button:hover img,.gal button:focus-visible img{filter:none;transform:scale(1.03)}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;text-align:left;font:400 15px/1.2 var(--d);color:#fff;background:linear-gradient(to top,rgba(15,19,24,.85),transparent);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal button:hover .cap,.gal button:focus-visible .cap{opacity:1;transform:none}
+@media(max-width:700px){.gal .cap{opacity:1;transform:none}}
 .gal button::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(237,240,244,.12);pointer-events:none}
 .gal .n{position:absolute;left:12px;bottom:10px;font:italic 400 15px var(--d);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);opacity:.85}
 @media(max-width:700px){.gal{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.gal button{flex:0 0 62vw;height:300px;scroll-snap-align:start}.gal button:hover{flex-grow:0}.gal img{filter:none}}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(15,19,24,.94);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:60px 70px}
 .lb.on{display:flex}
-.lb img{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lbf{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%}
+.lbf figcaption{font:italic 400 20px/1.2 var(--d);color:var(--text);text-align:center}
+.lb img{max-width:100%;max-height:calc(100vh - 170px);min-height:0;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);color:var(--text);font-size:20px;background:rgba(23,29,37,.6)}
 .lb button:hover{background:var(--text);color:var(--bg)}
 .lb .x{top:16px;right:16px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
@@ -241,7 +246,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
  <div class="sh rv"><h2 class="disp">Visual <i style="color:var(--lilac)">art</i></h2><p>Prafulla is also a visual artist: drawings, illustrations and paintings drawn from Indian art, architecture and myth.</p></div>
  <div id="gal"></div>
 </section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork"><img id="lbimg" alt=""><button class="x" id="lbx" aria-label="Close">✕</button><button class="pv" id="lbp" aria-label="Previous">←</button><button class="nx" id="lbn" aria-label="Next">→</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork"><figure class="lbf"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="x" id="lbx" aria-label="Close">✕</button><button class="pv" id="lbp" aria-label="Previous">←</button><button class="nx" id="lbn" aria-label="Next">→</button></div>
 
 <!-- CONTACT -->
 <div class="line rv" aria-hidden="true"></div>
@@ -256,6 +261,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .links .ic svg{width:18px;height:18px;fill:currentColor}
 .links .ic svg[fill=none]{fill:none}
 .links2{margin-top:14px}
+.cardlink{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:12px 20px 12px 12px;border:1px solid var(--line);border-radius:40px;text-decoration:none;transition:background .3s,border-color .3s,color .3s}
+.cardlink .ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.cardlink small{display:block;font-size:12px;color:var(--muted)}
+.cardlink b{font:400 16px/1.3 var(--d)}
+.cardlink:hover{background:var(--text);color:var(--bg);border-color:var(--text)}.cardlink:hover small{color:var(--bg);opacity:.7}
 .links small{display:block;font-size:13px;color:var(--muted)}
 .links b{font:400 17px/1.3 var(--d);overflow-wrap:anywhere}
 .links>a>span:last-child{min-width:0}
@@ -268,6 +278,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <h2 class="disp rv">Get in <i>touch</i></h2>
   <div class="links rv"><a href="https://x.com/sarngarava" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><span><small>X</small><b>@sarngarava</b></span></a><a href="https://www.linkedin.com/in/prafulla-pathak/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span><small>LinkedIn</small><b>prafulla-pathak</b></span></a><a href="https://sarngarava.substack.com/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"/></svg></span><span><small>Substack</small><b>Sarngarava</b></span></a></div>
   <div class="links links2 rv"><a href="mailto:contact@prafullapathak.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>contact@prafullapathak.com</b></span></a><a href="tel:+919643060817"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Phone</small><b>+91 96430 60817</b></span></a></div>
+  <a class="cardlink rv" href="card.html"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></span><span><small>Digital visiting card</small><b>Save or share contact details ↗</b></span></a>
   <div class="ft"><span>© 2026 Prafulla Pathak</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
  </div>
 </footer>
@@ -341,21 +352,21 @@ $('#arts').innerHTML=POL.map((p,k)=>`<a class="art rv" style="--k:${k}" href="${
 
 /* art: add works as {src, w, h, alt} */
 const ART=[
- {src:'art/work-1.webp',p:'50% 40%',w:717,h:1080,alt:'Ink drawing of a temple with a peacock and a koi fish over two red circles'},
- {src:'art/work-2.webp',p:'50% 28%',w:1345,h:1400,alt:'Coloured drawing of a figure in yellow and blue drapery before a dark red sun'},
- {src:'art/work-3.webp',p:'50% 38%',w:1080,h:1145,alt:'Ink drawing of a many-headed figure riding elephants before a red sun'},
- {src:'art/work-4.webp',p:'50% 62%',w:1053,h:855,alt:'Ink drawing of temples and mountains beneath a red sun'},
- {src:'art/work-5.webp',p:'50% 45%',w:1400,h:1252,alt:'Ochre line drawing of a dancing figure framed by flames on deep red'},
- {src:'art/work-6.webp',p:'50% 42%',w:768,h:1143,alt:'Illustration of a boy gathering water lilies beneath a red moon'},
- {src:'art/work-7.webp',p:'22% 40%',w:1400,h:1106,alt:'Painted collage of a stone Buddha head, a temple map, a Nandi and pillared ruins in blue, ochre and red'}
+ {src:'art/work-1.webp',title:'Kannauj, the Ancient City',p:'50% 40%',w:717,h:1080,alt:'Ink drawing of a temple with a peacock and a koi fish over two red circles'},
+ {src:'art/work-2.webp',title:'Indra',p:'50% 28%',w:1345,h:1400,alt:'Coloured drawing of a figure in yellow and blue drapery before a dark red sun'},
+ {src:'art/work-3.webp',title:'Devaraja on Airavata',p:'50% 38%',w:1080,h:1145,alt:'Ink drawing of a many-headed figure riding elephants before a red sun'},
+ {src:'art/work-4.webp',title:'Nepala',p:'50% 62%',w:1053,h:855,alt:'Ink drawing of temples and mountains beneath a red sun'},
+ {src:'art/work-5.webp',title:'Agni',p:'50% 45%',w:1400,h:1252,alt:'Ochre line drawing of a dancing figure framed by flames on deep red'},
+ {src:'art/work-6.webp',title:'The Lotus Pond',p:'50% 42%',w:768,h:1143,alt:'Illustration of a boy gathering water lilies beneath a red moon'},
+ {src:'art/work-7.webp',title:'Bharatavarsha',p:'22% 40%',w:1400,h:1106,alt:'Painted collage of a stone Buddha head, a temple map, a Nandi and pillared ruins in blue, ochre and red'}
 ];
-$('#gal').innerHTML=`<div class="gal rv">${ART.map((a,i)=>`<button style="--p:${a.p}" data-i="${i}" aria-label="View artwork ${i+1}"><img src="${esc(a.src)}" alt="${esc(a.alt)}" loading="lazy" width="${a.w}" height="${a.h}"></button>`).join('')}</div>`;
+$('#gal').innerHTML=`<div class="gal rv">${ART.map((a,i)=>`<button style="--p:${a.p}" data-i="${i}" aria-label="View artwork ${i+1}"><img src="${esc(a.src)}" alt="${esc(a.title)}: ${esc(a.alt)}" loading="lazy" width="${a.w}" height="${a.h}"><span class="cap">${esc(a.title)}</span></button>`).join('')}</div>`;
 {let cur=0;const lb=$('#lb'),im=$('#lbimg');
- const show=i=>{cur=(i+ART.length)%ART.length;im.src=ART[cur].src;im.alt=ART[cur].alt;lb.classList.add('on');document.body.style.overflow='hidden'};
+ const show=i=>{cur=(i+ART.length)%ART.length;im.src=ART[cur].src;im.alt=ART[cur].title+': '+ART[cur].alt;$('#lbcap').textContent=ART[cur].title;lb.classList.add('on');document.body.style.overflow='hidden'};
  const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
  $('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);$('#lbx').focus()}});
  $('#lbx').addEventListener('click',close);$('#lbp').addEventListener('click',()=>show(cur-1));$('#lbn').addEventListener('click',()=>show(cur+1));
- lb.addEventListener('click',e=>{if(e.target===lb)close()});
+ lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbf'))close()});
  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)})}
 /* blog */
 $('#posts').innerHTML=BLOG.length?BLOG.map(b=>`<a class="bp" href="#post-${esc(b.slug)}"><span class="d">${fm(b.date)}</span><span><h3>${esc(b.title)}</h3><p>${esc(b.dek)}</p></span><span aria-hidden="true">→</span></a>`).join(''):`<div class="empty"><i></i>The first posts are on their way.</div>`;
