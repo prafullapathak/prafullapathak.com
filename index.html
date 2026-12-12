@@ -182,7 +182,7 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 .flap i.f{animation:flip .09s linear}
 @keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
 /* mosaic portrait: tesserae that sharpen under the cursor */
-.mz{position:relative;margin:0;width:clamp(340px,33vw,460px);aspect-ratio:100/85;animation:up .6s .1s both;cursor:pointer;touch-action:manipulation}
+.mz{position:relative;margin:0;width:clamp(340px,33vw,460px);aspect-ratio:100/76;animation:up .6s .1s both;cursor:pointer;touch-action:manipulation}
 .mz canvas{position:absolute;left:-25%;top:-18%;width:150%;height:136%;pointer-events:none}
 html.light .mz canvas{filter:invert(1) hue-rotate(180deg)}
 .mz::before{content:"";position:absolute;inset:-18% -22% -6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(207,198,236,.16),rgba(185,203,230,.06) 60%,transparent);pointer-events:none}
@@ -409,13 +409,13 @@ addEventListener('scroll',onS,{passive:true});onS();
  const px=tc.getImageData(0,0,GW,GH).data,T=[];
  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=(j*GW+i)*4;if(px[k+3]<128)continue;T.push({i,j,c:`rgb(${px[k]},${px[k+1]},${px[k+2]})`,ox:(Math.random()-.5)*30,oy:(Math.random()-.5)*30+20,vx:0,vy:0,x:0,y:0,w:0,l:0})}
  const nz=document.createElement('canvas');nz.width=nz.height=96;{const c=nz.getContext('2d'),d=c.createImageData(96,96);for(let k=0;k<d.data.length;k+=4){const v=Math.random()*255;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=30}c.putImageData(d,0,0)}
- const ctx=cv.getContext('2d'),NP=ctx.createPattern(nz,'repeat');let W=0,S=1,mx=-1e3,my=-1e3,raf=0,burst=0;
+ const ctx=cv.getContext('2d'),NP=ctx.createPattern(nz,'repeat');let W=0,S=1,mx=-1e3,my=-1e3,raf=0,burst=0,lvl=0,lastC=0,gk=1;
  const size=()=>{const r=cv.getBoundingClientRect(),f=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=f.width;S=W/GW;cv.width=r.width*d|0;cv.height=r.height*d|0;ctx.setTransform(d,0,0,d,(f.left-r.left)*d,(f.top-r.top)*d)};
  const step=now=>{raf=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();
-  const g=Math.max(.3,S*.09),f=S-g,R=W*.18,hold=now<burst;let moving=false;
+  const g=Math.max(.25,S*.08),f=S-g,R=W*.18,hold=now<burst;let moving=false;
   for(const p of T){const hx=(p.i+.5)*S,hy=(p.j+.5)*S;let gr=0;
    if(!hold){const d=Math.hypot(hx-mx,hy-my);if(d<R)gr=(1-d/R)**2}
-   if(hold){p.vy+=.35}else{p.vx+=-p.ox*.09;p.vy+=-p.oy*.09}
+   if(hold){p.vy+=.35*gk}else{p.vx+=-p.ox*.09;p.vy+=-p.oy*.09}
    p.vx*=hold?.97:.78;p.vy*=hold?.97:.78;p.ox+=p.vx;p.oy+=p.vy;
    if(Math.abs(p.vx)+Math.abs(p.vy)>.02||Math.abs(p.ox)+Math.abs(p.oy)>.15)moving=true;
    const e=f*(1+gr*.45);p.w=e;p.l=gr;p.x=p.i*S+g/2+p.ox+(f-e)/2;p.y=p.j*S+g/2+p.oy+(f-e)/2}
@@ -427,9 +427,10 @@ addEventListener('scroll',onS,{passive:true});onS();
  size();req();addEventListener('resize',()=>{size();req()});
  fig.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fig.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;req()});
  fig.addEventListener('pointerleave',()=>{mx=my=-1e3;req()});
- fig.addEventListener('click',e=>{const r=fig.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
-  for(const p of T){const dx=(p.i+.5)*S-cx,dy=(p.j+.5)*S-cy,d=Math.hypot(dx,dy)||1,f=(4+Math.random()*9)*(1.2-Math.min(1,d/W));p.vx+=dx/d*f+(Math.random()-.5)*3;p.vy+=dy/d*f-3-Math.random()*4}
-  burst=performance.now()+650;mx=my=-1e3;req()});
+ fig.addEventListener('click',e=>{const r=fig.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,now=performance.now();
+  if(now-lastC>2600)lvl=0;lastC=now;lvl=Math.min(6,lvl+1);const K=[.07,.16,.3,.5,.75,1][lvl-1];gk=K;
+  for(const p of T){const dx=(p.i+.5)*S-cx,dy=(p.j+.5)*S-cy,d=Math.hypot(dx,dy)||1,f=(4+Math.random()*9)*(1.2-Math.min(1,d/W))*K;p.vx+=dx/d*f+(Math.random()-.5)*3*K;p.vy+=dy/d*f-(3+Math.random()*4)*K}
+  burst=now+120+lvl*110;mx=my=-1e3;req()});
 }}}
 /* masthead: sliding highlight, frosted on scroll, latest-essay pill */
 {const nav=document.getElementById('sitenav'),pill=nav.querySelector('.pill'),bar=document.getElementById('topbar');let hov=null;
