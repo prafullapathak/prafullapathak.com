@@ -182,11 +182,11 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 .flap i.f{animation:flip .09s linear}
 @keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
 /* mosaic portrait: tesserae that sharpen under the cursor */
-.mz{position:relative;margin:0;width:clamp(280px,27vw,390px);aspect-ratio:80/66;animation:up .6s .1s both;cursor:pointer;touch-action:manipulation}
+.mz{position:relative;margin:0;width:clamp(340px,33vw,460px);aspect-ratio:74/63;animation:up .6s .1s both;cursor:pointer;touch-action:manipulation}
 .mz canvas{position:absolute;left:-25%;top:-18%;width:150%;height:136%;pointer-events:none}
 html.light .mz canvas{filter:invert(1) hue-rotate(180deg)}
 .mz::before{content:"";position:absolute;inset:-18% -22% -6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(207,198,236,.16),rgba(185,203,230,.06) 60%,transparent);pointer-events:none}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) 148px;align-items:start;gap:12px}.front{display:contents}.nm,.tag{grid-column:1}.board{grid-column:1/-1}.mz{grid-column:2;grid-row:1/3;width:148px;margin-top:2px}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) 168px;align-items:start;gap:10px}.front{display:contents}.nm,.tag{grid-column:1}.board{grid-column:1/-1}.mz{grid-column:2;grid-row:1/3;width:168px;margin-top:0}}
 @media(max-width:760px){.stage{padding-top:104px;padding-bottom:40px}.hero::after{width:120%;right:-50%;top:-20%}}
 @media (prefers-reduced-motion:reduce){.sigw path{animation:none;stroke-dashoffset:0;fill-opacity:1}}
 </style>
@@ -232,6 +232,7 @@ html.light .mz canvas{filter:invert(1) hue-rotate(180deg)}
 .bcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:12px 12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(237,240,244,.02);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s}
 .bcard:hover{transform:translateY(-4px);border-color:rgba(242,168,138,.45)}
 .bth{display:block;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:#0d1117;margin-bottom:6px}
+.cvsvg{display:block;width:100%;height:100%}.cvsvg svg{display:block;width:100%;height:100%}
 .bth img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .bcard:hover .bth img{transform:scale(1.04)}
 .bcard .bd{font-size:12.5px;padding:0 4px}
@@ -314,7 +315,7 @@ html.light .mz canvas{filter:invert(1) hue-rotate(180deg)}
 </style>
 <article class="view" id="v-post"></article>
 
-<script src="posts.js"></script>
+<script src="posts.js?v=202612121639"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -363,7 +364,7 @@ const SUB=[
 /* commentary (slim) */
 $('#cml').innerHTML=POL.filter(p=>p[0]!=='Swarajya').map(p=>`<a href="${p[4]}" ${ext}><span class="p">${esc(p[0])}</span><h3>${esc(p[1])}</h3><span class="y">${p[2]} ↗</span></a>`).join('');
 /* blog */
-$('#posts').innerHTML=(BLOG.length?`<div class="bcards">${BLOG.slice(0,3).map(b=>`<a class="bcard" href="blog.html#${esc(b.slug)}"><span class="bth">${b.cover?`<img src="${b.cover.replace('.webp','-800.webp')}" alt="" width="800" height="500" loading="lazy" decoding="async">`:''}</span><span class="bd">${fm(b.date)}</span><h3>${esc(b.title)}</h3><p>${esc(b.dek||'')}</p></a>`).join('')}</div>`:`<div class="empty"><i></i>The first posts are on their way.</div>`)+`<p style="margin:22px 0 0"><a href="blog.html" style="color:var(--c-blog);text-decoration:none;font-weight:500">Read The Fine Print →</a></p>`;
+$('#posts').innerHTML=(BLOG.length?`<div class="bcards">${BLOG.slice(0,3).map(b=>`<a class="bcard" href="blog.html#${esc(b.slug)}"><span class="bth">${(()=>{const c=b.cover;if(!c)return '';const t=String(c).trim();if(/^[\w\-./]+\.(webp|jpe?g|png|avif|gif|svg)$/i.test(t)){const m=t.replace(/\.(webp|jpe?g|png)$/i,'-800.$1');return `<img src="${m}" alt="" width="800" height="500" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${t}'">`}return t.startsWith('<')?`<span class="cvsvg">${t}</span>`:''})()}</span><span class="bd">${fm(b.date)}</span><h3>${esc(b.title)}</h3><p>${esc(b.dek||'')}</p></a>`).join('')}</div>`:`<div class="empty"><i></i>The first posts are on their way.</div>`)+`<p style="margin:22px 0 0"><a href="blog.html" style="color:var(--c-blog);text-decoration:none;font-weight:500">Read The Fine Print →</a></p>`;
 
 
 /* covers: glowing colour fields with a fine line motif for each essay */
@@ -373,8 +374,11 @@ $('#posts').innerHTML=(BLOG.length?`<div class="bcards">${BLOG.slice(0,3).map(b=
 {const belt=$('.belt');if(belt){let hover=false,drag=false,touch=false,moved=0,sx=0,sl=0;
  const half=()=>belt.querySelector('.row').scrollWidth/2;
  const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0)belt.scrollLeft+=h};
- let pos=1,vis=false;const coarse=matchMedia('(hover:none)').matches;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(belt);const tick=()=>{if(coarse)return;if(vis&&!document.hidden){if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;}if(vis&&!coarse&&!document.hidden&&!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
- belt.scrollLeft=1;requestAnimationFrame(tick);
+ let pos=1,vis=false,run=false;const coarse=matchMedia('(hover:none)').matches;
+ const go=()=>{if(!run&&vis&&!coarse&&!document.hidden){run=true;requestAnimationFrame(tick)}};
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(belt);document.addEventListener('visibilitychange',go);
+ const tick=()=>{if(!vis||document.hidden||coarse){run=false;return}if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;if(!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
+ belt.scrollLeft=1;
  belt.addEventListener('mouseenter',()=>hover=true);belt.addEventListener('mouseleave',()=>{hover=false;drag=false;belt.classList.remove('drag')});
  belt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=0;sx=e.clientX;sl=belt.scrollLeft;belt.classList.add('drag')});
  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));belt.scrollLeft=sl-dx;wrap()});
@@ -404,15 +408,17 @@ addEventListener('scroll',onS,{passive:true});onS();
  const GW=img.width,GH=img.height,t=document.createElement('canvas');t.width=GW;t.height=GH;const tc=t.getContext('2d');tc.drawImage(img,0,0);
  const px=tc.getImageData(0,0,GW,GH).data;
  const T=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=(j*GW+i)*4;if(px[k+3]<128)continue;T.push({i,j,c:`rgb(${px[k]},${px[k+1]},${px[k+2]})`,ox:(Math.random()-.5)*30,oy:(Math.random()-.5)*30+20,vx:0,vy:0})}
- const ctx=cv.getContext('2d');let W=0,S=1,mx=-1e3,my=-1e3,raf=0,burst=0,CW=0,CH=0;
+ const nz=document.createElement('canvas');nz.width=nz.height=96;{const c=nz.getContext('2d'),d=c.createImageData(96,96);for(let k=0;k<d.data.length;k+=4){const v=Math.random()*255;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=34}c.putImageData(d,0,0)}
+ const ctx=cv.getContext('2d'),NP=ctx.createPattern(nz,'repeat');let W=0,S=1,mx=-1e3,my=-1e3,raf=0,burst=0,CW=0,CH=0;
  const size=()=>{const r=cv.getBoundingClientRect(),f=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=f.width;S=W/GW;CW=r.width;CH=r.height;cv.width=r.width*d|0;cv.height=r.height*d|0;ctx.setTransform(d,0,0,d,(f.left-r.left)*d,(f.top-r.top)*d)};
- const step=now=>{raf=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const R=W*.2,g=.7,sz=S-g,hold=now<burst;let moving=false;
+ const step=now=>{raf=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const R=W*.2,g=Math.max(.3,S*.15),sz=S-g,hold=now<burst;let moving=false;
   for(const p of T){const hx=(p.i+.5)*S,hy=(p.j+.5)*S;let tx=0,ty=0;
    let gr=0;if(!hold){const d=Math.hypot(hx-mx,hy-my);if(d<R)gr=(1-d/R)**2}
    if(hold){p.vy+=.35}else{p.vx+=(tx-p.ox)*.09;p.vy+=(ty-p.oy)*.09}
    p.vx*=hold?.97:.78;p.vy*=hold?.97:.78;p.ox+=p.vx;p.oy+=p.vy;
    if(Math.abs(p.vx)+Math.abs(p.vy)>.02||Math.abs(p.ox-tx)+Math.abs(p.oy-ty)>.15)moving=true;
    const e=sz*(1+gr*.55),o=(sz-e)/2;ctx.fillStyle=p.c;ctx.fillRect(p.i*S+g/2+p.ox+o,p.j*S+g/2+p.oy+o,e,e)}
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-atop';ctx.fillStyle=NP;ctx.fillRect(0,0,cv.width,cv.height);ctx.restore();
   if(moving||hold)req()};
  let hov=0;
  const req=()=>{if(!raf)raf=requestAnimationFrame(step)};
