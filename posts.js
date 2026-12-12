@@ -18,12 +18,12 @@
     ]
     // Optional: figures as {svg:'<svg>…</svg>', caption:'…'},
     // tags:['Topic'], stats:[{v:'₹45 lakh', l:'what the number means'}], glance:['Takeaway one','Takeaway two']
-    // Optional: figures as {svg:'<svg>…</svg>', caption:'…'},
-    // tags:['Topic'], stats:[{v:'₹45 lakh', l:'what the number means'}], glance:['Takeaway one','Takeaway two']
   },
 
   Keep the quote marks, commas and brackets exactly as shown.
   The post will appear at prafullapathak.com/blog#my-post-title
+  To schedule a post, add  publishOn: '2027-01-20'  — it stays hidden and appears on its own
+  that day (India time). Without publishOn, a post shows straight away, whatever its date.
 */
 window.POSTS=[
  {
@@ -96,7 +96,7 @@ window.POSTS=[
  {
   "slug": "recycle-industrial-land",
   "title": "India Should Recycle Its Industrial Land",
-  "date": "2026-12-03",
+  "date": "2026-12-13",
   "dek": "Industrial policy should manage the productive life of land after allotment, not only create new parks.",
   "cover": "covers/industrial-land.webp",
   "body": [
@@ -162,7 +162,7 @@ window.POSTS=[
  {
   "slug": "redefining-affordable-housing",
   "title": "India Needs to Redefine What Makes a House Affordable",
-  "date": "2026-11-15",
+  "date": "2026-11-20",
   "dek": "The ₹45 lakh GST ceiling has not moved since 2019. India needs a location-sensitive definition of affordable housing.",
   "cover": "covers/affordable-housing.webp",
   "body": [

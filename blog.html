@@ -511,7 +511,7 @@ const isPath=c=>typeof c==='string'&&/^[\w\-./]+\.(webp|jpe?g|png|avif|gif|svg)$
 const cimg=(p,big)=>{const c=p.cover;if(!c)return '';if(!isPath(c))return String(c).trim().startsWith('<')?`<span class="cvsvg">${c}</span>`:'';const s=c.trim(),m=s.replace(/\.(webp|jpe?g|png)$/i,'-800.$1');return `<img src="${m}" srcset="${m} 800w, ${s} 1600w" sizes="${big?'(max-width:860px) 100vw, 760px':'(max-width:700px) 100vw, 420px'}" alt="" width="1600" height="1000" loading="${big?'eager':'lazy'}" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${s}'">`};
 const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fd=d=>{const[y,m,x]=String(d).split('-').map(Number);return `${x} ${MO[m-1]} ${y}`};
-const P=(window.POSTS||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const TODAY=new Date(Date.now()+19800000).toISOString().slice(0,10);const P=(window.POSTS||[]).filter(p=>!p.publishOn||String(p.publishOn)<=TODAY).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const mins=p=>Math.max(1,Math.round((p.body||[]).filter(x=>typeof x==='string').join(' ').replace(/\]\([^)]*\)/g,'').split(/\s+/).length/220));
 
 /* the fine print layer, and a lens that reads it */
