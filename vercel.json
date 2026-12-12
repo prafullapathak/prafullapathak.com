@@ -20,6 +20,15 @@
    ]
   },
   {
+   "source": "/(favicon.svg|favicon-32.png|favicon.ico|apple-touch-icon.png|icon-512.png)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000, stale-while-revalidate=86400"
+    }
+   ]
+  },
+  {
    "source": "/posts.js",
    "headers": [
     {
