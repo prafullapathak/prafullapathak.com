@@ -5,17 +5,22 @@
 <meta name="theme-color" content="#171D25">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prafulla Pathak</title>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-rupee.woff2) format("woff2");font-weight:100 900;font-style:normal italic;unicode-range:U+20B9;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+
 <meta name="claude:search" content="Dark personal website, with email and phone contact, of a public policy practitioner and writer, in the third person. Drifting soft-coloured light in the background, a serif name with a rotating line of current interests, a small black-and-white portrait in an arch with a slowly turning pastel ring, a scrolling band of interests, a statement whose words light up as you scroll, expandable areas of work, published articles, a blog hosted on the site and a visual art section and a moving strip of colourful Substack essay covers.">
 <meta name="description" content="Prafulla Pathak works on public policy, political economy and history: the rules, institutions and incentives that decide what a society is able to build.">
 <link rel="canonical" href="https://prafullapathak.com/">
 <meta property="og:url" content="https://prafullapathak.com/">
-<meta property="og:image" content="https://prafullapathak.com/me.webp">
+<meta property="og:image" content="https://prafullapathak.com/og.jpg">
 <meta property="og:title" content="Prafulla Pathak">
 <meta property="og:description" content="On institutions, ideas and the architecture of progress.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prafulla Pathak","url":"https://prafullapathak.com/","image":"https://prafullapathak.com/me.webp","email":"contact@prafullapathak.com","description":"Public policy, political economy and history.","sameAs":["https://www.linkedin.com/in/prafulla-pathak/","https://x.com/sarngarava","https://sarngarava.substack.com/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prafulla Pathak","url":"https://prafullapathak.com/","image":"https://prafullapathak.com/og.jpg","email":"contact@prafullapathak.com","description":"Public policy, political economy and history.","sameAs":["https://www.linkedin.com/in/prafulla-pathak/","https://x.com/sarngarava","https://sarngarava.substack.com/"]}</script>
 <style>
 :root{--c-blog:#F2A88A;--c-comm:#9DB8EC;--c-art:#E0703F;--c-cont:#B3A6E0;--bg:#171D25;--bg2:#1E2630;--text:#EDF0F4;--muted:#A2ABB7;--line:rgba(237,240,244,.14);--blue:#B9CBE6;--sage:#BFD6C4;--lilac:#CFC6EC;--peach:#F2C9B8;
 --d:"Fraunces","Tiro Devanagari Hindi",Georgia,serif;--f:"Hanken Grotesk","Hind",system-ui,sans-serif}
@@ -70,21 +75,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .nav a.hl{color:#171D25}
 .nav .pill{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:40px;background:linear-gradient(120deg,var(--blue),var(--lilac) 60%,var(--peach));opacity:0;transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s;box-shadow:0 4px 18px rgba(207,198,236,.25)}
 .ctl{justify-self:end;display:flex;align-items:center;gap:8px}
-.lamp{position:relative;width:42px;height:42px;border-radius:50%;border:1px solid rgba(237,240,244,.14);background:rgba(16,20,24,.45);display:grid;place-items:center;color:var(--text);overflow:visible}
-.lamp svg{width:22px;height:22px;overflow:visible}
-.lamp .cord{transform-origin:12px 0;transition:transform .2s}
-.lamp:hover .cord{animation:sway 1.2s ease-in-out}
-.lamp.pull .cord{animation:pull .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes sway{25%{transform:rotate(14deg)}60%{transform:rotate(-9deg)}100%{transform:none}}
-@keyframes pull{40%{transform:translateY(4px)}100%{transform:none}}
-.lamp .glow{opacity:0;transition:opacity .4s}
-html.light .lamp .glow{opacity:1}
-.lamp .tip{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;font:400 12px/1 var(--f);color:var(--muted);opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s;pointer-events:none}
-.lamp:hover .tip,.lamp:focus-visible .tip{opacity:1;transform:none}
 /* light mode: the whole page flips; pictures flip back */
 html.light{filter:invert(1) hue-rotate(180deg);background:#fff}
 html.light img,html.light .keep,html.light video,html.light .fig,html.light .feat .art,html.light .post-row .pv,html.light .bth{filter:invert(1) hue-rotate(180deg)}
-html.light .fig img{filter:none}
+html.light .fig img,html.light .feat .art img,html.light .bth img,html.light .pcv img{filter:none}
 html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 @media(max-width:760px){
@@ -97,10 +91,8 @@ html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){
  .nav .pill{top:4px;bottom:4px}
  .nav a{flex:1 0 auto;text-align:center;padding:12px 4px;font-size:13px;font-weight:650;color:#F1F4F8;letter-spacing:-.005em}
  .nav{background:rgba(16,20,24,.88);border-color:rgba(237,240,244,.28)}
- .lamp{width:40px;height:40px}.lamp svg{width:20px;height:20px}
- .lamp .tip{display:none}
 }
-@media(max-width:380px){.nav a{padding:12px 3px;font-size:12px}.mono,.lamp{width:36px;height:36px}}
+@media(max-width:380px){.nav a{padding:12px 3px;font-size:12px}.mono{width:36px;height:36px}}
 }
 /* each section has its own colour in the sliding highlight */
 .nav .pill{transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .3s,background .45s,box-shadow .45s}
@@ -115,15 +107,56 @@ html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){
 html.light .nav .pill{filter:invert(1) hue-rotate(180deg)}
 html.light .top .nav a.hl{color:#E8EDF3!important}
 html.light .top .nav a.hl[data-c=art]{color:#000!important}
+/* day / night switch */
+.dn{position:relative;width:66px;height:34px;border-radius:40px;padding:0;overflow:hidden;cursor:pointer;border:1px solid rgba(237,240,244,.22);background:linear-gradient(180deg,#0B1222,#1C2944);box-shadow:inset 0 2px 6px rgba(0,0,0,.5);transition:background .6s,border-color .6s}
+.dn .sky{position:absolute;inset:0;transition:opacity .5s}
+.dn .st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;transition:opacity .5s,transform .6s}
+.dn .st:nth-child(1){left:12px;top:9px}.dn .st:nth-child(2){left:22px;top:20px;width:1.5px;height:1.5px}.dn .st:nth-child(3){left:31px;top:8px;width:1.5px;height:1.5px}.dn .st:nth-child(4){left:9px;top:22px;width:1px;height:1px}
+.dn .cl{position:absolute;height:9px;border-radius:9px;background:#fff;opacity:0;transform:translateX(16px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.dn .cl::before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;left:5px;top:-4px}
+.dn .cl:nth-of-type(5){width:22px;left:34px;top:19px}.dn .cl:nth-of-type(6){width:16px;left:44px;top:8px;transition-delay:.06s}
+.dn .knob{position:absolute;top:50%;right:4px;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFFFFF,#D9DDE6 70%);box-shadow:0 0 12px rgba(220,226,240,.45),inset -3px -3px 6px rgba(0,0,0,.18);transition:transform .6s cubic-bezier(.6,-.2,.3,1.3),background .6s,box-shadow .6s}
+.dn .knob i{position:absolute;border-radius:50%;background:rgba(120,128,146,.45);transition:opacity .4s}
+.dn .knob i:nth-child(1){width:6px;height:6px;left:6px;top:7px}.dn .knob i:nth-child(2){width:4px;height:4px;left:15px;top:14px}.dn .knob i:nth-child(3){width:3px;height:3px;left:9px;top:17px}
+.dn:hover .knob{box-shadow:0 0 18px rgba(220,226,240,.7),inset -3px -3px 6px rgba(0,0,0,.18)}
+html.light .dn{background:linear-gradient(180deg,#7EC2F2,#BFE3FA);border-color:rgba(255,255,255,.6)}
+html.light .dn .st{opacity:0;transform:translateY(-6px)}
+html.light .dn .cl{opacity:1;transform:none}
+html.light .dn .knob{transform:translateX(-32px);background:radial-gradient(circle at 40% 40%,#FFF6C8,#FFC83D 70%);box-shadow:0 0 16px 4px rgba(255,200,61,.6)}
+html.light .dn .knob i{opacity:0}
+html.light .dn{filter:invert(1) hue-rotate(180deg)}
+@media(max-width:760px){.dn{width:56px;height:30px}.dn .knob{width:22px;height:22px;margin-top:-11px;right:3px}html.light .dn .knob{transform:translateX(-26px)}.dn .cl:nth-of-type(5){left:26px}.dn .cl:nth-of-type(6){left:34px}}
 /* headings a touch heavier for readability (all pages) */
 h1,h2,h3{font-weight:550!important}
 .tag,.tagline,.dek,.note,.foot,.feat .go{font-weight:400!important}
 @media (prefers-reduced-motion:reduce){.mono::before{animation:none}.nav .pill{transition:none}}
+
+/* nav as a row of jenga blocks: hover pulls one out, its neighbours lean */
+.top .nav{background:none;border:0;box-shadow:none;padding:4px 2px 10px;gap:7px;overflow:visible}
+.top .nav .pill{display:none}
+.top .nav a{--bc:#B9CBE6;--bd:#7C8CA8;padding:10px 15px 11px;border-radius:6px;color:#E4E9EF!important;
+ background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 9px,rgba(255,255,255,.025) 9px 11px),linear-gradient(180deg,#2A3341,#212833);
+ border:1px solid rgba(237,240,244,.14);box-shadow:0 4px 0 #0F1318,0 9px 14px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);
+ transform:translateY(var(--y,0)) rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .35s,color .2s}
+.top .nav a:nth-child(2){--r:-1.2deg}.top .nav a:nth-child(3){--r:.9deg;--y:-1px}.top .nav a:nth-child(4){--r:-.6deg;--y:1px}.top .nav a:nth-child(5){--r:1.1deg}.top .nav a:nth-child(6){--r:-.8deg;--y:-1px}
+.top .nav a[data-c=blog]{--bc:#F2A88A;--bd:#B36E52}.top .nav a[data-c=comm]{--bc:#9DB8EC;--bd:#5F7CB4}.top .nav a[data-c=art]{--bc:#E0703F;--bd:#9C3F1E}.top .nav a[data-c=cont]{--bc:#B3A6E0;--bd:#7568A8}
+.top .nav a.on{background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 9px,rgba(255,255,255,.06) 9px 11px),linear-gradient(180deg,color-mix(in srgb,var(--bc) 34%,#2A3341),color-mix(in srgb,var(--bc) 22%,#212833));border-color:color-mix(in srgb,var(--bc) 55%,transparent)}
+.top .nav a.hl,.top .nav a.on{color:#EDF0F4!important}
+.top .nav a:hover,.top .nav a.hl:hover,.top .nav a:focus-visible{--y:-7px;--r:0deg;color:#171D25!important;background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 9px,rgba(255,255,255,.18) 9px 11px),var(--bc);border-color:var(--bc);
+ box-shadow:0 7px 0 var(--bd),0 18px 22px -10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+.top .nav a[data-c=art]:hover{color:#fff!important}
+.top .nav a:active{--y:-2px;box-shadow:0 2px 0 var(--bd)}
+.top .nav a:has(+ a:hover){--r:-2.4deg;--y:1px}.top .nav a:hover + a{--r:2.4deg;--y:1px}
+html.light .top .nav a:hover{filter:invert(1) hue-rotate(180deg)}
+html.light .top .nav a:hover,html.light .top .nav a.hl:hover{color:#171D25!important}
+html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){color:#EDF0F4!important}
+@media(max-width:760px){.top .nav{gap:3px;padding:3px 0 8px}.top .nav a{padding:10px 4px;font-size:12px;letter-spacing:-.01em;border-radius:5px;box-shadow:0 3px 0 #0F1318}.top .nav a:hover{--y:-4px;box-shadow:0 4px 0 var(--bd)}}
+@media (prefers-reduced-motion:reduce){.top .nav a{transition:none}}
 </style>
 <header class="top" id="topbar"><div class="in">
  <a class="brand" href="index.html" aria-label="Prafulla Pathak, home"><span class="mono" aria-hidden="true"><svg class="sig" viewBox="0 0 520 540" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round" d="M121 501C124 498 123 493 119 488C118 485 116 482 115 480C114 477 112 472 110 469C106 462 106 462 105 433C105 400 105 394 110 383C112 379 114 373 115 369C117 359 133 327 142 315C148 307 159 304 183 304C191 304 193 304 198 306C206 311 216 319 223 328C231 338 233 341 233 347C233 363 243 371 252 362C259 356 262 345 263 322C264 306 264 306 268 297C272 289 272 287 273 277C274 268 274 266 278 258C280 253 282 247 283 243C285 234 287 231 298 219C309 206 318 195 321 188C323 185 326 180 328 177C330 173 336 162 341 151C351 132 351 131 352 122C353 116 353 110 353 108C351 97 342 89 335 90C331 91 319 102 315 108C313 111 310 116 308 119C306 121 303 126 302 130C300 133 298 138 296 141C294 144 292 147 291 149C291 151 289 155 287 159C285 163 283 168 282 170C281 173 279 178 278 181C276 185 274 191 273 195C271 201 270 206 267 210C265 214 263 218 262 220C260 227 250 236 225 252C210 262 204 265 198 268C195 269 190 271 187 273C183 276 182 276 168 277C154 278 154 278 146 282C134 289 130 289 112 280C98 274 95 271 90 262C86 253 85 248 86 224C87 203 87 202 90 194C94 185 95 179 95 166C96 157 96 154 99 148C101 144 103 137 105 133C112 115 122 110 154 109C169 108 174 108 178 106C196 99 194 100 215 99C234 98 234 98 245 94C255 90 256 90 273 90C289 89 290 89 299 86C313 81 317 80 334 79C350 78 352 78 362 74C372 71 373 71 392 70C404 69 415 69 419 68C423 68 426 68 429 70C436 72 442 71 449 67C453 65 458 62 461 61C480 57 487 44 478 35C471 29 465 28 453 34C444 38 444 38 425 39C398 40 396 41 385 45C376 48 375 48 356 49C335 50 332 50 320 56C314 58 312 58 295 59C277 60 277 60 267 64C256 68 256 68 238 69C219 70 220 70 204 76C199 78 196 78 180 79C160 80 160 80 152 84C139 89 132 89 123 83C111 75 105 76 95 87C86 98 84 98 60 99C40 100 37 100 33 106C27 112 27 122 32 127C35 130 38 130 49 125C60 120 67 119 72 120C78 122 78 122 77 141C76 158 76 158 72 166C68 174 68 174 67 208C66 249 67 266 70 272C74 282 90 296 104 303C114 307 114 309 108 325C106 329 103 335 102 338C99 342 98 346 97 352C96 358 94 363 91 368C87 376 87 376 87 402C86 416 86 436 87 447C88 466 88 466 91 471C92 473 94 478 95 480C98 487 99 489 104 495C112 504 117 506 121 501ZM409 319C412 317 413 314 415 302C417 289 407 278 394 278C381 278 372 287 376 295C377 297 400 320 402 321C405 323 407 322 409 319ZM229 298C221 290 222 281 232 276C243 271 246 274 245 285C243 302 238 306 229 298Z"/></svg></span><span class="wm">Prafulla Pathak</span></a>
  <nav class="nav" aria-label="Site" id="sitenav"><span class="pill" aria-hidden="true"></span><a href="#about" data-c="home">About</a><a href="blog.html" data-c="blog">Blog</a><a href="commentary.html" data-c="comm">Commentary</a><a href="art.html" data-c="art">Art</a><a href="contact.html" data-c="cont">Contact</a></nav>
- <div class="ctl"><button type="button" class="lamp" id="lamp" aria-label="Switch on the lights" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="cord"><path d="M12 0v5" stroke="currentColor" stroke-width="1.4"/><circle class="glow" cx="12" cy="13.5" r="9" fill="rgba(255,220,150,.35)"/><path d="M12 5.2a5.6 5.6 0 0 0-3.4 10.1c.6.5 1 1.2 1 2v.7h4.8v-.7c0-.8.4-1.5 1-2A5.6 5.6 0 0 0 12 5.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20.6h4M10.6 22.6h2.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></g></svg><span class="tip">Lights on</span></button></div>
+ <div class="ctl"><button type="button" class="dn" id="lamp" role="switch" aria-checked="false" aria-label="Light mode" title="Day / night"><span class="sky" aria-hidden="true"><i class="st"></i><i class="st"></i><i class="st"></i><i class="st"></i><i class="cl"></i><i class="cl"></i></span><span class="knob" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 </div></header>
 
 
@@ -131,43 +164,40 @@ h1,h2,h3{font-weight:550!important}
 
 <!-- HERO -->
 <style>
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.orb{position:absolute;border-radius:50%;opacity:.34;z-index:-1;pointer-events:none;will-change:transform;scale:1.35}
-.o1{width:520px;height:520px;background:radial-gradient(circle,var(--blue),transparent 66%);left:-140px;top:-120px;animation:d1 26s ease-in-out infinite alternate}
-.o2{width:420px;height:420px;background:radial-gradient(circle,var(--lilac),transparent 66%);right:-120px;top:30%;animation:d2 32s ease-in-out infinite alternate}
-.o3{width:360px;height:360px;background:radial-gradient(circle,var(--peach),transparent 66%);left:35%;bottom:-220px;opacity:.22;animation:d3 28s ease-in-out infinite alternate}
-@keyframes d1{to{transform:translate(180px,140px) scale(1.15)}}
-@keyframes d2{to{transform:translate(-200px,-90px) scale(.9)}}
-@keyframes d3{to{transform:translate(-160px,-60px) scale(1.2)}}
-.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(185,203,230,.1),transparent 60%)}
-.stage{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,3.4vw,48px);padding-top:clamp(120px,15vh,150px);padding-bottom:clamp(46px,6vh,70px)}
-.me{position:relative;flex:none;width:132px;margin:14px 10px 0;will-change:transform,opacity}
-.me .halo{position:absolute;left:50%;top:-22%;width:156%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(207,198,236,.34),rgba(185,203,230,.16) 45%,transparent 70%)}
-.me .ring{position:absolute;left:50%;top:-16%;width:136%;aspect-ratio:1;margin-left:-68%;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 14s linear infinite;opacity:.8}
-.me img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
-
-.front{position:relative;z-index:2;text-align:left}
-.role{font-size:14px;letter-spacing:.02em;color:#C9D1DB;margin:0 0 6px;animation:up .55s .3s both}
-.nm{margin:0;white-space:nowrap;line-height:.9;font-size:120px;text-shadow:0 6px 40px rgba(23,29,37,.55)}
-.nm span{display:inline-block;animation:up .55s cubic-bezier(.2,.8,.2,1) both}
-.nm span+span{animation-delay:.12s}
-@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.tag{font:300 italic clamp(16px,1.3vw,18px)/1.4 var(--d);margin:10px 0 8px;color:#D3D9E1;max-width:26em;animation:up .55s .25s both}
-.now{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;color:var(--muted);font-size:14px;margin:0;animation:up .55s .4s both}
-.rot{display:inline-grid;overflow:hidden;height:34px;vertical-align:middle}
-.rot span{grid-area:1/1;font:italic 400 18px/34px var(--d);color:var(--sage);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.rot span.on{transform:none}.rot span.out{transform:translateY(-110%)}
-@media(max-width:700px){.stage{gap:18px;padding-top:96px;padding-bottom:36px;justify-content:flex-start}.me{width:80px;margin:8px 6px 0 16px}.now{font-size:13px}.rot span{font-size:16px}}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;z-index:-1;right:-10%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(207,198,236,.16),rgba(185,203,230,.07) 40%,transparent 68%);pointer-events:none}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,80px);padding-top:clamp(128px,17vh,170px);padding-bottom:clamp(54px,8vh,90px)}
+.kick{margin:0 0 18px;font:500 12.5px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:up .5s both}
+.nm{margin:0;font-size:clamp(42px,6.6vw,96px);line-height:.95;letter-spacing:-.02em;animation:up .55s .05s both}
+.nm em{font-style:italic;font-weight:400;color:var(--lilac)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tag{font:400 italic clamp(17px,1.5vw,20px)/1.45 var(--d);margin:18px 0 30px;color:#D3D9E1;max-width:28em;animation:up .55s .12s both}
+/* split-flap board */
+.board{animation:up .55s .2s both}
+.board small{display:block;margin-bottom:10px;font:500 11.5px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.flap{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}
+.flap i{position:relative;width:clamp(15px,1.75vw,24px);height:clamp(22px,2.5vw,34px);border-radius:3px;background:linear-gradient(#232C38 0 49%,#1A222C 51% 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 rgba(0,0,0,.35);display:grid;place-items:center;font:600 clamp(12px,1.35vw,18px)/1 var(--f);font-style:normal;color:#F2F4F8;text-transform:uppercase;overflow:hidden}
+.flap i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.flap i.sp{background:linear-gradient(#1E2630 0 49%,#171E27 51% 100%);opacity:.55}
+.flap i.f{animation:flip .09s linear}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.15)}100%{transform:scaleY(1)}}
+/* mosaic portrait: tesserae that sharpen under the cursor */
+.mz{position:relative;margin:0;width:clamp(220px,20vw,280px);aspect-ratio:72/83;animation:up .6s .1s both;cursor:pointer;touch-action:manipulation}
+.mz canvas{position:absolute;left:-25%;top:-18%;width:150%;height:136%;pointer-events:none}
+html.light .mz canvas{filter:invert(1) hue-rotate(180deg)}
+.mz::before{content:"";position:absolute;inset:-18% -22% -6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(207,198,236,.16),rgba(185,203,230,.06) 60%,transparent);pointer-events:none}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) 112px;align-items:start;gap:16px}.front{display:contents}.nm,.tag{grid-column:1}.board{grid-column:1/-1}.mz{grid-column:2;grid-row:1/3;width:112px}}
+@media(max-width:760px){.stage{padding-top:104px;padding-bottom:40px}.hero::after{width:120%;right:-50%;top:-20%}}
+@media (prefers-reduced-motion:reduce){.sigw path{animation:none;stroke-dashoffset:0;fill-opacity:1}}
 </style>
 <header class="hero" id="top">
- <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="spot" id="spot"></div>
  <div class="stage wrap">
-  <div class="me" id="me"><div class="halo"></div><div class="ring"></div><img src="me-sm.webp" srcset="me-sm.webp 360w, me.webp 820w" sizes="(max-width:700px) 120px, 200px" fetchpriority="high" decoding="async" alt="Portrait of Prafulla Pathak" width="820" height="942"></div>
   <div class="front">
-   <h1 class="disp nm" id="nm"><span>Prafulla</span> <span>Pathak</span></h1>
+   <h1 class="disp nm">Prafulla Pathak</h1>
    <p class="tag">On institutions, ideas and the architecture of progress.</p>
-   <p class="now"><span>Currently thinking about</span> <span class="rot" id="rot"><span class="on">state capacity</span><span>industrial depth</span><span>regulatory drag</span><span>cities that work</span><span>colonial institutions</span><span>how societies build</span></span></p>
+   <div class="board" aria-live="polite"><small>Currently thinking about</small><div class="flap" id="flap" aria-label="state capacity"></div></div>
   </div>
+  <figure class="mz" id="mz" aria-label="Mosaic portrait of Prafulla Pathak" role="img"><canvas id="mzc"></canvas></figure>
  </div>
 </header>
 
@@ -185,7 +215,7 @@ h1,h2,h3{font-weight:550!important}
   <span class="lab">About</span>
   <div class="cols">
    <p>Prafulla Pathak is a public policy practitioner and writer interested in how institutions work, the political economy of development, and the relationship between the state, markets and society.</p>
-   <p>Trained in law, he works on regulatory and institutional reform, state capacity and economic governance, across defence, mobility, urban development and energy. He is Team Lead, Policy and Governance at NFPRC Foundation, and a <a class="artl" href="art.html">visual artist</a> drawn to history, political thought and culture.</p>
+   <p>Trained in law, Prafulla works across the policy space, from ease of doing business and ease of living to the conditions for economic growth. His core interests are defence, mobility, urban development and energy. He is Team Lead, Policy and Governance at NFPRC Foundation, and a <a class="artl" href="art.html">visual artist</a> drawn to history, political thought and culture.</p>
   </div>
  </div>
 </section>
@@ -198,15 +228,16 @@ h1,h2,h3{font-weight:550!important}
 .bp h3{margin:0 0 4px;font:400 clamp(21px,2.1vw,28px)/1.2 var(--d)}
 .bp p{margin:0;color:var(--muted)}
 .bp:hover h3{color:var(--lilac);font-style:italic}
-.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.bcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(237,240,244,.02);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.bcard{display:flex;flex-direction:column;gap:6px;text-decoration:none;padding:12px 12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(237,240,244,.02);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .35s}
 .bcard:hover{transform:translateY(-4px);border-color:rgba(242,168,138,.45)}
-.bth{display:block;aspect-ratio:16/8;border-radius:10px;overflow:hidden;background:var(--bg);padding:10px;margin-bottom:6px}
-.bth svg{display:block;width:100%;height:100%}
-.bd{font-size:13px;color:var(--muted)}
-.bcard h3{margin:0;font:400 19px/1.25 var(--d)}
+.bth{display:block;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#0d1117;margin-bottom:6px}
+.bth img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.bcard:hover .bth img{transform:scale(1.04)}
+.bcard .bd{font-size:12.5px;padding:0 4px}
+.bcard h3{margin:0;padding:0 4px;font:400 17.5px/1.25 var(--d)!important}
 .bcard:hover h3{color:var(--c-blog);font-style:italic}
-.bcard p{margin:0;font-size:15px;color:var(--muted)}
+.bcard p{margin:0;padding:0 4px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .empty{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;display:flex;align-items:center;gap:18px;font:300 italic 22px/1.4 var(--d);color:#C7CDD5}
 .empty i{width:10px;height:10px;border-radius:50%;background:var(--lilac);box-shadow:0 0 0 0 rgba(207,198,236,.6);animation:pulse 2.4s infinite;flex:none}
 @keyframes pulse{70%{box-shadow:0 0 0 12px rgba(207,198,236,0)}100%{box-shadow:0 0 0 0 rgba(207,198,236,0)}}
@@ -244,20 +275,17 @@ h1,h2,h3{font-weight:550!important}
 .strip{padding:clamp(44px,5.5vw,72px) 0 clamp(40px,5vw,64px)}
 .strip .sh{margin-bottom:26px}
 .belt{overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+@media(min-width:861px) and (hover:hover){.belt{perspective:1300px;perspective-origin:50% 40%;padding:18px 0 28px}.belt .row{transform:rotateY(-9deg) rotateX(5deg);transform-style:preserve-3d}.sc:hover{transform:translateY(-6px) translateZ(30px)}}
 .belt::-webkit-scrollbar{display:none}.belt.drag{cursor:grabbing}.belt .row{display:inline-flex;gap:14px;padding:8px 0}
 
-.sc{flex:none;width:210px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;position:relative;text-decoration:none;color:var(--text);background:#1A212A;white-space:normal;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.sc::before{content:"";position:absolute;inset:-25%;z-index:-2;background:var(--g);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.sc::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.sc:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.sc:hover::before{transform:scale(1.18) rotate(10deg)}
-.sc svg.mo{position:absolute;left:0;right:0;top:0;width:100%;height:68%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.sc:hover svg.mo{transform:scale(1.06)}
-.sc .tx{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(to top,rgba(20,26,33,.92) 40%,transparent);display:flex;flex-direction:column;gap:8px}
-.sc .no{position:absolute;top:14px;left:16px;font:500 12px var(--f);letter-spacing:.04em;color:rgba(237,240,244,.85)}
-.sc .d{font-size:12px;color:#C9D0DA}
-.sc h3{margin:0;font:400 19px/1.12 var(--d);letter-spacing:-.01em}
-.sc:hover h3{font-style:italic}
+.sc{flex:none;width:200px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);white-space:normal;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sc .im{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#1A212A;box-shadow:0 18px 36px -20px rgba(0,0,0,.85),0 0 0 1px rgba(237,240,244,.08);margin-bottom:6px}
+.sc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.sc:hover img{transform:scale(1.05)}
+.sc .d{font-size:12px;color:var(--muted)}
+.sc h3{margin:0;font:400 15.5px/1.3 var(--d)!important}
+.sc:hover h3{color:var(--peach)}
+@media(max-width:760px){.sc{width:160px}.sc h3{font-size:14.5px!important}}
 </style>
 <section class="strip" aria-label="Essays on Substack">
  <div class="wrap"><div class="sh rv"><h2 class="disp">Also on <i style="color:var(--sage)">Sarngarava</i></h2><p><span>A Substack on history and culture.</span> <a href="https://sarngarava.substack.com/" target="_blank" rel="noopener" style="color:var(--text)">Visit ↗</a></p></div></div>
@@ -319,15 +347,15 @@ const SUB=[
 ];
 
 /* hero motion */
-{const sp=$$('#rot span');let i=0;if(!still)setInterval(()=>{sp[i].className='out';const p=i;i=(i+1)%sp.length;sp[i].className='on';setTimeout(()=>{if(sp[p].className==='out')sp[p].className=''},700)},2400)}
-{const h=$('#top'),s=$('#spot');let q=null;h.addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=null;const r=h.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
-
-/* name fits the width; photo sinks behind it on scroll */
-const nm=$('#nm'),me=$('#me');
-const fit=()=>{nm.style.fontSize=(innerWidth>700?60:Math.min(36,(innerWidth-150)/7.2))+'px'};
-fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
-const sink=()=>{return;const y=Math.min(scrollY,innerHeight);me.style.translate=`0 ${y*.42}px`;me.style.opacity=Math.max(0,1-y/(innerHeight*.75))};
-addEventListener('scroll',sink,{passive:true});sink();
+/* split-flap board: letters flip into each new topic */
+{const W=['state capacity','industrial depth','regulatory drag','cities that work','energy transitions','how societies build','defence production','land markets','the new licence raj','compliance burden','urban mobility','rules vs discretion','municipal finance','ease of business','ancient capitals','institutional trust','making at scale','courts & contracts','the future grid','reform by deletion'],N=Math.max(...W.map(w=>w.length)),el=$('#flap'),AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ el.innerHTML='<i></i>'.repeat(N);const T=[...el.children];
+ const show=(w,inst)=>{el.setAttribute('aria-label',w);const s=w.toUpperCase().padEnd(N,' ');
+  T.forEach((t,k)=>{const ch=s[k];if(inst||still){t.textContent=ch===' '?'':ch;t.classList.toggle('sp',ch===' ');return}
+   let n=ch===' '?1:2+((k*7)%3);setTimeout(function step(){t.classList.remove('f');void t.offsetWidth;t.classList.add('f');
+    if(--n<=0){t.textContent=ch===' '?'':ch;t.classList.toggle('sp',ch===' ')}else{t.textContent=AB[(Math.random()*26)|0];t.classList.remove('sp');setTimeout(step,90)}},k*45)})};
+ let i=0;show(W[0],true);if(!still){let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(el);setInterval(()=>{if(!vis||document.hidden)return;i=(i+1)%W.length;show(W[i])},3600)}}
+/* portrait: the glass slides partly aside after load; tap toggles on phones */
 /* work */
 
 
@@ -335,33 +363,17 @@ addEventListener('scroll',sink,{passive:true});sink();
 /* commentary (slim) */
 $('#cml').innerHTML=POL.filter(p=>p[0]!=='Swarajya').map(p=>`<a href="${p[4]}" ${ext}><span class="p">${esc(p[0])}</span><h3>${esc(p[1])}</h3><span class="y">${p[2]} ↗</span></a>`).join('');
 /* blog */
-$('#posts').innerHTML=(BLOG.length?`<div class="bcards">${BLOG.slice(0,3).map(b=>`<a class="bcard" href="blog.html#${esc(b.slug)}"><span class="bth">${b.cover||''}</span><span class="bd">${fm(b.date)}</span><h3>${esc(b.title)}</h3><p>${esc(b.dek||'')}</p></a>`).join('')}</div>`:`<div class="empty"><i></i>The first posts are on their way.</div>`)+`<p style="margin:22px 0 0"><a href="blog.html" style="color:var(--c-blog);text-decoration:none;font-weight:500">Read The Fine Print →</a></p>`;
+$('#posts').innerHTML=(BLOG.length?`<div class="bcards">${BLOG.slice(0,3).map(b=>`<a class="bcard" href="blog.html#${esc(b.slug)}"><span class="bth">${b.cover?`<img src="${b.cover.replace('.webp','-800.webp')}" alt="" width="800" height="500" loading="lazy" decoding="async">`:''}</span><span class="bd">${fm(b.date)}</span><h3>${esc(b.title)}</h3><p>${esc(b.dek||'')}</p></a>`).join('')}</div>`:`<div class="empty"><i></i>The first posts are on their way.</div>`)+`<p style="margin:22px 0 0"><a href="blog.html" style="color:var(--c-blog);text-decoration:none;font-weight:500">Read The Fine Print →</a></p>`;
 
 
 /* covers: glowing colour fields with a fine line motif for each essay */
-const GR=[
- 'radial-gradient(circle at 30% 30%,#F4B49C 0,transparent 42%),radial-gradient(circle at 75% 55%,#B9A8EE 0,transparent 45%),radial-gradient(circle at 40% 85%,#9FBCEB 0,transparent 45%),#2A2F45',
- 'radial-gradient(circle at 70% 25%,#B9A8EE 0,transparent 45%),radial-gradient(circle at 25% 60%,#9FBCEB 0,transparent 45%),radial-gradient(circle at 80% 90%,#F4B49C 0,transparent 40%),#22283E',
- 'radial-gradient(circle at 25% 25%,#9FBCEB 0,transparent 45%),radial-gradient(circle at 80% 45%,#9FD0AE 0,transparent 42%),radial-gradient(circle at 35% 90%,#B9A8EE 0,transparent 45%),#1E2C3A',
- 'radial-gradient(circle at 75% 30%,#F4B49C 0,transparent 40%),radial-gradient(circle at 20% 45%,#B9A8EE 0,transparent 45%),radial-gradient(circle at 60% 90%,#9FD0AE 0,transparent 45%),#2B2638',
- 'radial-gradient(circle at 30% 20%,#9FD0AE 0,transparent 42%),radial-gradient(circle at 75% 60%,#9FBCEB 0,transparent 45%),radial-gradient(circle at 25% 85%,#F4B49C 0,transparent 40%),#1F2D33',
- 'radial-gradient(circle at 65% 25%,#9FBCEB 0,transparent 42%),radial-gradient(circle at 25% 50%,#F4B49C 0,transparent 42%),radial-gradient(circle at 75% 85%,#B9A8EE 0,transparent 45%),#262A40'];
-function motif(k){const W='#FFFFFF',s=[];
- if(k===0){for(let i=1;i<9;i++)s.push(`<circle cx="150" cy="135" r="${i*12}" fill="none" stroke="${W}" stroke-opacity="${.9-i*.08}" stroke-width="${i===5?2.2:.9}"/>`);s.push(`<circle cx="150" cy="135" r="4" fill="${W}"/>`)}
- else if(k===1){for(let i=1;i<14;i++)s.push(`<ellipse cx="${150+i*.7}" cy="${140-i*1.1}" rx="${i*7}" ry="${i*8.6}" fill="none" stroke="${W}" stroke-opacity=".75" stroke-width="${i%4?.8:1.6}"/>`)}
- else if(k===2){for(let a=0;a<6;a++){const r=a*Math.PI/3,x=150+84*Math.cos(r),y=135+84*Math.sin(r);s.push(`<path d="M150 135L${x.toFixed(1)} ${y.toFixed(1)}" stroke="${W}" stroke-width="1.4"/>`);for(const q of[.45,.72])for(const d of[-.6,.6]){const px=150+84*q*Math.cos(r),py=135+84*q*Math.sin(r);s.push(`<path d="M${px.toFixed(1)} ${py.toFixed(1)}l${(18*Math.cos(r+d)).toFixed(1)} ${(18*Math.sin(r+d)).toFixed(1)}" stroke="${W}" stroke-width="1"/>`)}}s.push(`<circle cx="150" cy="135" r="5" fill="${W}"/>`)}
- else if(k===3){for(let i=0;i<4;i++){const x=45+i*70;s.push(`<path d="M${x} 70V230M${x-11} 80H${x+11}" stroke="${W}" stroke-width="1.4"/>`)}s.push(`<path d="M10 84C50 100 80 100 115 84C150 100 185 100 220 84C255 100 280 100 300 88" fill="none" stroke="${W}" stroke-opacity=".8"/>`);let x=40;for(const c of'-.-..-.-.--.'){s.push(c==='-'?`<rect x="${x}" y="150" width="14" height="5" fill="${W}"/>`:`<circle cx="${x+3}" cy="152.5" r="3.5" fill="${W}"/>`);x+=c==='-'?21:12}}
- else if(k===4){for(let i=0;i<5;i++)s.push(`<path d="M85 ${70+i*30}L150 ${105+i*30}L215 ${70+i*30}" fill="none" stroke="${W}" stroke-width="${i===2?3.2:1.2}" stroke-opacity=".9"/>`)}
- else{[[118,115],[182,115],[150,170]].forEach(([x,y])=>s.push(`<circle cx="${x}" cy="${y}" r="52" fill="none" stroke="${W}" stroke-width="1.3" stroke-opacity=".9"/>`));s.push(`<circle cx="150" cy="133" r="4" fill="${W}"/>`)}
- return `<svg class="mo" viewBox="0 0 300 272" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${s.join('')}</svg>`}
-/* substack belt */
-{const cards=SUB.map((s,i)=>`<a class="sc" href="${s[2]}" ${ext} style="--g:${GR[i]}">${motif(i)}<span class="tx"><span class="d">${fm(s[1])} ↗</span><h3>${esc(s[0])}</h3></span></a>`).join('');$('#belt').innerHTML=cards+cards.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}
+{const cards=SUB.map((s,i)=>`<a class="sc" href="${s[2]}" ${ext}><span class="im"><img src="sub/s${i+1}.webp" alt="" width="420" height="560" loading="lazy" decoding="async" draggable="false"></span><span class="d">${fm(s[1])} ↗</span><h3>${esc(s[0])}</h3></a>`).join('');$('#belt').innerHTML=cards+cards.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}
 
 /* substack belt: slow drift, drag with mouse, swipe on touch */
 {const belt=$('.belt');if(belt){let hover=false,drag=false,touch=false,moved=0,sx=0,sl=0;
  const half=()=>belt.querySelector('.row').scrollWidth/2;
  const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0)belt.scrollLeft+=h};
- let pos=1,vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(belt);const tick=()=>{if(vis&&!document.hidden){if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;}if(vis&&!document.hidden&&!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
+ let pos=1,vis=false;const coarse=matchMedia('(hover:none)').matches;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(belt);const tick=()=>{if(coarse)return;if(vis&&!document.hidden){if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;}if(vis&&!coarse&&!document.hidden&&!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
  belt.scrollLeft=1;requestAnimationFrame(tick);
  belt.addEventListener('mouseenter',()=>hover=true);belt.addEventListener('mouseleave',()=>{hover=false;drag=false;belt.classList.remove('drag')});
  belt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=0;sx=e.clientX;sl=belt.scrollLeft;belt.classList.add('drag')});
@@ -387,6 +399,31 @@ const onS=()=>{let cur='';ids.forEach(id=>{const e=document.getElementById(id);i
 addEventListener('scroll',onS,{passive:true});onS();
 }
 
+/* mosaic portrait: sharp tiles that ripple from the cursor and scatter on click */
+{const fig=document.getElementById('mz'),cv=document.getElementById('mzc');if(fig&&cv){const img=new Image();img.src='mosaic.png';img.onload=()=>{
+ const GW=72,GH=83,t=document.createElement('canvas');t.width=GW;t.height=GH;const tc=t.getContext('2d');tc.drawImage(img,0,0);
+ const px=tc.getImageData(0,0,GW,GH).data;
+ const ramp=[[23,29,37],[44,52,74],[92,108,146],[148,166,204],[200,196,232],[242,230,218]];
+ const col=l=>{l=Math.min(1,Math.max(0,l));const p=l*(ramp.length-1),k=Math.min(ramp.length-2,Math.floor(p)),f=p-k,a=ramp[k],b=ramp[k+1];return `rgb(${a[0]+(b[0]-a[0])*f|0},${a[1]+(b[1]-a[1])*f|0},${a[2]+(b[2]-a[2])*f|0})`};
+ const T=[];for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const k=(j*GW+i)*4;if(px[k+3]<115)continue;T.push({i,j,c:col(px[k]/255*1.04+(Math.random()-.5)*.05),ox:(Math.random()-.5)*30,oy:(Math.random()-.5)*30+20,vx:0,vy:0})}
+ const ctx=cv.getContext('2d');let W=0,S=1,mx=-1e3,my=-1e3,raf=0,burst=0,CW=0,CH=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),f=fig.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=f.width;S=W/GW;CW=r.width;CH=r.height;cv.width=r.width*d|0;cv.height=r.height*d|0;ctx.setTransform(d,0,0,d,(f.left-r.left)*d,(f.top-r.top)*d)};
+ const step=now=>{raf=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();const R=W*.17,g=.8,sz=S-g,hold=now<burst;let moving=false;
+  for(const p of T){const hx=(p.i+.5)*S,hy=(p.j+.5)*S;let tx=0,ty=0;
+   if(!hold){const dx=hx-mx,dy=hy-my,d=Math.hypot(dx,dy);if(d<R&&d>0){const f=(1-d/R)**2*S*2.2;tx=dx/d*f;ty=dy/d*f}}
+   if(hold){p.vy+=.35}else{p.vx+=(tx-p.ox)*.09;p.vy+=(ty-p.oy)*.09}
+   p.vx*=hold?.97:.78;p.vy*=hold?.97:.78;p.ox+=p.vx;p.oy+=p.vy;
+   if(Math.abs(p.vx)+Math.abs(p.vy)>.02||Math.abs(p.ox-tx)+Math.abs(p.oy-ty)>.15)moving=true;
+   ctx.fillStyle=p.c;ctx.fillRect(p.i*S+g/2+p.ox,p.j*S+g/2+p.oy,sz,sz)}
+  if(moving||hold)req()};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ size();req();addEventListener('resize',()=>{size();req()});
+ fig.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=fig.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;req()});
+ fig.addEventListener('pointerleave',()=>{mx=my=-1e3;req()});
+ fig.addEventListener('click',e=>{const r=fig.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;
+  for(const p of T){const dx=(p.i+.5)*S-cx,dy=(p.j+.5)*S-cy,d=Math.hypot(dx,dy)||1,f=(4+Math.random()*9)*(1.2-Math.min(1,d/W));p.vx+=dx/d*f+(Math.random()-.5)*3;p.vy+=dy/d*f-3-Math.random()*4}
+  burst=performance.now()+650;mx=my=-1e3;req()});
+}}}
 /* masthead: sliding highlight, frosted on scroll, latest-essay pill */
 {const nav=document.getElementById('sitenav'),pill=nav.querySelector('.pill'),bar=document.getElementById('topbar');let hov=null;
  const place=a=>{nav.querySelectorAll('a').forEach(x=>x.classList.toggle('hl',x===a));if(!a){pill.style.opacity=0;return}pill.dataset.c=a.dataset.c||'home';pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';pill.style.opacity=1};
@@ -400,9 +437,9 @@ addEventListener('scroll',onS,{passive:true});onS();
 {const st=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* the lamp: pull the cord, the lights come on */
  const lamp=document.getElementById('lamp'),R=document.documentElement;
- const apply=on=>{R.classList.toggle('light',on);lamp.setAttribute('aria-pressed',on);lamp.querySelector('.tip').textContent=on?'Lights off':'Lights on';lamp.setAttribute('aria-label',on?'Switch off the lights':'Switch on the lights');sv('pp-light',on?'1':'0')};
+ const apply=on=>{R.classList.toggle('light',on);lamp.setAttribute('aria-checked',on);sv('pp-light',on?'1':'0')};
  if(st('pp-light')==='1')apply(true);
- lamp.addEventListener('click',()=>{lamp.classList.remove('pull');void lamp.offsetWidth;lamp.classList.add('pull');
+ lamp.addEventListener('click',()=>{
   const on=!R.classList.contains('light'),r=lamp.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(on);return}
   R.classList.add('vt-lamp');const t=document.startViewTransition(()=>apply(on));t.finished.finally(()=>R.classList.remove('vt-lamp'));

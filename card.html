@@ -5,15 +5,20 @@
 <meta name="theme-color" content="#10151B">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prafulla Pathak · Card</title>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-rupee.woff2) format("woff2");font-weight:100 900;font-style:normal italic;unicode-range:U+20B9;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+
 <meta name="claude:search" content="A digital visiting card for a public policy practitioner and writer: black-and-white portrait in a pastel ring on a dark card, name, role, contact details and a QR code, with buttons to visit the website, email, call, save the contact and open social profiles.">
 <meta name="description" content="Prafulla Pathak: Public Policy Professional and Lawyer. Team Lead, Policy and Governance, NFPRC Foundation. prafullapathak.com">
 <meta property="og:title" content="Prafulla Pathak">
 <meta property="og:description" content="Public Policy Professional and Lawyer. Team Lead, Policy and Governance, NFPRC Foundation.">
 <meta property="og:url" content="https://prafullapathak.com/card">
-<meta property="og:image" content="https://prafullapathak.com/me.webp">
+<meta property="og:image" content="https://prafullapathak.com/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#171D25;--bg2:#1E2630;--text:#EDF0F4;--muted:#A2ABB7;--line:rgba(237,240,244,.14);--blue:#B9CBE6;--sage:#BFD6C4;--lilac:#CFC6EC;--peach:#F2C9B8;--d:"Fraunces",Georgia,serif;--f:"Hanken Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +37,8 @@ a{color:inherit;text-decoration:none}
 .me .ring{position:absolute;left:50%;top:-7%;width:112%;aspect-ratio:1;margin-left:-56%;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 14s linear infinite;opacity:.8}
 @keyframes mspin{to{rotate:360deg}}
 
-.me img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
+.me{width:116px!important;margin:6px auto 14px!important;aspect-ratio:1}.me .halo{top:-10%!important}.me .ring{top:0!important;width:100%!important;margin-left:-50%!important}
+.me .seal{position:absolute;inset:0;display:grid;place-items:center}.me .seal svg{width:52%;margin-left:6%}.me .seal path{fill:#EDF0F4;stroke:#EDF0F4;stroke-width:12;stroke-linejoin:round}
 h1{margin:6px 0 4px;text-align:center;font:400 38px/1 var(--d);font-variation-settings:"opsz" 144;letter-spacing:-.02em}
 .role{text-align:center;margin:0 0 4px;color:#D3D9E1;font:300 italic 17px/1.4 var(--d)}
 .org{text-align:center;margin:0 0 22px;color:var(--muted);font-size:13px}
@@ -64,7 +70,7 @@ h1{margin:6px 0 4px;text-align:center;font:400 38px/1 var(--d);font-variation-se
 <a class="home" href="index.html">← Back to home</a>
 <main class="wrap">
  <article class="card" aria-label="Visiting card">
-  <div class="me"><div class="halo"></div><div class="ring"></div><img src="me-sm.webp" srcset="me-sm.webp 360w, me.webp 820w" sizes="(max-width:700px) 120px, 200px" fetchpriority="high" decoding="async" alt="Prafulla Pathak" width="820" height="942"></div>
+  <div class="me"><div class="halo"></div><div class="ring"></div><span class="seal"><svg viewBox="0 0 520 540" aria-hidden="true"><path d="M121 501C124 498 123 493 119 488C118 485 116 482 115 480C114 477 112 472 110 469C106 462 106 462 105 433C105 400 105 394 110 383C112 379 114 373 115 369C117 359 133 327 142 315C148 307 159 304 183 304C191 304 193 304 198 306C206 311 216 319 223 328C231 338 233 341 233 347C233 363 243 371 252 362C259 356 262 345 263 322C264 306 264 306 268 297C272 289 272 287 273 277C274 268 274 266 278 258C280 253 282 247 283 243C285 234 287 231 298 219C309 206 318 195 321 188C323 185 326 180 328 177C330 173 336 162 341 151C351 132 351 131 352 122C353 116 353 110 353 108C351 97 342 89 335 90C331 91 319 102 315 108C313 111 310 116 308 119C306 121 303 126 302 130C300 133 298 138 296 141C294 144 292 147 291 149C291 151 289 155 287 159C285 163 283 168 282 170C281 173 279 178 278 181C276 185 274 191 273 195C271 201 270 206 267 210C265 214 263 218 262 220C260 227 250 236 225 252C210 262 204 265 198 268C195 269 190 271 187 273C183 276 182 276 168 277C154 278 154 278 146 282C134 289 130 289 112 280C98 274 95 271 90 262C86 253 85 248 86 224C87 203 87 202 90 194C94 185 95 179 95 166C96 157 96 154 99 148C101 144 103 137 105 133C112 115 122 110 154 109C169 108 174 108 178 106C196 99 194 100 215 99C234 98 234 98 245 94C255 90 256 90 273 90C289 89 290 89 299 86C313 81 317 80 334 79C350 78 352 78 362 74C372 71 373 71 392 70C404 69 415 69 419 68C423 68 426 68 429 70C436 72 442 71 449 67C453 65 458 62 461 61C480 57 487 44 478 35C471 29 465 28 453 34C444 38 444 38 425 39C398 40 396 41 385 45C376 48 375 48 356 49C335 50 332 50 320 56C314 58 312 58 295 59C277 60 277 60 267 64C256 68 256 68 238 69C219 70 220 70 204 76C199 78 196 78 180 79C160 80 160 80 152 84C139 89 132 89 123 83C111 75 105 76 95 87C86 98 84 98 60 99C40 100 37 100 33 106C27 112 27 122 32 127C35 130 38 130 49 125C60 120 67 119 72 120C78 122 78 122 77 141C76 158 76 158 72 166C68 174 68 174 67 208C66 249 67 266 70 272C74 282 90 296 104 303C114 307 114 309 108 325C106 329 103 335 102 338C99 342 98 346 97 352C96 358 94 363 91 368C87 376 87 376 87 402C86 416 86 436 87 447C88 466 88 466 91 471C92 473 94 478 95 480C98 487 99 489 104 495C112 504 117 506 121 501ZM409 319C412 317 413 314 415 302C417 289 407 278 394 278C381 278 372 287 376 295C377 297 400 320 402 321C405 323 407 322 409 319ZM229 298C221 290 222 281 232 276C243 271 246 274 245 285C243 302 238 306 229 298Z"/></svg></span></div>
   <h1>Prafulla Pathak</h1>
   <p class="role">Public Policy Professional and Lawyer</p>
   <p class="org">Team Lead, Policy and Governance, NFPRC Foundation</p>
