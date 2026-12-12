@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#16131C">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Prafulla Pathak</title>
 <meta name="description" content="Contact Prafulla Pathak: email, phone, X, LinkedIn and Substack.">
@@ -11,7 +12,7 @@
 <meta property="og:image" content="https://prafullapathak.com/me.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316131C'/%3E%3Crect x='18' y='20' width='28' height='24' rx='2' fill='none' stroke='%23CFC6EC' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#16131C;--text:#EEEAF3;--muted:#A49DB0;--line:rgba(238,234,243,.13);--sage:#CFC6EC;--sage2:#B3A6E0;
 --blue:#B9CBE6;--lilac:#CFC6EC;--peach:#F2C9B8;--paper:#F2F0F5;--ink:#221D2B;--d:"Fraunces",Georgia,serif;--f:"Hanken Grotesk",system-ui,sans-serif}
@@ -73,6 +74,21 @@ main{max-width:980px;margin:0 auto;padding:clamp(104px,14vh,132px) clamp(16px,4v
 .btns a:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 html.light .back,html.light .face{filter:invert(1) hue-rotate(180deg)}
 html.light .front img,html.light .stamp img{filter:none}
+/* the postcard arrives in an envelope (once per visit) */
+.scene{position:relative}
+.rise{position:relative;z-index:2}
+.env{position:absolute;left:-1.5%;right:-1.5%;bottom:-6px;height:64%;pointer-events:none;display:none;border-radius:6px}
+.eback{background:#CBC2DA;z-index:1}
+.efront{z-index:3;background:linear-gradient(160deg,transparent 49.6%,rgba(34,29,43,.08) 50%,transparent 50.6%),linear-gradient(200deg,transparent 49.6%,rgba(34,29,43,.08) 50%,transparent 50.6%),#E6E0EE;clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%)}
+.eflap{z-index:4;background:#D9D1E5;clip-path:polygon(0 0,100% 0,50% 54%);transform-origin:50% 0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.scene.play{clip-path:inset(-400px -400px 0 -400px)}
+.scene.play .env{display:block;animation:envout .5s 1.3s cubic-bezier(.5,0,.75,0) forwards}
+.scene.play .eflap{animation:flap .5s .2s cubic-bezier(.4,0,.2,1) forwards,envout .5s 1.3s cubic-bezier(.5,0,.75,0) forwards}
+.scene.play .rise{animation:riseup .85s .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flap{0%{transform:perspective(1200px) rotateX(0);z-index:4}49%{z-index:4}50%{z-index:0}100%{transform:perspective(1200px) rotateX(178deg);z-index:0}}
+@keyframes riseup{from{transform:translateY(38%)}to{transform:none}}
+@keyframes envout{to{translate:0 40%;opacity:0}}
+html.light .env{filter:invert(1) hue-rotate(180deg)}
 @media(max-width:760px){
  main{padding-top:84px}
  .back{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -98,19 +114,18 @@ html.light .front img,html.light .stamp img{filter:none}
 </head>
 <body>
 <style>
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes turn{to{--a:360deg}}
+@keyframes mspin{to{rotate:360deg}}
 .top{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
-.top.solid{background:rgba(20,25,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(237,240,244,.1)}
+.top.solid{background:rgba(20,25,32,.94);border-color:rgba(237,240,244,.1)}
 .top .in{max-width:1280px;margin:0 auto;padding:12px clamp(16px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
 .brand{justify-self:start;display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
 .mono{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(23,29,37,.85);color:var(--text);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .mono .sig{width:23px;height:auto;margin:0 0 1px 2px;display:block}
-.mono::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a),var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 10s linear infinite}
+.mono::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 10s linear infinite;will-change:rotate}
 .brand:hover .mono{transform:rotate(-12deg) scale(1.06)}
 .wm{font:400 21px/1.05 var(--d);font-variation-settings:"opsz" 144;letter-spacing:-.01em}
 .wm small{display:block;font:400 12.5px/1.3 var(--f);letter-spacing:.02em;color:#B6BEC9;margin-top:3px}
-.nav{position:relative;display:flex;gap:2px;background:rgba(16,20,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(237,240,244,.2);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.nav{position:relative;display:flex;gap:2px;background:rgba(16,20,24,.86);border:1px solid rgba(237,240,244,.2);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
 .nav a{position:relative;z-index:1;font:500 15.5px/1 var(--f);text-decoration:none;padding:11px 17px;border-radius:40px;white-space:nowrap;color:#E4E9EF;transition:color .3s}
 .nav a:hover{color:var(--text)}
 .nav a.hl{color:#171D25}
@@ -131,9 +146,10 @@ html.light .lamp .glow{opacity:1}
 html.light{filter:invert(1) hue-rotate(180deg);background:#fff}
 html.light img,html.light .keep,html.light video,html.light .fig,html.light .feat .art,html.light .post-row .pv,html.light .bth{filter:invert(1) hue-rotate(180deg)}
 html.light .fig img{filter:none}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 @media(max-width:760px){
- .top.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,25,32,.95)}
+ .top.solid{background:rgba(20,25,32,.96)}
  .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:10px 8px}
  .wm{display:none}
  .mono{width:40px;height:40px}.mono .sig{width:22px}
@@ -173,23 +189,24 @@ h1,h2,h3{font-weight:550!important}
 
 <main>
  <div class="hd"><h1>Get in <i>touch</i></h1><p>No stamp required.</p></div>
- <div class="scene">
-  <div class="card" id="card">
+ <div class="scene" id="scene">
+  <div class="rise"><div class="card" id="card">
    <section class="face back" aria-label="Contact details">
     <div class="msg">
      <span class="sg" aria-hidden="true"><svg class="sig" viewBox="0 0 520 540" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="12" stroke-linejoin="round" d="M121 501C124 498 123 493 119 488C118 485 116 482 115 480C114 477 112 472 110 469C106 462 106 462 105 433C105 400 105 394 110 383C112 379 114 373 115 369C117 359 133 327 142 315C148 307 159 304 183 304C191 304 193 304 198 306C206 311 216 319 223 328C231 338 233 341 233 347C233 363 243 371 252 362C259 356 262 345 263 322C264 306 264 306 268 297C272 289 272 287 273 277C274 268 274 266 278 258C280 253 282 247 283 243C285 234 287 231 298 219C309 206 318 195 321 188C323 185 326 180 328 177C330 173 336 162 341 151C351 132 351 131 352 122C353 116 353 110 353 108C351 97 342 89 335 90C331 91 319 102 315 108C313 111 310 116 308 119C306 121 303 126 302 130C300 133 298 138 296 141C294 144 292 147 291 149C291 151 289 155 287 159C285 163 283 168 282 170C281 173 279 178 278 181C276 185 274 191 273 195C271 201 270 206 267 210C265 214 263 218 262 220C260 227 250 236 225 252C210 262 204 265 198 268C195 269 190 271 187 273C183 276 182 276 168 277C154 278 154 278 146 282C134 289 130 289 112 280C98 274 95 271 90 262C86 253 85 248 86 224C87 203 87 202 90 194C94 185 95 179 95 166C96 157 96 154 99 148C101 144 103 137 105 133C112 115 122 110 154 109C169 108 174 108 178 106C196 99 194 100 215 99C234 98 234 98 245 94C255 90 256 90 273 90C289 89 290 89 299 86C313 81 317 80 334 79C350 78 352 78 362 74C372 71 373 71 392 70C404 69 415 69 419 68C423 68 426 68 429 70C436 72 442 71 449 67C453 65 458 62 461 61C480 57 487 44 478 35C471 29 465 28 453 34C444 38 444 38 425 39C398 40 396 41 385 45C376 48 375 48 356 49C335 50 332 50 320 56C314 58 312 58 295 59C277 60 277 60 267 64C256 68 256 68 238 69C219 70 220 70 204 76C199 78 196 78 180 79C160 80 160 80 152 84C139 89 132 89 123 83C111 75 105 76 95 87C86 98 84 98 60 99C40 100 37 100 33 106C27 112 27 122 32 127C35 130 38 130 49 125C60 120 67 119 72 120C78 122 78 122 77 141C76 158 76 158 72 166C68 174 68 174 67 208C66 249 67 266 70 272C74 282 90 296 104 303C114 307 114 309 108 325C106 329 103 335 102 338C99 342 98 346 97 352C96 358 94 363 91 368C87 376 87 376 87 402C86 416 86 436 87 447C88 466 88 466 91 471C92 473 94 478 95 480C98 487 99 489 104 495C112 504 117 506 121 501ZM409 319C412 317 413 314 415 302C417 289 407 278 394 278C381 278 372 287 376 295C377 297 400 320 402 321C405 323 407 322 409 319ZM229 298C221 290 222 281 232 276C243 271 246 274 245 285C243 302 238 306 229 298Z"/></svg></span>
-     <p>For discussions, comments or collaborations, write in.</p>
+     <p>For correspondence, comments or collaboration, please reach out.</p>
      <p class="who"><b>— Prafulla</b></p>
     </div>
     <span class="div" aria-hidden="true"></span>
     <div class="addr">
-     <span class="stamp" aria-hidden="true"><img src="art/work-5.webp" alt=""></span>
+     <span class="stamp" aria-hidden="true"><img src="art/stamp.webp" alt="" width="96" height="116"></span>
      <span class="pm" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="pc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.4"/><text font-family="Hanken Grotesk,sans-serif" font-size="10.5" letter-spacing="2.4" fill="currentColor"><textPath href="#pc">PRAFULLAPATHAK.COM · 2026 ·</textPath></text><text x="60" y="66" text-anchor="middle" font-family="Fraunces,serif" font-style="italic" font-size="17" fill="currentColor">Dec</text></svg></span>
      <div class="lines"><a class="ln" href="mailto:contact@prafullapathak.com"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Email</small><b>contact@prafullapathak.com</b></a><a class="ln" href="tel:+919643060817"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><small>Phone</small><b>+91 96430 60817</b></a><a class="ln" href="https://x.com/sarngarava" target=_blank rel=noopener><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span><small>X</small><b>@sarngarava</b></a><a class="ln" href="https://www.linkedin.com/in/prafulla-pathak/" target=_blank rel=noopener><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><small>LinkedIn</small><b>prafulla-pathak</b></a><a class="ln" href="https://sarngarava.substack.com/" target=_blank rel=noopener><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 8.24H1.46V5.41h21.08v2.83zM1.46 10.81V24L12 18.11 22.54 24V10.81H1.46zM22.54 0H1.46v2.84h21.08V0z"/></svg></span><small>Substack</small><b>Sarngarava</b></a></div>
     </div>
    </section>
-   <figure class="face front" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="art/work-7.webp"><img src="art/postcard.webp" alt="" loading="lazy"></picture><figcaption><span>Greetings from Bharatavarsha</span><small>Painting by Prafulla Pathak</small></figcaption></figure>
-  </div>
+   <figure class="face front" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="art/work-7-900.webp"><img src="art/postcard.webp" alt="" loading="lazy"></picture><figcaption><span>Greetings from Bharatavarsha</span><small>Painting by Prafulla Pathak</small></figcaption></figure>
+  </div></div>
+  <i class="env eback" aria-hidden="true"></i><i class="env efront" aria-hidden="true"></i><i class="env eflap" aria-hidden="true"></i>
  </div>
  <div class="under">
   <button class="turn" id="turn" type="button" aria-pressed="false"><span aria-hidden="true">↻</span><em style="font-style:normal" id="turnt">Turn the postcard over</em></button>
@@ -197,6 +214,8 @@ h1,h2,h3{font-weight:550!important}
  </div>
 </main>
 <script>
+{const sc=document.getElementById('scene');let seen=false;try{seen=sessionStorage.getItem('pp-env')==='1';sessionStorage.setItem('pp-env','1')}catch(e){}
+ if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sc.classList.add('play');setTimeout(()=>sc.classList.remove('play'),1900)}}
 {const c=document.getElementById('card'),b=document.getElementById('turn'),t=document.getElementById('turnt');
  b.addEventListener('click',()=>{const f=c.classList.toggle('flip');b.setAttribute('aria-pressed',f);t.textContent=f?'Back to the address side':'Turn the postcard over'})}
 
@@ -218,8 +237,13 @@ h1,h2,h3{font-weight:550!important}
  lamp.addEventListener('click',()=>{lamp.classList.remove('pull');void lamp.offsetWidth;lamp.classList.add('pull');
   const on=!R.classList.contains('light'),r=lamp.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(on);return}
-  const t=document.startViewTransition(()=>apply(on));
+  R.classList.add('vt-lamp');const t=document.startViewTransition(()=>apply(on));t.finished.finally(()=>R.classList.remove('vt-lamp'));
   t.ready.then(()=>{const e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));R.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${e}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})}
+
+/* faster page changes: get the next page ready as soon as a link is pointed at */
+{const same=a=>a&&a.href&&a.origin===location.origin&&!a.hash.length||(a&&a.origin===location.origin&&a.pathname!==location.pathname);
+ if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){const sr=document.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/*.vcf'}}]},eagerness:'moderate'}]});document.head.appendChild(sr)}
+ else{const done=new Set();const pf=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.pathname===location.pathname||done.has(a.pathname)||/\.vcf$/.test(a.pathname))return;done.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)};addEventListener('pointerover',pf,{passive:true});addEventListener('touchstart',pf,{passive:true})}}
 
 </script>
 </body>

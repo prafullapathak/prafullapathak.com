@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#10151B">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prafulla Pathak · Card</title>
 <meta name="claude:search" content="A digital visiting card for a public policy practitioner and writer: black-and-white portrait in a pastel ring on a dark card, name, role, contact details and a QR code, with buttons to visit the website, email, call, save the contact and open social profiles.">
@@ -12,7 +13,7 @@
 <meta property="og:image" content="https://prafullapathak.com/me.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101418'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23B9CBE6'%3Ep%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#171D25;--bg2:#1E2630;--text:#EDF0F4;--muted:#A2ABB7;--line:rgba(237,240,244,.14);--blue:#B9CBE6;--sage:#BFD6C4;--lilac:#CFC6EC;--peach:#F2C9B8;--d:"Fraunces",Georgia,serif;--f:"Hanken Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -28,9 +29,9 @@ a{color:inherit;text-decoration:none}
 @keyframes d1{to{transform:translate(70px,60px)}}@keyframes d2{to{transform:translate(-60px,-50px)}}
 .me{position:relative;width:132px;margin:0 auto 8px}
 .me .halo{position:absolute;left:50%;top:-12%;width:130%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(207,198,236,.34),rgba(185,203,230,.16) 45%,transparent 70%)}
-.me .ring{position:absolute;left:50%;top:-7%;width:112%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a,0deg),var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 14s linear infinite;opacity:.8}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes turn{to{--a:360deg}}
+.me .ring{position:absolute;left:50%;top:-7%;width:112%;aspect-ratio:1;margin-left:-56%;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 14s linear infinite;opacity:.8}
+@keyframes mspin{to{rotate:360deg}}
+
 .me img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
 h1{margin:6px 0 4px;text-align:center;font:400 38px/1 var(--d);font-variation-settings:"opsz" 144;letter-spacing:-.02em}
 .role{text-align:center;margin:0 0 4px;color:#D3D9E1;font:300 italic 17px/1.4 var(--d)}
@@ -63,7 +64,7 @@ h1{margin:6px 0 4px;text-align:center;font:400 38px/1 var(--d);font-variation-se
 <a class="home" href="index.html">← Back to home</a>
 <main class="wrap">
  <article class="card" aria-label="Visiting card">
-  <div class="me"><div class="halo"></div><div class="ring"></div><img src="me.webp" alt="Prafulla Pathak" width="820" height="942"></div>
+  <div class="me"><div class="halo"></div><div class="ring"></div><img src="me-sm.webp" srcset="me-sm.webp 360w, me.webp 820w" sizes="(max-width:700px) 120px, 200px" fetchpriority="high" decoding="async" alt="Prafulla Pathak" width="820" height="942"></div>
   <h1>Prafulla Pathak</h1>
   <p class="role">Public Policy Professional and Lawyer</p>
   <p class="org">Team Lead, Policy and Governance, NFPRC Foundation</p>

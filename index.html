@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#171D25">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prafulla Pathak</title>
 <meta name="claude:search" content="Dark personal website, with email and phone contact, of a public policy practitioner and writer, in the third person. Drifting soft-coloured light in the background, a serif name with a rotating line of current interests, a small black-and-white portrait in an arch with a slowly turning pastel ring, a scrolling band of interests, a statement whose words light up as you scroll, expandable areas of work, published articles, a blog hosted on the site and a visual art section and a moving strip of colourful Substack essay covers.">
@@ -13,7 +14,7 @@
 <meta property="og:description" content="On institutions, ideas and the architecture of progress.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101418'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23B9CBE6'%3Ep%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&family=Hind:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prafulla Pathak","url":"https://prafullapathak.com/","image":"https://prafullapathak.com/me.webp","email":"contact@prafullapathak.com","description":"Public policy, political economy and history.","sameAs":["https://www.linkedin.com/in/prafulla-pathak/","https://x.com/sarngarava","https://sarngarava.substack.com/"]}</script>
 <style>
 :root{--c-blog:#F2A88A;--c-comm:#9DB8EC;--c-art:#E0703F;--c-cont:#B3A6E0;--bg:#171D25;--bg2:#1E2630;--text:#EDF0F4;--muted:#A2ABB7;--line:rgba(237,240,244,.14);--blue:#B9CBE6;--sage:#BFD6C4;--lilac:#CFC6EC;--peach:#F2C9B8;
@@ -32,12 +33,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .sh h2{margin:0;font-size:clamp(28px,3vw,40px)}
 .sh h2 i{font-style:italic}
 .sh p{margin:0;max-width:30em;color:var(--muted)}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 .view{display:none}.view.on{display:block}
 .sec,.strip,.ct{position:relative;isolation:isolate}
-.drift{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:-1;opacity:.16}
-.drift.a{width:380px;height:380px;background:var(--lilac);right:-120px;top:10%;animation:dr1 30s ease-in-out infinite alternate}
-.drift.b{width:340px;height:340px;background:var(--peach);left:-140px;top:30%;animation:dr2 34s ease-in-out infinite alternate}
+.drift{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;opacity:.16;will-change:transform;scale:1.4}
+.drift.a{width:380px;height:380px;background:radial-gradient(circle,var(--lilac),transparent 66%);right:-120px;top:10%;animation:dr1 30s ease-in-out infinite alternate}
+.drift.b{width:340px;height:340px;background:radial-gradient(circle,var(--peach),transparent 66%);left:-140px;top:30%;animation:dr2 34s ease-in-out infinite alternate}
 @keyframes dr1{to{transform:translate(-180px,120px) scale(1.2)}}
 @keyframes dr2{to{transform:translate(200px,-80px) scale(.85)}}
 .line{height:1px;max-width:1200px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--blue),var(--lilac),var(--peach),transparent);transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1);opacity:.6}
@@ -52,19 +53,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 <body>
 
 <style>
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes turn{to{--a:360deg}}
+@keyframes mspin{to{rotate:360deg}}
 .top{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
-.top.solid{background:rgba(20,25,32,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(237,240,244,.1)}
+.top.solid{background:rgba(20,25,32,.94);border-color:rgba(237,240,244,.1)}
 .top .in{max-width:1280px;margin:0 auto;padding:12px clamp(16px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
 .brand{justify-self:start;display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
 .mono{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(23,29,37,.85);color:var(--text);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .mono .sig{width:23px;height:auto;margin:0 0 1px 2px;display:block}
-.mono::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a),var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 10s linear infinite}
+.mono::before{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 10s linear infinite;will-change:rotate}
 .brand:hover .mono{transform:rotate(-12deg) scale(1.06)}
 .wm{font:400 21px/1.05 var(--d);font-variation-settings:"opsz" 144;letter-spacing:-.01em}
 .wm small{display:block;font:400 12.5px/1.3 var(--f);letter-spacing:.02em;color:#B6BEC9;margin-top:3px}
-.nav{position:relative;display:flex;gap:2px;background:rgba(16,20,24,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(237,240,244,.2);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.nav{position:relative;display:flex;gap:2px;background:rgba(16,20,24,.86);border:1px solid rgba(237,240,244,.2);border-radius:40px;padding:5px;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
 .nav a{position:relative;z-index:1;font:500 15.5px/1 var(--f);text-decoration:none;padding:11px 17px;border-radius:40px;white-space:nowrap;color:#E4E9EF;transition:color .3s}
 .nav a:hover{color:var(--text)}
 .nav a.hl{color:#171D25}
@@ -85,9 +85,10 @@ html.light .lamp .glow{opacity:1}
 html.light{filter:invert(1) hue-rotate(180deg);background:#fff}
 html.light img,html.light .keep,html.light video,html.light .fig,html.light .feat .art,html.light .post-row .pv,html.light .bth{filter:invert(1) hue-rotate(180deg)}
 html.light .fig img{filter:none}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.vt-lamp::view-transition-old(root),html.vt-lamp::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
 @media(max-width:760px){
- .top.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,25,32,.95)}
+ .top.solid{background:rgba(20,25,32,.96)}
  .top .in{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:10px 8px}
  .wm{display:none}
  .mono{width:40px;height:40px}.mono .sig{width:22px}
@@ -131,10 +132,10 @@ h1,h2,h3{font-weight:550!important}
 <!-- HERO -->
 <style>
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.34;z-index:-1;pointer-events:none}
-.o1{width:520px;height:520px;background:var(--blue);left:-140px;top:-120px;animation:d1 26s ease-in-out infinite alternate}
-.o2{width:420px;height:420px;background:var(--lilac);right:-120px;top:30%;animation:d2 32s ease-in-out infinite alternate}
-.o3{width:360px;height:360px;background:var(--peach);left:35%;bottom:-220px;opacity:.22;animation:d3 28s ease-in-out infinite alternate}
+.orb{position:absolute;border-radius:50%;opacity:.34;z-index:-1;pointer-events:none;will-change:transform;scale:1.35}
+.o1{width:520px;height:520px;background:radial-gradient(circle,var(--blue),transparent 66%);left:-140px;top:-120px;animation:d1 26s ease-in-out infinite alternate}
+.o2{width:420px;height:420px;background:radial-gradient(circle,var(--lilac),transparent 66%);right:-120px;top:30%;animation:d2 32s ease-in-out infinite alternate}
+.o3{width:360px;height:360px;background:radial-gradient(circle,var(--peach),transparent 66%);left:35%;bottom:-220px;opacity:.22;animation:d3 28s ease-in-out infinite alternate}
 @keyframes d1{to{transform:translate(180px,140px) scale(1.15)}}
 @keyframes d2{to{transform:translate(-200px,-90px) scale(.9)}}
 @keyframes d3{to{transform:translate(-160px,-60px) scale(1.2)}}
@@ -142,19 +143,17 @@ h1,h2,h3{font-weight:550!important}
 .stage{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,3.4vw,48px);padding-top:clamp(120px,15vh,150px);padding-bottom:clamp(46px,6vh,70px)}
 .me{position:relative;flex:none;width:132px;margin:14px 10px 0;will-change:transform,opacity}
 .me .halo{position:absolute;left:50%;top:-22%;width:156%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(207,198,236,.34),rgba(185,203,230,.16) 45%,transparent 70%)}
-.me .ring{position:absolute;left:50%;top:-16%;width:136%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;padding:1.5px;background:conic-gradient(from var(--a,0deg),var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:turn 14s linear infinite;opacity:.8}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes turn{to{--a:360deg}}
+.me .ring{position:absolute;left:50%;top:-16%;width:136%;aspect-ratio:1;margin-left:-68%;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,var(--blue),var(--lilac),var(--peach),var(--sage),var(--blue));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:mspin 14s linear infinite;opacity:.8}
 .me img{position:relative;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
 
 .front{position:relative;z-index:2;text-align:left}
-.role{font-size:14px;letter-spacing:.02em;color:#C9D1DB;margin:0 0 6px;animation:up 1s .3s both}
+.role{font-size:14px;letter-spacing:.02em;color:#C9D1DB;margin:0 0 6px;animation:up .55s .3s both}
 .nm{margin:0;white-space:nowrap;line-height:.9;font-size:120px;text-shadow:0 6px 40px rgba(23,29,37,.55)}
-.nm span{display:inline-block;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+.nm span{display:inline-block;animation:up .55s cubic-bezier(.2,.8,.2,1) both}
 .nm span+span{animation-delay:.12s}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.tag{font:300 italic clamp(16px,1.3vw,18px)/1.4 var(--d);margin:10px 0 8px;color:#D3D9E1;max-width:26em;animation:up 1s .25s both}
-.now{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;color:var(--muted);font-size:14px;margin:0;animation:up 1s .4s both}
+.tag{font:300 italic clamp(16px,1.3vw,18px)/1.4 var(--d);margin:10px 0 8px;color:#D3D9E1;max-width:26em;animation:up .55s .25s both}
+.now{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;color:var(--muted);font-size:14px;margin:0;animation:up .55s .4s both}
 .rot{display:inline-grid;overflow:hidden;height:34px;vertical-align:middle}
 .rot span{grid-area:1/1;font:italic 400 18px/34px var(--d);color:var(--sage);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .rot span.on{transform:none}.rot span.out{transform:translateY(-110%)}
@@ -163,7 +162,7 @@ h1,h2,h3{font-weight:550!important}
 <header class="hero" id="top">
  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="spot" id="spot"></div>
  <div class="stage wrap">
-  <div class="me" id="me"><div class="halo"></div><div class="ring"></div><img src="me.webp" alt="Portrait of Prafulla Pathak" width="820" height="942"></div>
+  <div class="me" id="me"><div class="halo"></div><div class="ring"></div><img src="me-sm.webp" srcset="me-sm.webp 360w, me.webp 820w" sizes="(max-width:700px) 120px, 200px" fetchpriority="high" decoding="async" alt="Portrait of Prafulla Pathak" width="820" height="942"></div>
   <div class="front">
    <h1 class="disp nm" id="nm"><span>Prafulla</span> <span>Pathak</span></h1>
    <p class="tag">On institutions, ideas and the architecture of progress.</p>
@@ -321,7 +320,7 @@ const SUB=[
 
 /* hero motion */
 {const sp=$$('#rot span');let i=0;if(!still)setInterval(()=>{sp[i].className='out';const p=i;i=(i+1)%sp.length;sp[i].className='on';setTimeout(()=>{if(sp[p].className==='out')sp[p].className=''},700)},2400)}
-{const h=$('#top'),s=$('#spot');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+{const h=$('#top'),s=$('#spot');let q=null;h.addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=null;const r=h.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')})})}
 
 /* name fits the width; photo sinks behind it on scroll */
 const nm=$('#nm'),me=$('#me');
@@ -362,7 +361,7 @@ function motif(k){const W='#FFFFFF',s=[];
 {const belt=$('.belt');if(belt){let hover=false,drag=false,touch=false,moved=0,sx=0,sl=0;
  const half=()=>belt.querySelector('.row').scrollWidth/2;
  const wrap=()=>{const h=half();if(belt.scrollLeft>=h)belt.scrollLeft-=h;else if(belt.scrollLeft<=0)belt.scrollLeft+=h};
- let pos=1;const tick=()=>{if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;if(!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
+ let pos=1,vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(belt);const tick=()=>{if(vis&&!document.hidden){if(Math.abs(belt.scrollLeft-pos)>2)pos=belt.scrollLeft;}if(vis&&!document.hidden&&!hover&&!drag&&!touch&&!still){pos+=.4;const h=half();if(pos>=h)pos-=h;belt.scrollLeft=pos}requestAnimationFrame(tick)};
  belt.scrollLeft=1;requestAnimationFrame(tick);
  belt.addEventListener('mouseenter',()=>hover=true);belt.addEventListener('mouseleave',()=>{hover=false;drag=false;belt.classList.remove('drag')});
  belt.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=0;sx=e.clientX;sl=belt.scrollLeft;belt.classList.add('drag')});
@@ -406,8 +405,13 @@ addEventListener('scroll',onS,{passive:true});onS();
  lamp.addEventListener('click',()=>{lamp.classList.remove('pull');void lamp.offsetWidth;lamp.classList.add('pull');
   const on=!R.classList.contains('light'),r=lamp.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
   if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply(on);return}
-  const t=document.startViewTransition(()=>apply(on));
+  R.classList.add('vt-lamp');const t=document.startViewTransition(()=>apply(on));t.finished.finally(()=>R.classList.remove('vt-lamp'));
   t.ready.then(()=>{const e=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));R.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${e}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})})})}
+
+/* faster page changes: get the next page ready as soon as a link is pointed at */
+{const same=a=>a&&a.href&&a.origin===location.origin&&!a.hash.length||(a&&a.origin===location.origin&&a.pathname!==location.pathname);
+ if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){const sr=document.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/*.vcf'}}]},eagerness:'moderate'}]});document.head.appendChild(sr)}
+ else{const done=new Set();const pf=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.pathname===location.pathname||done.has(a.pathname)||/\.vcf$/.test(a.pathname))return;done.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)};addEventListener('pointerover',pf,{passive:true});addEventListener('touchstart',pf,{passive:true})}}
 </script>
 </body>
 </html>
