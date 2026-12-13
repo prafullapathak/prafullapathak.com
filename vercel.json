@@ -11,52 +11,7 @@
    ]
   },
   {
-   "source": "/(sub/.*|mosaic.png)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=86400, stale-while-revalidate=604800"
-    }
-   ]
-  },
-  {
-   "source": "/art/(.*)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=2592000, stale-while-revalidate=86400"
-    }
-   ]
-  },
-  {
-   "source": "/covers/(.*)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=86400, stale-while-revalidate=604800"
-    }
-   ]
-  },
-  {
-   "source": "/og.jpg",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=2592000, stale-while-revalidate=86400"
-    }
-   ]
-  },
-  {
-   "source": "/(favicon.svg|favicon-32.png|favicon.ico|apple-touch-icon.png|icon-512.png)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=2592000, stale-while-revalidate=86400"
-    }
-   ]
-  },
-  {
-   "source": "/posts.js",
+   "source": "/((?!fonts/).*)",
    "headers": [
     {
      "key": "Cache-Control",
@@ -78,5 +33,7 @@
    ]
   }
  ],
- "trailingSlash": false
+ "trailingSlash": false,
+ "buildCommand": "node build.js",
+ "outputDirectory": "public"
 }
