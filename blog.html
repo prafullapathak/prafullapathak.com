@@ -299,8 +299,22 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 .feat .lab{font:500 11.5px/1 var(--f);color:var(--mk);text-transform:uppercase;letter-spacing:.12em}
 .feat .go{font:italic 400 16px var(--d);color:var(--text)}
 .feat:hover .go{color:var(--mk)}
-.stamp{position:absolute;top:20px;right:18px;z-index:2;font:600 14px/1 var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--mk);border:1.5px solid var(--mk);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;transform:rotate(-14deg);opacity:.9}
-.stamp::after{content:"";position:absolute;inset:4px;border:1px dashed rgba(242,168,138,.6);border-radius:50%}
+.stamp{position:absolute;top:14px;right:14px;z-index:3;width:92px;height:92px;border-radius:50%;background-color:#141A22;background-image:radial-gradient(circle at 50% 40%,#232B37,#141A22 70%);box-shadow:0 10px 24px -8px rgba(0,0,0,.7),0 0 0 1px rgba(242,168,138,.55),inset 0 0 0 4px rgba(18,23,31,.9),inset 0 0 0 5px rgba(242,168,138,.28);transform:rotate(-10deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.stamp svg{display:block;width:100%;height:100%;overflow:visible}
+.stamp .st-ring{transform-origin:50px 50px;animation:stspin 22s linear infinite}
+.stamp .st-ring text{font:600 8.6px/1 var(--f);letter-spacing:.12em;fill:#F2C9B8;text-transform:uppercase}
+.stamp .st-pl{fill:none;stroke:#F2A88A;stroke-width:1.2;transform-origin:50px 50px;animation:stpulse 2.6s cubic-bezier(.2,.6,.4,1) infinite;opacity:0}
+.stamp .st-pl.st-b{animation-delay:1.3s}
+.stamp .st-ast{transform-origin:50px 50px;animation:stast 9s cubic-bezier(.6,0,.4,1) infinite}
+.stamp .st-ast text{font:400 40px/1 var(--d);fill:#F2A88A}
+.stamp .st-dot{fill:#F2A88A;animation:stblink 1.3s ease-in-out infinite alternate}
+.feat:hover .stamp{transform:rotate(4deg) scale(1.06)}
+.feat:hover .stamp .st-ring{animation-duration:7s}
+@keyframes stspin{to{transform:rotate(360deg)}}
+@keyframes stpulse{0%{transform:scale(.45);opacity:.85}100%{transform:scale(1.25);opacity:0}}
+@keyframes stast{0%,15%{transform:rotate(0)}45%,60%{transform:rotate(180deg)}90%,100%{transform:rotate(360deg)}}
+@keyframes stblink{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp *{animation:none!important}}
 /* the list */
 .lh h2{font:400 22px var(--d)}
 .lh span{font-size:13px}
@@ -527,7 +541,7 @@ const mins=p=>Math.max(1,Math.round((p.body||[]).filter(x=>typeof x==='string').
  const tick=t=>{if(still||matchMedia('(hover:none)').matches){set(h.clientWidth*.72,h.clientHeight*.32);return}if(vis&&!document.hidden&&$('#v-list').classList.contains('on')&&(auto||t-last>2500)){const w=h.clientWidth,hh=h.clientHeight;set(w*(.5+.38*Math.sin(t/4200)),hh*(.5+.3*Math.sin(t/2900+1)))}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 const tags=[...new Set(P.flatMap(p=>p.tags||[]))];
 $('#count').textContent=P.length>1?`${P.length} essays in all`:'';
-if(P[0]){const f=P[0];$('#feat').innerHTML=`<a class="feat" href="#${esc(f.slug)}"><span class="stamp" aria-hidden="true">New</span>${f.cover?`<div class="art">${cimg(f,1)}</div>`:''}<div class="tx"><span class="lab">Latest · ${fd(f.date)} · ${mins(f)} min read</span><h2>${esc(f.title)}</h2>${f.dek?`<p>${esc(f.dek)}</p>`:''}<span class="go">Read the essay →</span></div></a>`}
+if(P[0]){const f=P[0];$('#feat').innerHTML=`<a class="feat" href="#${esc(f.slug)}"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="stc" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle class="st-pl" cx="50" cy="50" r="20"/><circle class="st-pl st-b" cx="50" cy="50" r="20"/><g class="st-ring"><text><textPath href="#stc" textLength="218" lengthAdjust="spacing">Latest essay • The Fine Print • </textPath></text></g><g class="st-ast"><text x="50" y="66" text-anchor="middle">*</text></g><circle class="st-dot" cx="50" cy="73" r="1.6"/></svg></span>${f.cover?`<div class="art">${cimg(f,1)}</div>`:''}<div class="tx"><span class="lab">Latest · ${fd(f.date)} · ${mins(f)} min read</span><h2>${esc(f.title)}</h2>${f.dek?`<p>${esc(f.dek)}</p>`:''}<span class="go">Read the essay →</span></div></a>`}
 $('#list').innerHTML=P.length>1?`<div class="pcards">${P.slice(1).map((p,k)=>`<a class="pcard" href="#${esc(p.slug)}" style="--k:${k}"><span class="pcv">${cimg(p)}</span><span class="pcb"><span class="d">${fd(p.date)} · ${mins(p)} min read</span><h3><span class="hl">${esc(p.title)}</span></h3>${p.dek?`<p>${esc(p.dek)}</p>`:''}<span class="go">Read the essay →</span></span></a>`).join('')}</div>`:
  `<div class="empty"><div class="l"><i></i>The first posts are on their way.</div><p>Meanwhile, longer essays on history and culture are on <a href="https://sarngarava.substack.com/" target="_blank" rel="noopener">Sarngarava</a>.</p></div>`;
 

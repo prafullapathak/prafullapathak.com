@@ -64,7 +64,7 @@ h1 i{font-style:italic;font-weight:400}
 /* HALL: scroll down, walk sideways */
 .hall{position:relative}
 .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.disc{position:absolute;top:13%;left:0;width:min(30vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#E2533F,var(--sun) 50%,var(--sun2));opacity:.1;will-change:transform;transform:translateX(var(--dx,60vw));pointer-events:none}
+.disc{position:absolute;top:13%;left:0;width:min(30vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#E2533F,var(--sun) 50%,var(--sun2));opacity:.1;will-change:transform;transform:translate3d(60vw,0,0);pointer-events:none}
 .track{display:flex;align-items:center;gap:clamp(90px,10vw,180px);will-change:transform;padding-top:40px;width:max-content}
 .pnl{flex:none;display:flex;align-items:center;gap:clamp(28px,3vw,48px);opacity:.22;transform:scale(.9);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1);will-change:transform,opacity}
 .pnl.on{opacity:1;transform:none}
@@ -80,7 +80,7 @@ h1 i{font-style:italic;font-weight:400}
 /* the rail along the floor */
 .floor{position:absolute;left:50%;bottom:clamp(22px,4vh,40px);transform:translateX(-50%);width:min(560px,70vw);height:24px}
 .floor::before,.floor i{content:"";position:absolute;left:0;top:50%;height:1px;background:rgba(236,231,225,.2);width:100%}
-.floor i{background:var(--sun);width:calc(var(--p,0) * 100%);height:2px;margin-top:-.5px}
+.floor i{background:var(--sun);width:100%;height:2px;margin-top:-.5px;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .ticks{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
 .ticks button{position:relative;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid rgba(236,231,225,.45);transition:background .4s,border-color .4s,transform .4s}
 .ticks button.on{background:var(--sun);border-color:var(--sun);transform:scale(1.35)}
@@ -320,21 +320,24 @@ $('#dots').innerHTML=pnls.map(()=>'<i></i>').join('');
 let C=[],seg=1;
 const measure=()=>{
  if(!wide.matches){hall.style.height='';return}
- seg=innerHeight*.85;C=pnls.map(el=>el.offsetLeft+el.offsetWidth/2);
+ seg=innerHeight*.85;C=pnls.map(el=>el.offsetLeft+el.offsetWidth/2);HT=hall.offsetTop;
  hall.style.height=((pnls.length-1)*seg+innerHeight)+'px';frame()};
 const ease=t=>{t=Math.min(1,Math.max(0,(t-.22)/.56));return t*t*(3-2*t)};
+const fi=floor.querySelector('i');let cur=null,cs=0,on=-1,HT=0,lastSun=-1;
 const frame=()=>{tk=false;
- sunw.style.transform=`translate(-50%,calc(-54% + ${Math.min(scrollY,innerHeight)*.3}px))`;
+ const sy=Math.min(scrollY,innerHeight);if(sy!==lastSun){lastSun=sy;sunw.style.transform=`translate(-50%,calc(-54% + ${sy*.3}px))`}
  if(!wide.matches||!C.length)return;
- const n=pnls.length,s=Math.min(n-1,Math.max(0,(scrollY-hall.offsetTop)/seg)),i=Math.min(n-2,Math.floor(s)),f=s-i,e=ease(f);
- const x=C[i]+(C[i+1]-C[i])*e-innerWidth/2;
- track.style.transform=`translate3d(${-x}px,0,0)`;floor.style.setProperty('--p',s/(n-1));disc.style.setProperty('--dx',(innerWidth*.62-s/(n-1)*innerWidth*.5)+'px');
- setOn(Math.round(i+e))};
+ const n=pnls.length,ts=Math.min(n-1,Math.max(0,(scrollY-HT)/seg));
+ if(cur===null)cur=ts;cur+=(ts-cur)*.2;if(Math.abs(ts-cur)<.0005)cur=ts;
+ const s=cur,i=Math.min(n-2,Math.floor(s)),f=s-i,e=ease(f),x=C[i]+(C[i+1]-C[i])*e-innerWidth/2;
+ track.style.transform=`translate3d(${-x.toFixed(1)}px,0,0)`;fi.style.transform=`scaleX(${(s/(n-1)).toFixed(4)})`;disc.style.transform=`translate3d(${(innerWidth*.62-s/(n-1)*innerWidth*.5).toFixed(1)}px,0,0)`;
+ const k=Math.round(i+e);if(k!==on){on=k;setOn(k)}
+ if(cur!==ts){tk=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',measure);wide.addEventListener('change',measure);
 addEventListener('load',measure);measure();setOn(0);
 /* jump along the floor */
-ticks.forEach((t,i)=>t.addEventListener('click',()=>scrollTo({top:hall.offsetTop+i*seg,behavior:'smooth'})));
+ticks.forEach((t,i)=>t.addEventListener('click',()=>scrollTo({top:HT+i*seg,behavior:'smooth'})));
 /* phones: reveal each work as it arrives */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});pnls.forEach(p=>io.observe(p))}
 /* phones: swipe, with dots */
