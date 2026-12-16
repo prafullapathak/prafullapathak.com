@@ -8,7 +8,7 @@
 */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://prafullapathak.com', ROOT = __dirname, OUT = path.join(ROOT, 'public');
-const SKIP = new Set(['.git', '.github', '.vercel', 'public', 'node_modules', 'build.js']);
+const SKIP = new Set(['.git', '.github', '.vercel', 'public', 'node_modules', 'build.js', 'posts', 'HOW-TO-PUBLISH.md']);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
@@ -19,7 +19,50 @@ for (const f of fs.readdirSync(ROOT)) {
 
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'posts.js'), 'utf8'), ctx);
-const POSTS = (ctx.window.POSTS || []).filter(p => p && p.slug);
+let POSTS = (ctx.window.POSTS || []).filter(p => p && p.slug);
+
+/* ---- new posts written as simple text files in /posts ---- */
+const slugify = t => String(t).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const MD_DIR = path.join(ROOT, 'posts');
+const fromFiles = [];
+if (fs.existsSync(MD_DIR)) {
+  for (const f of fs.readdirSync(MD_DIR).sort()) {
+    if (!/\.(md|txt)$/i.test(f) || f.startsWith('_') || /^readme/i.test(f)) continue;
+    let raw = fs.readFileSync(path.join(MD_DIR, f), 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+    const meta = {};
+    const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+    if (m) {
+      for (const line of m[1].split('\n')) {
+        const k = line.match(/^\s*([A-Za-z]+)\s*:\s*(.*)$/);
+        if (k) meta[k[1].toLowerCase()] = k[2].trim().replace(/^["']|["']$/g, '');
+      }
+      raw = raw.slice(m[0].length);
+    }
+    if (!meta.title) { console.warn('Skipping ' + f + ': no title'); continue; }
+    if (/^(yes|true)$/i.test(meta.draft || '')) continue;
+    const body = [];
+    for (let blockTxt of raw.split(/\n\s*\n/)) {
+      blockTxt = blockTxt.trim();
+      if (!blockTxt) continue;
+      const img = blockTxt.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if (img) { body.push({ img: img[2].replace(/^\//, ''), caption: img[1] }); continue; }
+      if (/^#{1,3}\s/.test(blockTxt)) { body.push('## ' + blockTxt.replace(/^#{1,3}\s+/, '').replace(/\n/g, ' ')); continue; }
+      if (blockTxt.startsWith('>')) { body.push('> ' + blockTxt.split('\n').map(l => l.replace(/^>\s?/, '')).join(' ')); continue; }
+      body.push(blockTxt.replace(/\s*\n\s*/g, ' '));
+    }
+    const slug = slugify(meta.slug || meta.title);
+    const post = { slug, title: meta.title, date: meta.date || new Date().toISOString().slice(0, 10), dek: meta.summary || meta.dek || '', cover: (meta.cover || '').replace(/^\//, ''), body };
+    if (meta.publish) post.publishOn = meta.publish;
+    fromFiles.push(post);
+  }
+}
+if (fromFiles.length) {
+  const bySlug = new Map(POSTS.map(p => [p.slug, p]));
+  for (const p of fromFiles) bySlug.set(p.slug, p);
+  POSTS = [...bySlug.values()];
+  fs.writeFileSync(path.join(OUT, 'posts.js'), '/* generated at deploy from posts.js + /posts */\nwindow.POSTS = ' + JSON.stringify(POSTS, null, 1) + ';\n');
+}
+console.log(`Posts: ${POSTS.length} (${fromFiles.length} from /posts)`);
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const links = h => h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, a, u) => `<a href="${u}">${a}</a>`);

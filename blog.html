@@ -148,17 +148,12 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 <!-- BLOG INDEX -->
 <style>
 .head{position:relative;overflow:hidden;isolation:isolate;padding:clamp(110px,14vh,140px) 0 clamp(44px,5vw,64px);border-bottom:1px solid var(--line)}
-.fp,.lensw .fp2{position:absolute;inset:0;padding:70px 24px 0;margin:0;font:400 10.5px/1.75 var(--f);letter-spacing:.02em;text-align:justify;color:rgba(237,240,244,.09);overflow:hidden;pointer-events:none;user-select:none}
+.fp{position:absolute;inset:0;padding:70px 24px 0;margin:0;font:400 10.5px/1.75 var(--f);letter-spacing:.02em;text-align:justify;color:rgba(237,240,244,.09);overflow:hidden;pointer-events:none;user-select:none}
 .fp{z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.lensw{--r:78px;position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;overflow:hidden;z-index:0;pointer-events:none;will-change:transform;background:radial-gradient(circle,rgba(242,168,138,.14),rgba(20,26,34,.95) 72%);transform:translate3d(-999px,0,0)}
-.lensw .fp2{inset:auto;left:0;top:0;color:#F2F5E4;background:none;transform-origin:0 0;will-change:transform}
-.ring{--r:78px;position:absolute;z-index:0;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2px solid rgba(242,201,184,.85);box-shadow:0 0 0 6px rgba(242,201,184,.08),0 0 30px rgba(207,198,236,.35),inset 0 0 22px rgba(255,255,255,.08);pointer-events:none;will-change:transform;transform:translate3d(-999px,0,0)}
-.ring::after{content:"";position:absolute;left:84%;top:84%;width:58px;height:9px;border-radius:6px;background:linear-gradient(90deg,rgba(242,201,184,.9),rgba(185,203,230,.7));transform:rotate(45deg);transform-origin:0 50%}
 .hw{position:relative;z-index:1}
 .ast{color:var(--peach);font-style:normal;font-size:.55em;vertical-align:super;margin-left:.04em}
 .foot{margin:-14px 0 22px;font-size:12.5px;color:var(--muted)}
 .foot b{color:var(--peach);font-weight:400}
-@media(max-width:860px){.lensw,.ring{--r:58px}}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);z-index:-2;pointer-events:none}
 .o1{width:460px;height:460px;background:var(--blue);opacity:.28;left:-160px;top:-160px;animation:d1 26s ease-in-out infinite alternate}
 .o2{width:380px;height:380px;background:var(--lilac);opacity:.22;right:-120px;top:20%;animation:d2 30s ease-in-out infinite alternate}
@@ -203,13 +198,13 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 @media(max-width:760px){.head{padding-top:96px}.art{padding-top:96px!important}}
 </style>
 <main class="view" id="v-list">
- <header class="head" id="head"><div class="rules" aria-hidden="true"></div><p class="fp" id="fp" aria-hidden="true"></p><div class="lensw" aria-hidden="true"><p class="fp2" id="fp2"></p></div><div class="ring" aria-hidden="true"></div>
+ <header class="head" id="head"><div class="rules" aria-hidden="true"></div><p class="fp" id="fp" aria-hidden="true"></p><p class="fp lit" id="fp2" aria-hidden="true"></p>
   <div class="hw">
-   <div>
+   <div class="hd">
     <p class="kick"><i></i><span>A blog by Prafulla Pathak</span></p>
     <h1 class="disp">The <em><mark>Fine Print</mark><span class="ast">*</span></em></h1>
     <p class="tagline">Notes on policy, institutions and how things actually work.</p>
-    <p class="foot"><b>*</b> <span>Terms and conditions apply. Thresholds may not have been revised since 2019.</span></p>
+    <p class="foot"><b>*</b> <span>Terms and conditions apply. The devil, as ever, is in the drafting.</span></p>
    </div>
    <div id="feat"></div>
   </div>
@@ -281,7 +276,7 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 /* header: lined paper with a margin rule */
 .rules{position:absolute;inset:0;z-index:-2;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(185,203,230,.06) 33px 34px);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
 .rules::before{content:"";position:absolute;top:0;bottom:0;left:max(18px,calc(50% - 600px));width:1px;box-shadow:4px 0 0 rgba(242,168,138,.18);background:rgba(242,168,138,.32)}
-.fp,.lensw .fp2{font-family:var(--d);font-style:italic;font-size:11px}
+.fp{font-family:var(--d);font-style:italic;font-size:11px}
 .kick{text-transform:none;font:400 14px/1 var(--f);color:var(--muted)}
 .kick i{display:inline-block;width:24px;height:1px;background:var(--mk);vertical-align:middle;margin-right:2px}
 .head h1 em{color:var(--text)}
@@ -490,7 +485,6 @@ html.light mark.uhl{filter:none}
 
 /* 12 Dec: smaller essay cards, lighter type */
 .feat{max-width:410px;justify-self:end;width:100%}
-.feat .art{aspect-ratio:16/10!important}
 .feat p{display:block;font-size:14.5px;line-height:1.5;margin:2px 0 10px;color:#B9C1CC}
 .feat .tx{padding:12px 18px 16px}
 .feat h2{font-size:clamp(18px,1.6vw,21px)!important;margin:4px 0 6px!important}
@@ -502,7 +496,7 @@ html.light mark.uhl{filter:none}
 .pcb{padding:14px 16px;gap:5px}
 .pcb .d{font-size:12px}
 .pcb h3{font-size:16.5px!important;line-height:1.28}
-.pcb p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcb p{font-size:13.5px}
 .pcb .go{font-size:14px;padding-top:2px}
 @media(max-width:820px){.pcards{grid-template-columns:minmax(0,1fr)}.feat{max-width:none;justify-self:stretch}}
 
@@ -525,6 +519,39 @@ html.light mark.uhl{filter:none}
  .fig:not(.cov) svg{min-width:620px;padding-right:16px;box-sizing:content-box}
  .fig figcaption{padding:0 16px}
 }
+
+/* a spotlight reads the fine print behind the title */
+.fp.lit{color:rgba(246,214,198,.85);-webkit-mask-image:radial-gradient(circle 170px at var(--x,70%) var(--y,40%),#000 0,rgba(0,0,0,.6) 40%,transparent 100%);mask-image:radial-gradient(circle 170px at var(--x,70%) var(--y,40%),#000 0,rgba(0,0,0,.6) 40%,transparent 100%)}
+.head{isolation:isolate}
+/* the featured essay is held by a paper clip */
+.feat::before{display:none!important}
+.feat{overflow:visible!important}
+.feat .art{border-radius:10px 10px 0 0}
+.feat .clip{position:absolute;z-index:4;top:-18px;left:30px;width:22px;height:62px;transform:rotate(-6deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 62'%3E%3Cpath d='M15 22V8a4.5 4.5 0 0 0-9 0v40a7 7 0 0 0 14 0V14' fill='none' stroke='%23757D89' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M15 22V8a4.5 4.5 0 0 0-9 0v40a7 7 0 0 0 14 0V14' fill='none' stroke='%23D9DEE5' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.feat:hover .clip{transform:rotate(2deg) translateY(-3px)}
+
+/* 17 Dec: a smaller image on the featured card, set inside a margin */
+.feat .art{padding:14px 14px 0!important;aspect-ratio:auto!important;background:none!important}
+.feat .art img{aspect-ratio:16/10;height:auto!important;border-radius:6px;box-shadow:0 0 0 1px rgba(237,240,244,.08)}
+@media(min-width:821px){.feat .art{padding:14px 30px 0!important}}
+
+/* tables inside essays */
+.fig.tbl{padding:18px 0 14px}
+.fig.tbl .ts{overflow-x:auto;padding:0 20px}
+.fig.tbl table{width:100%;border-collapse:collapse;font:400 15px/1.45 var(--f);color:#D2D8E0;min-width:460px}
+.fig.tbl th{text-align:left;font:500 11.5px/1.3 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 12px 10px;border-bottom:1px solid rgba(237,240,244,.22)}
+.fig.tbl td{padding:11px 12px;border-bottom:1px solid rgba(237,240,244,.08)}
+.fig.tbl th:first-child,.fig.tbl td:first-child{padding-left:0}.fig.tbl th:last-child,.fig.tbl td:last-child{padding-right:0}
+.fig.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.fig.tbl tr.hl{background:linear-gradient(90deg,rgba(242,168,138,.09),rgba(242,168,138,.02))}.fig.tbl tr.hl td{color:#F2C9B8}
+.fig.tbl tbody tr:not(.hl):hover{background:rgba(185,203,230,.05)}
+.fig.tbl figcaption{padding:0 20px}
+@media(max-width:700px){.fig.tbl .ts{padding:0 16px}.fig.tbl table{font-size:14px}}
+@media print{.fig.tbl table{color:#111}.fig.tbl th{color:#555}}
+html.light .fig.tbl{filter:none}
+
+.feat .stamp{top:-36px;right:-36px;width:80px;height:80px;z-index:4}
+@media(max-width:820px){.feat .stamp{width:68px;height:68px;top:-24px;right:-6px}}
 </style>
 <script src="posts.js?v=202612121639"></script>
 <script>
@@ -538,20 +565,19 @@ const fd=d=>{const[y,m,x]=String(d).split('-').map(Number);return `${x} ${MO[m-1
 const TODAY=new Date(Date.now()+19800000).toISOString().slice(0,10);const P=(window.POSTS||[]).filter(p=>!p.publishOn||String(p.publishOn)<=TODAY).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const mins=p=>Math.max(1,Math.round((p.body||[]).filter(x=>typeof x==='string').join(' ').replace(/\]\([^)]*\)/g,'').split(/\s+/).length/220));
 
-/* the fine print layer, and a lens that reads it */
+/* the fine print behind the title, and a spotlight that reads it */
 {const clauses=['Subject to a carpet area not exceeding 60 square metres in specified metropolitan cities and 90 square metres elsewhere.','Value shall include parking, development and other charges levied by the developer.','Eligible land must be contiguous, litigation-free, unencumbered and unallotted.','Priority-sector classification does not automatically entitle the borrower to a subsidised rate of interest.','Thresholds are reviewed periodically, or not at all.','Leasehold rights may be transferred only with the prior approval of the authority, upon payment of applicable charges.','Change of manufacturing activity is permitted subject to such conditions as may be specified.','The concession is available without input tax credit.','Approvals may or may not survive a change in ownership.','Nothing herein shall be construed as a guarantee of affordability.','Conditions apply. Read the fine print.'];
- let t='';while(t.length<9000)t+=clauses.join(' ')+' ';$('#fp').textContent=t;$('#fp2').textContent=t;
- const h=$('#head'),L=h.querySelector('.lensw'),F=$('#fp2'),G=h.querySelector('.ring');let last=0,auto=!matchMedia('(hover:hover)').matches,R=78,vis=true;
- let SW=0,SH=0;const size=()=>{R=innerWidth<=860?58:78;if(h.clientWidth!==SW||h.clientHeight!==SH){SW=h.clientWidth;SH=h.clientHeight;F.style.width=SW+'px';F.style.height=SH+'px'}};size();addEventListener('resize',size);
- const set=(x,y)=>{size();const a=`translate3d(${(x-R).toFixed(1)}px,${(y-R).toFixed(1)}px,0)`;L.style.transform=a;G.style.transform=a;F.style.transform=`translate3d(${(R-1.9*x).toFixed(1)}px,${(R-1.9*y).toFixed(1)}px,0) scale(1.9)`};
- let px=0,py=0,pend=false;
- h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=h.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;last=performance.now();if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;set(px,py)})}});
- new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(h);
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const tick=t=>{if(still||matchMedia('(hover:none)').matches){set(h.clientWidth*.72,h.clientHeight*.32);return}if(vis&&!document.hidden&&$('#v-list').classList.contains('on')&&(auto||t-last>2500)){const w=h.clientWidth,hh=h.clientHeight;set(w*(.5+.38*Math.sin(t/4200)),hh*(.5+.3*Math.sin(t/2900+1)))}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ let t='';while(t.length<5000)t+=clauses.join(' ')+' ';$('#fp').textContent=t;$('#fp2').textContent=t;
+ const H=$('#head'),L=$('#fp2');let tx=.72,ty=.4,x=tx,y=ty,idle=0,run=false,vis=true;
+ const set=()=>{L.style.setProperty('--x',(x*100).toFixed(2)+'%');L.style.setProperty('--y',(y*100).toFixed(2)+'%')};
+ const loop=ts=>{if(!vis){run=false;return}if(performance.now()-idle>2500){const k=ts/1000;tx=.5+.32*Math.sin(k*.23);ty=.42+.22*Math.sin(k*.37+1)}x+=(tx-x)*.08;y+=(ty-y)*.08;set();requestAnimationFrame(loop)};
+ const go=()=>{if(!run){run=true;requestAnimationFrame(loop)}};
+ H.addEventListener('pointermove',e=>{const r=H.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;idle=performance.now()});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)go()}).observe(H)}else set();
+}
 const tags=[...new Set(P.flatMap(p=>p.tags||[]))];
 $('#count').textContent=P.length>1?`${P.length} essays in all`:'';
-if(P[0]){const f=P[0];$('#feat').innerHTML=`<a class="feat" href="#${esc(f.slug)}"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="stc" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle class="st-pl" cx="50" cy="50" r="20"/><circle class="st-pl st-b" cx="50" cy="50" r="20"/><g class="st-ring"><text><textPath href="#stc" textLength="218" lengthAdjust="spacing">Latest essay • The Fine Print • </textPath></text></g><g class="st-ast"><text x="50" y="66" text-anchor="middle">*</text></g><circle class="st-dot" cx="50" cy="73" r="1.6"/></svg></span>${f.cover?`<div class="art">${cimg(f,1)}</div>`:''}<div class="tx"><span class="lab">Latest · ${fd(f.date)} · ${mins(f)} min read</span><h2>${esc(f.title)}</h2>${f.dek?`<p>${esc(f.dek)}</p>`:''}<span class="go">Read the essay →</span></div></a>`}
+if(P[0]){const f=P[0];$('#feat').innerHTML=`<a class="feat" href="#${esc(f.slug)}"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="stc" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0"/></defs><circle class="st-pl" cx="50" cy="50" r="20"/><circle class="st-pl st-b" cx="50" cy="50" r="20"/><g class="st-ring"><text><textPath href="#stc" textLength="218" lengthAdjust="spacing">Latest essay • The Fine Print • </textPath></text></g><g class="st-ast"><text x="50" y="66" text-anchor="middle">*</text></g><circle class="st-dot" cx="50" cy="73" r="1.6"/></svg></span><span class="clip" aria-hidden="true"></span>${f.cover?`<div class="art">${cimg(f,1)}</div>`:''}<div class="tx"><span class="lab">Latest · ${fd(f.date)} · ${mins(f)} min read</span><h2>${esc(f.title)}</h2>${f.dek?`<p>${esc(f.dek)}</p>`:''}<span class="go">Read the essay →</span></div></a>`}
 $('#list').innerHTML=P.length>1?`<div class="pcards">${P.slice(1).map((p,k)=>`<a class="pcard" href="#${esc(p.slug)}" style="--k:${k}"><span class="pcv">${cimg(p)}</span><span class="pcb"><span class="d">${fd(p.date)} · ${mins(p)} min read</span><h3><span class="hl">${esc(p.title)}</span></h3>${p.dek?`<p>${esc(p.dek)}</p>`:''}<span class="go">Read the essay →</span></span></a>`).join('')}</div>`:
  `<div class="empty"><div class="l"><i></i>The first posts are on their way.</div><p>Meanwhile, longer essays on history and culture are on <a href="https://sarngarava.substack.com/" target="_blank" rel="noopener">Sarngarava</a>.</p></div>`;
 
@@ -570,14 +596,14 @@ const shareLinks=p=>{const u=encodeURIComponent('https://prafullapathak.com/blog
  +`<a role="menuitem" href="#" data-act="copy">${I('<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.7"/>')}Copy link</a>`
 
  +`<a role="menuitem" href="#" data-act="more">${I('<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>')}More options</a>`};
-const links=h=>h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+const links=h=>h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g,'$1<em>$2</em>');
 
 /* phones: nudge each wide chart once so readers see it scrolls; drop the edge fade at the end */
 const nudgeFigs=root=>{if(innerWidth>700)return;root.querySelectorAll('.fig:not(.cov) .fs').forEach(fs=>{
   const upd=()=>fs.classList.toggle('end',fs.scrollLeft+fs.clientWidth>=fs.scrollWidth-4);fs.addEventListener('scroll',upd,{passive:true});upd();
   if(fs.scrollWidth<=fs.clientWidth+4)return;
   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>{fs.scrollTo({left:70,behavior:'smooth'});setTimeout(()=>fs.scrollTo({left:0,behavior:'smooth'}),700)},350)}},{threshold:.6});io.observe(fs)})};
-const block=t=>{if(t&&typeof t==='object'&&t.svg)return `<figure class="fig"><div class="fs">${t.svg}</div>${t.caption?`<figcaption>${esc(t.caption)}</figcaption>`:''}</figure>`;t=String(t);if(t.startsWith('## '))return `<h2>${esc(t.slice(3))}</h2>`;if(t.startsWith('> '))return `<blockquote>${links(esc(t.slice(2)))}</blockquote>`;return `<p>${links(esc(t))}</p>`};
+const block=t=>{if(t&&typeof t==='object'&&t.img)return `<figure class="fig photo"><img src="${esc(t.img)}" alt="${esc(t.caption||'')}" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:10px">${t.caption?`<figcaption>${esc(t.caption)}</figcaption>`:''}</figure>`;if(t&&typeof t==='object'&&t.table){const T=t.table,num=s=>/^([−+\-]?[₹\d]|[–—-]$)/.test(String(s).trim()),hl=new Set(T.hl||[]);return `<figure class="fig tbl"><div class="ts"><table><thead><tr>${T.head.map((h,k)=>`<th${k&&T.rows.every(r=>num(r[k]))?' class="n"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map((r,i)=>`<tr${hl.has(i)?' class="hl"':''}>${r.map((c,k)=>`<td${k&&num(c)?' class="n"':''}>${links(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.caption?`<figcaption>${links(esc(t.caption))}</figcaption>`:''}</figure>`}if(t&&typeof t==='object'&&t.svg)return `<figure class="fig"><div class="fs">${t.svg}</div>${t.caption?`<figcaption>${esc(t.caption)}</figcaption>`:''}</figure>`;t=String(t);if(t.startsWith('## '))return `<h2>${esc(t.slice(3))}</h2>`;if(t.startsWith('> '))return `<blockquote>${links(esc(t.slice(2)))}</blockquote>`;return `<p>${links(esc(t))}</p>`};
 
 /* ===== reading tools: select a line to highlight, annotate or share it ===== */
 const XS=`<svg viewBox="0 0 24 24"  aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,LS=`<svg viewBox="0 0 24 24"  aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56z"/></svg>`;

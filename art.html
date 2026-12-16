@@ -125,6 +125,25 @@ h1 i{font-style:italic;font-weight:400}
 .lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;transform:translateY(-50%)}.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
 @media(max-width:600px){.lb{padding:70px 12px 80px}.lb .pv,.lb .nx{top:auto;bottom:14px;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* gallery lighting: the wall takes the colour of the work in front of you */
+@property --w1{syntax:"<color>";inherits:true;initial-value:#D33B33}
+@property --w2{syntax:"<color>";inherits:true;initial-value:#E9D9C2}
+.stick{--w1:#D33B33;--w2:#E9D9C2;transition:--w1 1.4s ease,--w2 1.4s ease}
+.wash{position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(ellipse 34% 52% at 42% 50%,color-mix(in srgb,var(--w1) 32%,transparent),transparent 70%),radial-gradient(ellipse 30% 40% at 60% 62%,color-mix(in srgb,var(--w2) 18%,transparent),transparent 70%),
+ conic-gradient(from 180deg at 42% -8%,transparent 168deg,rgba(255,236,214,.05) 176deg,rgba(255,236,214,.075) 180deg,rgba(255,236,214,.05) 184deg,transparent 192deg)}
+.track{position:relative;z-index:1}
+.glare{position:absolute;inset:11px;z-index:2;pointer-events:none;border-radius:1px;opacity:0;transition:opacity .5s;background:radial-gradient(circle 40% at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%),linear-gradient(115deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%);mix-blend-mode:soft-light}
+.tilt{position:relative}
+.frame:hover .glare{opacity:1}
+.no{margin:0 0 14px;font:500 11px/1 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.no span{opacity:.6}
+.look{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 12px/1 var(--f)}
+.look b{font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:10.5px;color:var(--muted);margin-right:6px}
+.look span{padding:5px 10px;border:1px solid color-mix(in srgb,var(--g1) 55%,transparent);border-radius:99px;color:#E8DFD6;background:color-mix(in srgb,var(--g1) 12%,transparent)}
+.frame img{box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 2px 6px rgba(0,0,0,.18),0 0 0 9px #2A2521,0 0 0 10px #3B342E,0 0 0 11px rgba(0,0,0,.6),0 40px 70px -26px rgba(0,0,0,.95),0 0 120px -10px color-mix(in srgb,var(--g1) 35%,transparent)}
+@media(max-width:860px){.wash{display:none}.look{justify-content:center}}
 </style>
 </head>
 <body>
@@ -243,58 +262,58 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 </section>
 <section class="hall" id="hall" aria-label="Works">
  <div class="stick">
-  <span class="disc keep" id="disc" aria-hidden="true"></span>
+  <span class="wash keep" id="wash" aria-hidden="true"></span><span class="disc keep" id="disc" aria-hidden="true"></span>
   <div class="track" id="track">
-<article class="pnl" data-i="0" style="--ar:0.6639" aria-label="Kannauj, the Ancient City">
- <button class="frame" data-i="0" aria-label="View Kannauj, the Ancient City larger"><span class="tilt"><img src="art/work-1-900.webp" srcset="art/work-1-900.webp 900w, art/work-1.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="717" height="1080" alt="Ink drawing of a temple with a peacock above and a fish below, the royal emblems of Kannauj" loading="eager" decoding="async"></span></button>
+<article class="pnl" data-i="0" style="--ar:0.6639;--g1:#D33B33;--g2:#E9D9C2" aria-label="Kannauj, the Ancient City">
+ <button class="frame" data-i="0" aria-label="View Kannauj, the Ancient City larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-1-900.webp" srcset="art/work-1-900.webp 900w, art/work-1.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="717" height="1080" alt="Ink drawing of a temple with a peacock above and a fish below, the royal emblems of Kannauj" loading="eager" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">कान्यकुब्ज</p>
   <h2>Kannauj, the Ancient City</h2>
   <p class="desc">The imperial city every early medieval kingdom fought to hold, beneath its royal emblems, the peacock and the fish.</p>
  </div>
 </article>
-<article class="pnl" data-i="1" style="--ar:0.9607" aria-label="Indra">
- <button class="frame" data-i="1" aria-label="View Indra larger"><span class="tilt"><img src="art/work-2-900.webp" srcset="art/work-2-900.webp 900w, art/work-2.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1345" height="1400" alt="Coloured drawing of Indra in yellow and blue drapery, seen from behind, carrying a bundle of weapons, before a dark red disc" loading="eager" decoding="async"></span></button>
+<article class="pnl" data-i="1" style="--ar:0.9607;--g1:#E4A320;--g2:#5A78B8" aria-label="Indra">
+ <button class="frame" data-i="1" aria-label="View Indra larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-2-900.webp" srcset="art/work-2-900.webp 900w, art/work-2.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1345" height="1400" alt="Coloured drawing of Indra in yellow and blue drapery, seen from behind, carrying a bundle of weapons, before a dark red disc" loading="eager" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">इन्द्र</p>
   <h2>Indra</h2>
   <p class="desc">The king of the gods, his weapons gathered in a bundle in his hand.</p>
  </div>
 </article>
-<article class="pnl" data-i="2" style="--ar:0.9432" aria-label="Devaraja on Airavata">
- <button class="frame" data-i="2" aria-label="View Devaraja on Airavata larger"><span class="tilt"><img src="art/work-3-900.webp" srcset="art/work-3-900.webp 900w, art/work-3.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1080" height="1145" alt="Ink drawing of a many-faced, many-armed crowned figure rising from a group of elephants before a red sun" loading="lazy" decoding="async"></span></button>
+<article class="pnl" data-i="2" style="--ar:0.9432;--g1:#D33B33;--g2:#8C8F99" aria-label="Devaraja on Airavata">
+ <button class="frame" data-i="2" aria-label="View Devaraja on Airavata larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-3-900.webp" srcset="art/work-3-900.webp 900w, art/work-3.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1080" height="1145" alt="Ink drawing of a many-faced, many-armed crowned figure rising from a group of elephants before a red sun" loading="lazy" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">देवराज</p>
   <h2>Devaraja on Airavata</h2>
   <p class="desc">Indra in full sovereignty, rising above the celestial elephant Airavata.</p>
  </div>
 </article>
-<article class="pnl" data-i="3" style="--ar:1.2316" aria-label="Kathmandu">
- <button class="frame" data-i="3" aria-label="View Kathmandu larger"><span class="tilt"><img src="art/work-4-900.webp" srcset="art/work-4-900.webp 900w, art/work-4.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1053" height="855" alt="Ink drawing of temples, a stupa and pagodas before snow mountains beneath a red sun" loading="lazy" decoding="async"></span></button>
+<article class="pnl" data-i="3" style="--ar:1.2316;--g1:#B8433A;--g2:#9DB2C8" aria-label="Kathmandu">
+ <button class="frame" data-i="3" aria-label="View Kathmandu larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-4-900.webp" srcset="art/work-4-900.webp 900w, art/work-4.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1053" height="855" alt="Ink drawing of temples, a stupa and pagodas before snow mountains beneath a red sun" loading="lazy" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">काठमाडौं</p>
   <h2>Kathmandu</h2>
   <p class="desc">Kathmandu of medieval Nepal: the valley’s temples, stupa and pagodas gathered beneath the Himalaya.</p>
  </div>
 </article>
-<article class="pnl" data-i="4" style="--ar:1.1182" aria-label="Agni">
- <button class="frame" data-i="4" aria-label="View Agni larger"><span class="tilt"><img src="art/work-5-900.webp" srcset="art/work-5-900.webp 900w, art/work-5.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1400" height="1252" alt="Ochre line drawing of a dancing figure framed by an arch of flames on deep red" loading="lazy" decoding="async"></span></button>
+<article class="pnl" data-i="4" style="--ar:1.1182;--g1:#E2A24C;--g2:#9B2516" aria-label="Agni">
+ <button class="frame" data-i="4" aria-label="View Agni larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-5-900.webp" srcset="art/work-5-900.webp 900w, art/work-5.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1400" height="1252" alt="Ochre line drawing of a dancing figure framed by an arch of flames on deep red" loading="lazy" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">अग्नि</p>
   <h2>Agni</h2>
   <p class="desc">Fire imagined as a dancer, framed by an arch of flame.</p>
  </div>
 </article>
-<article class="pnl" data-i="5" style="--ar:0.6719" aria-label="The Lotus Pond">
- <button class="frame" data-i="5" aria-label="View The Lotus Pond larger"><span class="tilt"><img src="art/work-6-900.webp" srcset="art/work-6-900.webp 900w, art/work-6.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="768" height="1143" alt="Illustration of a boy gathering red water lilies at a pond against a large red setting sun" loading="lazy" decoding="async"></span></button>
+<article class="pnl" data-i="5" style="--ar:0.6719;--g1:#CF4347;--g2:#4A3560" aria-label="The Lotus Pond">
+ <button class="frame" data-i="5" aria-label="View The Lotus Pond larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-6-900.webp" srcset="art/work-6-900.webp 900w, art/work-6.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="768" height="1143" alt="Illustration of a boy gathering red water lilies at a pond against a large red setting sun" loading="lazy" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">पद्म सरोवर</p>
   <h2>The Lotus Pond</h2>
   <p class="desc">A boy gathering water lilies at dusk, as the sun sets red behind him.</p>
  </div>
 </article>
-<article class="pnl" data-i="6" style="--ar:1.2658" aria-label="Bharatavarsha">
- <button class="frame" data-i="6" aria-label="View Bharatavarsha larger"><span class="tilt"><img src="art/work-7-900.webp" srcset="art/work-7-900.webp 900w, art/work-7.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1400" height="1106" alt="Painted collage of a crowned stone head of Vishnu, a seated Nandi, an elephant coin, a temple plan and a pillared shrine in blue, ochre and red" loading="lazy" decoding="async"></span></button>
+<article class="pnl" data-i="6" style="--ar:1.2658;--g1:#4E6FA8;--g2:#D9A441" aria-label="Bharatavarsha">
+ <button class="frame" data-i="6" aria-label="View Bharatavarsha larger"><span class="tilt"><i class="glare" aria-hidden="true"></i><img src="art/work-7-900.webp" srcset="art/work-7-900.webp 900w, art/work-7.webp 1400w" sizes="(max-width:860px) 92vw, 54vw" width="1400" height="1106" alt="Painted collage of a crowned stone head of Vishnu, a seated Nandi, an elephant coin, a temple plan and a pillared shrine in blue, ochre and red" loading="lazy" decoding="async"></span></button>
  <div class="label">
   <p class="dv" lang="hi">भारतवर्ष</p>
   <h2>Bharatavarsha</h2>
@@ -315,7 +334,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hall=$('#hall'),track=$('#track'),pnls=$$('.pnl'),ticks=$$('#ticks button'),floor=$('#floor'),disc=$('#disc'),sunw=$('#sunw');
 const wide=matchMedia('(min-width:861px)');
 let tk=false;
-const setOn=i=>{pnls.forEach((p,k)=>p.classList.toggle('on',k===i));ticks.forEach((t,k)=>t.classList.toggle('on',k===i));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+const stk=document.querySelector('.stick');const setOn=i=>{const pp=pnls[i];if(pp&&stk){stk.style.setProperty('--w1',pp.style.getPropertyValue('--g1'));stk.style.setProperty('--w2',pp.style.getPropertyValue('--g2'))}pnls.forEach((p,k)=>p.classList.toggle('on',k===i));ticks.forEach((t,k)=>t.classList.toggle('on',k===i));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
 $('#dots').innerHTML=pnls.map(()=>'<i></i>').join('');
 let C=[],seg=1;
 const measure=()=>{
@@ -344,7 +363,7 @@ ticks.forEach((t,i)=>t.addEventListener('click',()=>scrollTo({top:HT+i*seg,behav
 track.addEventListener('scroll',()=>{if(wide.matches)return;let best=0,bd=1e9;pnls.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-innerWidth/2);if(d<bd){bd=d;best=i}});setOn(best)},{passive:true});
 /* a gentle tilt under the cursor */
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$$('.frame').forEach(f=>{const t=f.querySelector('.tilt');
- f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*8).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
+ f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--gx',((x+.5)*100).toFixed(1)+'%');t.style.setProperty('--gy',((y+.5)*100).toFixed(1)+'%');t.style.setProperty('--ry',(x*8).toFixed(2)+'deg');t.style.setProperty('--rx',(-y*8).toFixed(2)+'deg')});
  f.addEventListener('pointerleave',()=>{t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')})});
 /* lightbox */
 {let cur=0;const lb=$('#lb'),im=$('#lbimg'),cap=$('#lbcap');
