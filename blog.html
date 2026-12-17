@@ -363,7 +363,7 @@ html.light .top .nav a.hl:not(:hover),html.light .top .nav a.on:not(:hover){colo
 #copy[aria-expanded=true]{color:var(--text);border-color:var(--text)}
 @media(max-width:600px){.share .menu{position:fixed;left:12px;right:12px;top:auto;bottom:12px;min-width:0;grid-template-columns:1fr 1fr;padding:10px}.share .menu hr{grid-column:1/-1}}
 /* PDF / print */
-@page{margin:16mm 16mm 18mm}
+@page{margin:16mm 16mm 18mm;@bottom-center{content:counter(page);font:400 8pt/1 "Hanken Grotesk",Helvetica,sans-serif;color:#9A9A9A}}
 @media print{
  html,html.light{filter:none!important;background:#fff}
  body{background:#fff!important;color:#111!important}
@@ -848,6 +848,10 @@ html.light mark.uhl.v0,html.light mark.uhl.v1,html.light mark.uhl.v2{background-
 .pby,.pend{display:none}
 /* PDF: only the essay. Title, byline, summary, text, charts and tables */
 @media print{
+ html,html.light,body{background:#fff!important}
+ .phead .pu{display:none!important}
+ .fig.tbl tr.hl{background:#F7EEE9!important}
+ .fig.tbl tr.hl td{color:#6E2F14!important}
  .ponly,.meta,.fig.cov,.stats,.glance,.signoff,.pn,.toc,.ticks,.resume,.player,.fexit,.qcard,.ctip,.tipx{display:none!important}
  .art h1{margin:0 0 6pt!important;font-size:24pt!important;line-height:1.1!important}
  .pby{display:block;margin:0 0 8pt;font:500 9.5pt/1.4 var(--f);letter-spacing:.04em;color:#555!important}
@@ -1113,9 +1117,8 @@ function touches(p){const art=document.querySelector('#v-post .art'),body=art.qu
   const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('abbr,a,figure,svg,h2,.scrib,mark.qflash')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const ns=[];let n;while((n=w.nextNode()))if(re.test(n.data))ns.push(n),re.lastIndex=0;else re.lastIndex=0;
   ns.forEach(n=>{const f=document.createDocumentFragment();let last=0;n.data.replace(re,(m,ab,s,off)=>{f.append(n.data.slice(last,off));const e=document.createElement('abbr');e.dataset.ab=ab;e.dataset.full=A[ab];e.textContent=m;f.append(e);last=off+m.length;return m});f.append(n.data.slice(last));n.replaceWith(f)})}
- /* paragraph links */
- [...body.querySelectorAll(':scope > p')].forEach((el,k)=>{el.id='p'+(k+1);const a=document.createElement('a');a.className='pil';a.href='#';a.setAttribute('aria-label','Copy a link to this paragraph');a.title='Copy a link to this paragraph';
-  a.onclick=e=>{e.preventDefault();const u='https://prafullapathak.com/blog/'+p.slug+'?p='+(k+1);navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('Link to this paragraph copied'),()=>toast(u))};el.prepend(a)});
+ /* paragraph anchors (old ?p= links still work) */
+ [...body.querySelectorAll(':scope > p')].forEach((el,k)=>{el.id='p'+(k+1)});
  const qp=new URLSearchParams(location.search).get('p');if(qp){const el=document.getElementById('p'+qp);if(el)setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('pflash')},400)}
  /* section ticks on the reading bar */
  let tk=document.querySelector('.ticks');if(!tk){tk=document.createElement('div');tk.className='ticks';document.body.appendChild(tk)}
