@@ -41,3 +41,8 @@ prafullapathak.com/blog/india-needs-faster-ports (made from the title).
 - Hide:       add  draft: yes  — it stays offline until you remove that line.
 - Edit later: open the file on GitHub, click the pencil, change, commit.
 - Remove:     delete the file.
+
+## Unpublished essays
+Finished essays that are not yet live are kept in `drafts.js`. That file is
+never copied to the live site. To publish one, move its whole block from
+`drafts.js` to the top of the list in `posts.js`, set its date, and upload both files.

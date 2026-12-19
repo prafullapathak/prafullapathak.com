@@ -8,7 +8,7 @@
 */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const SITE = 'https://prafullapathak.com', ROOT = __dirname, OUT = path.join(ROOT, 'public');
-const SKIP = new Set(['.git', '.github', '.vercel', 'public', 'node_modules', 'build.js', 'posts', 'HOW-TO-PUBLISH.md']);
+const SKIP = new Set(['.git', '.github', '.vercel', 'public', 'node_modules', 'build.js', 'posts', 'drafts.js', 'HOW-TO-PUBLISH.md']);
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT);
@@ -67,7 +67,7 @@ console.log(`Posts: ${POSTS.length} (${fromFiles.length} from /posts)`);
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const links = h => h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (m, a, u) => `<a href="${u}">${a}</a>`);
 const block = t => {
-  if (t && typeof t === 'object') return t.caption ? `<p><em>${esc(t.caption)}</em></p>` : '';
+  if (t && typeof t === 'object') return t.caption ? `<p><em>${esc(t.caption.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'))}</em></p>` : '';
   t = String(t);
   if (t.startsWith('## ')) return `<h2>${esc(t.slice(3))}</h2>`;
   if (t.startsWith('> ')) return `<blockquote>${links(esc(t.slice(2)))}</blockquote>`;
