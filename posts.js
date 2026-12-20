@@ -21,7 +21,7 @@
   },
 
   Keep the quote marks, commas and brackets exactly as shown.
-  The post will appear at prafullapathak.com/blog#my-post-title
+  The post will appear at prafullapathak.com/blog/my-post-title
   To schedule a post, add  publishOn: '2027-01-20': it stays hidden and appears on its own
   that day (India time). Without publishOn, a post shows straight away, whatever its date.
 */

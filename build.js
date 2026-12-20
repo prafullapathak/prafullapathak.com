@@ -83,48 +83,26 @@ const ogImage = cover => {
 };
 
 fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true });
+/* every essay gets its own address, /blog/<slug>: the full reading page, with that essay's own title,
+   description and cover in the head, so links shared on X, LinkedIn or WhatsApp show the essay itself */
+const APP = fs.readFileSync(path.join(OUT, 'blog.html'), 'utf8');
+const setTag = (h, sel, attr, val) => {
+  const re = new RegExp(`<meta ${sel}="${attr.replace(/[:.]/g, '\\$&')}" content="[^"]*">`);
+  const tag = `<meta ${sel}="${attr}" content="${val}">`;
+  return re.test(h) ? h.replace(re, tag) : h.replace('</head>', tag + '\n</head>');
+};
 for (const p of POSTS) {
-  const url = `${SITE}/blog/${p.slug}`, img = ogImage(p.cover);
+  const url = `${SITE}/blog/${p.slug}`, img = ogImage(p.cover), t = esc(p.title), d = esc(p.dek);
   const body = (Array.isArray(p.body) ? p.body : []).map(block).join('\n');
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.title)} · The Fine Print</title>
-<meta name="description" content="${esc(p.dek)}">
-<link rel="canonical" href="${url}">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Prafulla Pathak">
-<meta property="og:title" content="${esc(p.title)}">
-<meta property="og:description" content="${esc(p.dek)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${img}">
-<meta property="og:image:alt" content="${esc(p.title)}">
-<meta property="article:published_time" content="${esc(p.date)}">
-<meta property="article:author" content="Prafulla Pathak">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@sarngarava">
-<meta name="twitter:creator" content="@sarngarava">
-<meta name="twitter:title" content="${esc(p.title)}">
-<meta name="twitter:description" content="${esc(p.dek)}">
-<meta name="twitter:image" content="${img}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script>location.replace('/blog'+location.search+'#${p.slug}')</script>
-<style>body{margin:0;background:#171D25;color:#EDF0F4;font:18px/1.7 Georgia,serif}main{max-width:680px;margin:0 auto;padding:48px 22px}a{color:#F2A88A}h1{font-weight:400;font-size:38px;line-height:1.15;margin:8px 0 12px}.m{font:14px system-ui,sans-serif;color:#A2ABB7}.d{font-style:italic;color:#C9D0D8}blockquote{margin:24px 0;padding-left:18px;border-left:2px solid #F2A88A;font-style:italic}</style>
-</head>
-<body>
-<main>
-<p class="m"><a href="/blog">The Fine Print</a> · ${fmt(p.date)} · Prafulla Pathak</p>
-<h1>${esc(p.title)}</h1>
-<p class="d">${esc(p.dek)}</p>
-${body}
-<p class="m"><a href="/blog#${p.slug}">Read on the blog</a> · <a href="/">prafullapathak.com</a></p>
-</main>
-</body>
-</html>
-`;
-  fs.writeFileSync(path.join(OUT, 'blog', p.slug + '.html'), html);
+  let h = APP.replace(/<title>[^<]*<\/title>/, `<title>${t} · The Fine Print</title>`)
+             .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
+             .replace(/<meta property="og:image:(width|height)" content="[^"]*">\n?/g, '');
+  h = setTag(h, 'name', 'description', d);
+  for (const [k, v] of [['og:type', 'article'], ['og:title', t], ['og:description', d], ['og:url', url], ['og:image', img], ['og:image:alt', t],
+                        ['article:published_time', esc(p.date)], ['article:author', 'Prafulla Pathak']]) h = setTag(h, 'property', k, v);
+  for (const [k, v] of [['twitter:card', 'summary_large_image'], ['twitter:title', t], ['twitter:description', d], ['twitter:image', img]]) h = setTag(h, 'name', k, v);
+  h = h.replace(/<body([^>]*)>/, `<body$1>\n<noscript><main style="max-width:680px;margin:0 auto;padding:110px 22px 48px;font:18px/1.7 Georgia,serif"><p><a href="/blog">The Fine Print</a> · ${fmt(p.date)} · Prafulla Pathak</p><h1>${t}</h1><p><em>${d}</em></p>\n${body}\n</main></noscript>`);
+  fs.writeFileSync(path.join(OUT, 'blog', p.slug + '.html'), h);
 }
 
 /* sitemap with every post included */
@@ -139,7 +117,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), xml);
 
 /* stamp this deploy onto key file links so browsers always fetch the newest copy */
 const V = Date.now().toString(36);
-for (const f of fs.readdirSync(OUT).filter(f => f.endsWith('.html'))) {
+for (const f of [...fs.readdirSync(OUT).filter(f => f.endsWith('.html')), ...fs.readdirSync(path.join(OUT, 'blog')).map(f => 'blog/' + f)]) {
   const p = path.join(OUT, f);
   let h = fs.readFileSync(p, 'utf8');
   h = h.replace(/posts\.js(\?v=[\w]+)?"/g, `posts.js?v=${V}"`)
