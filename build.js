@@ -104,6 +104,8 @@ for (const p of POSTS) {
 <meta property="article:published_time" content="${esc(p.date)}">
 <meta property="article:author" content="Prafulla Pathak">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sarngarava">
+<meta name="twitter:creator" content="@sarngarava">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.dek)}">
 <meta name="twitter:image" content="${img}">
