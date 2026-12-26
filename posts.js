@@ -27,6 +27,180 @@
 */
 window.POSTS = [
  {
+  "slug": "duty-drawback-1989-rule",
+  "title": "A 1989 Rule and India’s Export Ambitions",
+  "date": "2026-12-27",
+  "dek": "India is negotiating lower tariffs for its exporters worldwide. It should also revisit a 37-year-old threshold that determines how much of the duty paid on their inputs they can recover at home.",
+  "tags": [
+   "Trade",
+   "Customs",
+   "Exports"
+  ],
+  "cover": "covers/duty-drawback.webp",
+  "stats": [
+   {
+    "v": "80%",
+    "l": "threshold for an individual assessment, unchanged since October 1989"
+   },
+   {
+    "v": "0.5%",
+    "l": "of export value can go unrecovered when the standard rate is 2% of it"
+   },
+   {
+    "v": "₹8,307 crore",
+    "l": "paid through brand rates, 7.7% of all drawback, 2018–19 to 2022–23"
+   }
+  ],
+  "glance": [
+   "An exporter may seek an individually assessed drawback only if the standard rate covers less than 80% of its eligible duties, a threshold last revised in 1989.",
+   "Because the test is a percentage, an exporter short by ₹1.5 crore can be ineligible while one short by ₹25,000 qualifies, and up to a quarter of the standard drawback can go unrecovered.",
+   "Adding a monetary threshold, measured on a product’s annual shortfall and settled at the end of the year, would keep the cost of verification in proportion to the sums involved."
+  ],
+  "body": [
+   "An Indian exporter entitled to a standard duty drawback of ₹75,000 against ₹1 lakh in eligible duties can ask the government to assess its claim individually. Another, entitled to ₹8.5 crore against ₹10 crore, cannot, though it is short by ₹1.5 crore. The reason is that the standard rate compensates the first for 75% of its duties and the second for 85%.",
+   {
+    "svg": "<svg viewBox=\"0 0 720 300\" role=\"img\" aria-label=\"Exporter A pays 1 lakh rupees in eligible duties and the standard drawback covers 75,000 rupees, 75%. It is 25,000 rupees short and can seek an individual assessment. Exporter B pays 10 crore rupees and the standard drawback covers 8.5 crore, 85%. It is 1.5 crore short and cannot.\"><defs><pattern id=\"dh1\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><path d=\"M0 0V7\" stroke=\"#F2C9B8\" stroke-width=\"1.6\" opacity=\".8\"/></pattern></defs><text x=\"20\" y=\"26\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"10.5\" fill=\"#A2ABB7\" text-anchor=\"start\" font-weight=\"600\" letter-spacing=\"1.4\">SAME RULE, TWO EXPORTERS</text><text x=\"154\" y=\"88\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"15\" fill=\"#EDF0F4\" text-anchor=\"end\" font-weight=\"600\" >Exporter A</text><text x=\"154\" y=\"108\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >₹1 lakh in duties</text><rect data-bar=\"x\" data-tip=\"₹75,000 covered, 75% of duties\" x=\"170\" y=\"70\" width=\"247.5\" height=\"44\" rx=\"4\" fill=\"#B9CBE6\" fill-opacity=\".85\"/><rect data-tip=\"₹25,000 short\" x=\"417.5\" y=\"70\" width=\"82.5\" height=\"44\" rx=\"4\" fill=\"url(#dh1)\" stroke=\"#F2C9B8\" stroke-opacity=\".6\"/><text x=\"182\" y=\"98\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#17202B\" text-anchor=\"start\" font-weight=\"700\" >₹75,000 covered · 75%</text><text x=\"526\" y=\"76\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"14\" fill=\"#F2C9B8\" text-anchor=\"start\" font-weight=\"700\" >₹25,000 short</text><text x=\"526\" y=\"98\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#A9C7B0\" text-anchor=\"start\" font-weight=\"600\" >Can seek an</text><text x=\"526\" y=\"116\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#A9C7B0\" text-anchor=\"start\" font-weight=\"600\" >individual assessment</text><text x=\"154\" y=\"188\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"15\" fill=\"#EDF0F4\" text-anchor=\"end\" font-weight=\"600\" >Exporter B</text><text x=\"154\" y=\"208\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >₹10 crore in duties</text><rect data-bar=\"x\" data-tip=\"₹8.5 crore covered, 85% of duties\" x=\"170\" y=\"170\" width=\"280.5\" height=\"44\" rx=\"4\" fill=\"#B9CBE6\" fill-opacity=\".85\"/><rect data-tip=\"₹1.5 crore short\" x=\"450.5\" y=\"170\" width=\"49.5\" height=\"44\" rx=\"4\" fill=\"url(#dh1)\" stroke=\"#F2C9B8\" stroke-opacity=\".6\"/><text x=\"182\" y=\"198\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#17202B\" text-anchor=\"start\" font-weight=\"700\" >₹8.5 crore covered · 85%</text><text x=\"526\" y=\"176\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"14\" fill=\"#F2C9B8\" text-anchor=\"start\" font-weight=\"700\" >₹1.5 crore short</text><text x=\"526\" y=\"198\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#F2A88A\" text-anchor=\"start\" font-weight=\"600\" >Cannot seek an</text><text x=\"526\" y=\"216\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#F2A88A\" text-anchor=\"start\" font-weight=\"600\" >individual assessment</text><path d=\"M434.0 58V262\" stroke=\"#EDF0F4\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"4 5\"/><text x=\"434.0\" y=\"284\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"600\" >80% of duties: the threshold</text></svg>",
+    "caption": "Short by ₹25,000, or by ₹1.5 crore. Only the smaller shortfall qualifies, because the test is a percentage."
+   },
+   "Exporters have been making representations on this question for more than half a century. In February 1972, Kamani Engineering Corporation wrote to the Ministry of Finance seeking a higher duty drawback on its exports of copper conductors. The government had prescribed a rate of ₹3,800 per tonne. Kamani, after accounting for the duties paid on imported copper and losses during manufacturing, had arrived at a figure of ₹4,450.",
+   "In its reply dated April 12, 1972, the Ministry explained that the company was ineligible for an individual assessment. The rules required the standard rate to cover less than three-fourths of the duties paid. The prescribed rate covered a little over 85% of what Kamani had sought. The correspondence between the company and the Ministry survives in the [212th Report of Parliament’s Public Accounts Committee](https://eparlib.sansad.in/bitstream/123456789/4143/1/pac_5_212_1976.pdf#page=149).",
+   "Seventeen years later, following several representations from exporters and export promotion agencies, the government relaxed the requirement. On October 6, 1989, it [raised the threshold from 75% to 80%](https://jawaharcustoms.gov.in/pdf/AM-2022/Vol%203%20of%20Appraising%20Manual.pdf#page=90). Kamani would have remained ineligible even under the revised provision. The threshold has remained unchanged since.",
+   {
+    "svg": "<svg viewBox=\"0 0 720 330\" role=\"img\" aria-label=\"The threshold for an individual drawback assessment was 75% of eligible duties until October 1989 and has been 80% since. In 1972, the standard rate covered about 85% of what Kamani Engineering sought, above the threshold, so it was ineligible.\"><path d=\"M70 270.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"62\" y=\"274.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >70%</text><path d=\"M70 215.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"62\" y=\"219.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >75%</text><path d=\"M70 160.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"62\" y=\"164.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >80%</text><path d=\"M70 105.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"62\" y=\"109.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >85%</text><path d=\"M70 50.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"62\" y=\"54.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >90%</text><text x=\"108.8\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >1970</text><text x=\"205.6\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >1980</text><text x=\"302.5\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >1990</text><text x=\"399.4\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >2000</text><text x=\"496.2\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >2010</text><text x=\"593.1\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >2020</text><text x=\"690.0\" y=\"292\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >2030</text><path d=\"M70.0 215.0H300.2V160.0H660.8V270H70.0Z\" fill=\"#A9C7B0\" fill-opacity=\".09\"/><path d=\"M70.0 215.0H300.2V160.0H660.8\" stroke=\"#F2A88A\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-draw=\"1\"/><text x=\"89.4\" y=\"256.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12\" fill=\"#A9C7B0\" text-anchor=\"start\" font-weight=\"600\" >Below the line, an exporter may seek a brand rate</text><circle data-tip=\"1972: the standard rate covered 85% of Kamani’s claim\" cx=\"129.1\" cy=\"100.6\" r=\"7\" fill=\"#E8C27A\"/><text x=\"143.1\" y=\"88.6\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#E8C27A\" text-anchor=\"start\" font-weight=\"700\" >Kamani, 1972</text><text x=\"143.1\" y=\"106.6\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12\" fill=\"#E8C27A\" text-anchor=\"start\" font-weight=\"600\" >covered 85% of its claim, so ineligible</text><circle cx=\"300.2\" cy=\"160.0\" r=\"5\" fill=\"#F2A88A\"/><text x=\"310.2\" y=\"148.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#F2A88A\" text-anchor=\"start\" font-weight=\"600\" >October 1989: raised to 80%</text><text x=\"660.0\" y=\"148.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#EDF0F4\" text-anchor=\"end\" font-weight=\"600\" >Unchanged since</text></svg>",
+    "caption": "One revision in more than half a century. The share of eligible duties below which a standard rate entitles an exporter to seek a brand rate. Sources: [Public Accounts Committee, 212th Report](https://eparlib.sansad.in/bitstream/123456789/4143/1/pac_5_212_1976.pdf#page=149) and the [Ministry of Finance communication of 18 October 1989](https://jawaharcustoms.gov.in/pdf/AM-2022/Vol%203%20of%20Appraising%20Manual.pdf#page=90)."
+   },
+   "As India negotiates preferential access to some of the world's largest markets, much of the discussion around trade naturally centres on the tariffs our exporters face abroad. A few percentage points of tariff reduction can influence where an international buyer places an order. It is worth asking how much of what we gain at the negotiating table is lost to duties that add to the cost of manufacturing at home.",
+   "## The arithmetic of duty drawback",
+   "The principle behind duty drawback is fairly simple. When a manufacturer imports a component, pays Customs duty on it and subsequently exports the finished product, the government seeks to refund the eligible duty paid on that component.",
+   "Working out precisely how much imported material goes into every product we export, however, can be an expensive exercise. Consider the number of components that go into an automobile, the suppliers from whom they are procured and the consignments in which they arrive.",
+   "India deals with this through the [All Industry Rate of duty drawback](https://mumbaicustomszone3.gov.in/export-commissionerate-export-procedure). The government estimates the average quantities and values of materials ordinarily used to manufacture a particular class of goods and the duties paid on them. Exporters can claim the prescribed rate without having to establish their individual duty payments each time.",
+   "The convenience of an industry average comes at the expense of some accuracy. Manufacturers exporting machinery under the same tariff classification may use considerably different combinations of domestic and imported components. Their reliance on imports may also vary with the specifications of an overseas buyer. What constitutes adequate compensation for one manufacturer may leave another bearing a portion of the duty.",
+   "Eligible manufacturers can also import inputs duty-free under the [Advance Authorisation scheme](https://content.dgft.gov.in/Website/Chapter_4_Revised_FTP_v1.2.2.pdf), subject to prescribed conditions and export obligations. Duty drawback offers an alternative where duties have already been paid on inputs used in manufacturing exports.",
+   "[Rule 7 of the Customs and Central Excise Duties Drawback Rules, 2017](https://www.gstindiapathway.com/download.inc.php?oid=313#page=7) allows exporters to seek an individually determined rate, known as the special brand rate, where the standard drawback covers less than 80% of eligible duties. Exporters must ordinarily exercise this option at the time of export, since claiming the standard rate precludes a subsequent application under Rule 7.",
+   "The arithmetic has an interesting consequence. For an exporter to qualify for individual assessment, the eligible duties paid must exceed the standard drawback by more than 25%. At precisely 25%, the exporter remains ineligible. Once that threshold is crossed, the entire verified difference can potentially be recovered. A manufacturer who has incurred marginally higher input duties could, therefore, end up bearing a considerably smaller duty burden after receiving drawback.",
+   {
+    "svg": "<svg viewBox=\"0 0 720 350\" role=\"img\" aria-label=\"Duty left unrecovered, as a share of the standard drawback, rises from zero to 25% as an exporter’s eligible duties rise to 125% of the standard drawback, the point at which the standard rate covers 80%. Just beyond it, the exporter can seek an individual assessment and the unrecovered amount falls to nothing.\"><path d=\"M80 262.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"72\" y=\"266.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >0%</text><path d=\"M80 191.3H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"72\" y=\"195.3\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >10%</text><path d=\"M80 120.7H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"72\" y=\"124.7\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >20%</text><path d=\"M80 50.0H690\" stroke=\"rgba(237,240,244,.08)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"72\" y=\"54.0\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11\" fill=\"#A2ABB7\" text-anchor=\"end\" font-weight=\"400\" >30%</text><text x=\"80.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >100%</text><text x=\"80.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >100%</text><text x=\"202.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >110%</text><text x=\"202.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >91%</text><text x=\"324.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >120%</text><text x=\"324.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >83%</text><text x=\"385.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"600\" >125%</text><text x=\"385.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#F2A88A\" text-anchor=\"middle\" font-weight=\"600\" >80%</text><text x=\"446.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >130%</text><text x=\"446.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >77%</text><text x=\"568.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >140%</text><text x=\"568.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >71%</text><text x=\"690.0\" y=\"282\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >150%</text><text x=\"690.0\" y=\"300\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >67%</text><text x=\"80\" y=\"326\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"11.5\" fill=\"#A2ABB7\" text-anchor=\"start\" font-weight=\"400\" >Top row: eligible duties as a share of the standard drawback. Bottom row: share of duties the standard rate covers.</text><path d=\"M80.0 262.0L385.0 85.3V262.0Z\" fill=\"#F2A88A\" fill-opacity=\".14\"/><path d=\"M80.0 262.0L385.0 85.3\" stroke=\"#F2A88A\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" data-draw=\"1\"/><path d=\"M385.0 85.3V262.0\" stroke=\"#F2A88A\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 6\"/><path d=\"M389.9 262.0H690.0\" stroke=\"#A9C7B0\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle data-tip=\"At 80% cover: a quarter of the standard drawback goes unrecovered\" cx=\"385.0\" cy=\"85.3\" r=\"6\" fill=\"#F2A88A\"/><text x=\"373.0\" y=\"71.3\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13\" fill=\"#F2A88A\" text-anchor=\"end\" font-weight=\"700\" >A quarter of the drawback</text><text x=\"373.0\" y=\"89.3\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12\" fill=\"#F2A88A\" text-anchor=\"end\" font-weight=\"600\" >unrecovered, and still ineligible</text><text x=\"409.4\" y=\"212.5\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A9C7B0\" text-anchor=\"start\" font-weight=\"600\" >Just past 80%: the full verified</text><text x=\"409.4\" y=\"230.5\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A9C7B0\" text-anchor=\"start\" font-weight=\"600\" >difference can be claimed</text></svg>",
+    "caption": "The cliff at 80%. Duty left unrecovered by an exporter claiming the standard rate, as a share of that rate. Author’s calculations based on [Rule 7 of the Drawback Rules, 2017](https://www.gstindiapathway.com/download.inc.php?oid=313#page=7)."
+   },
+   "There is another way of looking at this provision. The maximum shortfall an exporter can face while remaining ineligible on account of the threshold is equivalent to a quarter of the standard drawback. Expressed as a proportion of the value of exports, the figures look as follows.",
+   {
+    "table": {
+     "head": [
+      "Standard drawback as a share of export value",
+      "Eligible duty incidence at the 80% threshold",
+      "Potential unrecovered duty as a share of export value"
+     ],
+     "rows": [
+      [
+       "0.5%",
+       "0.625%",
+       "0.125%"
+      ],
+      [
+       "1%",
+       "1.25%",
+       "0.25%"
+      ],
+      [
+       "1.5%",
+       "1.875%",
+       "0.375%"
+      ],
+      [
+       "2%",
+       "2.5%",
+       "0.5%"
+      ],
+      [
+       "3%",
+       "3.75%",
+       "0.75%"
+      ],
+      [
+       "4%",
+       "5%",
+       "1%"
+      ]
+     ],
+     "hl": [
+      3
+     ]
+    },
+    "caption": "How much can go unrecovered. Source: Author’s calculations based on [Rule 7 of the Customs and Central Excise Duties Drawback Rules, 2017](https://www.gstindiapathway.com/download.inc.php?oid=313#page=7). The rates are illustrative."
+   },
+   "Half a percentage point of turnover may appear modest until one considers that it amounts to a tenth of the operating profit of a manufacturer working on a 5% margin before accounting for this expense.",
+   "## The cost of getting it right",
+   "The [Finance Ministry’s communication of October 18, 1989](https://jawaharcustoms.gov.in/pdf/AM-2022/Vol%203%20of%20Appraising%20Manual.pdf#page=90), explaining the amendment, gives us some indication of what weighed with the government at the time. It specifically mentions the administrative implications of examining individual applications. The Ministry expected the relaxation to particularly benefit manufacturers of electronic goods, drugs, dyes and certain engineering products, where the duties on inputs were substantial.",
+   "The administrative difficulties have hardly disappeared. The Comptroller and Auditor General’s [2025 performance audit of the duty drawback scheme](https://www.cag.gov.in/en/audit-report/details/123645), covering 2018-19 to 2022-23, cited the Hyderabad Customs Commissionerate as saying that the paperwork accompanying an individual application could run into several hundred pages. It also identified 179 cases across five Customs Commissionerates where verification took longer than the prescribed 15 days.",
+   "According to figures furnished to the CAG by the Directorate General of Systems, special brand rates accounted for [₹8,307 crore, or 7.7% of the ₹1.08 lakh crore](https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2025/Report-No.-33-of-2025%2C--Government-%28English%29-esigned-06943c9f02e2db5.62455803.pdf#page=28) sanctioned as duty drawback over these five years.",
+   {
+    "svg": "<svg viewBox=\"0 0 720 190\" role=\"img\" aria-label=\"Of 1.08 lakh crore rupees sanctioned as duty drawback between 2018-19 and 2022-23, 8,307 crore rupees, 7.7%, was paid through special brand rates.\"><text x=\"40\" y=\"30\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"10.5\" fill=\"#A2ABB7\" text-anchor=\"start\" font-weight=\"600\" letter-spacing=\"1.2\">DUTY DRAWBACK SANCTIONED, 2018–19 TO 2022–23 · ₹1.08 LAKH CRORE</text><rect data-bar=\"x\" data-tip=\"Standard rates and others: about ₹1 lakh crore\" x=\"40\" y=\"54\" width=\"590.8\" height=\"48\" rx=\"4\" fill=\"#B9CBE6\" fill-opacity=\".8\"/><rect data-tip=\"Special brand rates: ₹8,307 crore, 7.7%\" x=\"633.8\" y=\"54\" width=\"46.2\" height=\"48\" rx=\"4\" fill=\"#F2A88A\"/><text x=\"54\" y=\"84\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"13.5\" fill=\"#17202B\" text-anchor=\"start\" font-weight=\"700\" >Standard (All Industry) rates and others, 92.3%</text><path d=\"M655.4 106V124\" stroke=\"#F2A88A\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"680.0\" y=\"144\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"14\" fill=\"#F2A88A\" text-anchor=\"end\" font-weight=\"700\" >Special brand rates</text><text x=\"680.0\" y=\"166\" font-family=\"Fraunces,Georgia,serif\" font-size=\"14\" fill=\"#F2A88A\" text-anchor=\"end\" font-weight=\"400\" >₹8,307 crore, 7.7%</text></svg>",
+    "caption": "Individual assessment remains the exception. Source: [CAG, Report No. 33 of 2025](https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2025/Report-No.-33-of-2025%2C--Government-%28English%29-esigned-06943c9f02e2db5.62455803.pdf#page=28)."
+   },
+   "There is also the question of what happens to exporters who benefit from the industry average. In February 2025, the Central Board of Indirect Taxes and Customs (CBIC) issued an [instruction](https://avantiscdnprodstorage.blob.core.windows.net/legalupdatedocs/40083/CBIC-issued-a-circular-regarding-the-admissibility-of-AIR-of-duty-drawback-on-export-goods-manufactured-from-inputs-some-of-which-are-non-duty-paid-March032025.pdf#page=1) following complaints that Customs officials were reducing or denying drawback to exporters who had procured some of their inputs at concessional rates of duty or without paying duty.",
+   "Reiterating a [clarification issued twenty years earlier](https://taxguru.in/custom-duty/admissibility-industry-rates-duty-drawback-export-goods-manufactured-inputs-nonduty-paid.html), the Board explained that the industry rate already accounted for the average consumption of imported and domestically procured inputs across a representative sample of exporters. It instructed field officials against investigating the use of certain exempted inputs in individual cases.",
+   "There is considerable merit in this position. Much of the administrative convenience of having an industry rate would disappear if Customs officials were to examine the purchases of every manufacturer claiming it.",
+   "It also helps explain why allowing every exporter to seek an individual assessment could prove expensive for the exchequer. Those who receive less than the duties they have paid would have an incentive to seek an individual assessment. Those who receive more would have little reason to surrender the industry rate.",
+   "## What should a claim be worth?",
+   "Raising the threshold to 90% would bring more exporters within its ambit, although much the same difficulty would arise on either side of the new cut-off.",
+   "If the idea is to keep the cost of verification in proportion to the amount involved, surely the size of the shortfall ought to count for something. It is difficult to explain, on grounds of administrative economy, why a claim for an additional ₹25,000 merits individual examination while one for ₹1.5 crore does not.",
+   "The cost of verifying a claim is likely to depend on the number of suppliers, the complexity of the manufacturing process, the consignments involved and the quality of the records maintained by the exporter. There is little reason to expect it to bear any particular relationship to the percentage by which the industry rate falls short of the duties paid.",
+   "The government could retain the existing percentage threshold and allow exporters to seek individual assessment where the difference exceeds a specified monetary value. This would preserve the relief available to smaller exporters who face a substantial shortfall relative to their duty payments, while accommodating claims where the sums involved justify the administrative expense of verification.",
+   "There is a case for applying the monetary threshold to an exporter’s cumulative shortfall for a particular product over a financial year. Applying it to individual consignments would favour businesses shipping large quantities at a time over those supplying smaller orders at regular intervals.",
+   "[Existing provisions](https://mumbaicustomszone1.gov.in/writereaddata/images/Circular-No-14-Customs-2003.pdf#page=2) already allow brand rates to be determined for specified periods and quantities. The government could build on this arrangement by allowing exporters to opt for annual assessment at the beginning of the financial year or at the time of their first shipment. The industry rate could be paid provisionally, with the difference settled at the end of the year after verification. The choice would apply to all eligible shipments of the product during that period, preventing exporters from seeking individual assessments only when the industry average works against them.",
+   {
+    "svg": "<svg viewBox=\"0 0 720 290\" role=\"img\" aria-label=\"An annual assessment in four steps: the exporter opts in at the start of the year or at the first shipment; the industry rate is paid provisionally on every shipment; actual duties are verified after the year ends; the difference is paid to the exporter or recovered. The choice covers every eligible shipment of the product that year.\"><text x=\"360\" y=\"26\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"10.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"600\" letter-spacing=\"1.4\">ONE CHOICE FOR THE WHOLE YEAR</text><rect x=\"14\" y=\"46\" width=\"156\" height=\"168\" rx=\"12\" fill=\"rgba(237,240,244,.04)\" stroke=\"#B9CBE6\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><circle cx=\"92\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#B9CBE6\" stroke-width=\"2.4\"/><text x=\"92\" y=\"101\" font-family=\"Fraunces,Georgia,serif\" font-size=\"24\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"400\" >1</text><text x=\"92\" y=\"148\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"16\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"700\" >Opt in</text><text x=\"92\" y=\"174\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"600\" >at the start of the year</text><text x=\"92\" y=\"192\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"600\" >or the first shipment</text><path d=\"M174 130h12M181 125l5 5l-5 5\" stroke=\"#A2ABB7\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><rect x=\"190\" y=\"46\" width=\"156\" height=\"168\" rx=\"12\" fill=\"rgba(237,240,244,.04)\" stroke=\"#B9CBE6\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><circle cx=\"268\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#B9CBE6\" stroke-width=\"2.4\"/><text x=\"268\" y=\"101\" font-family=\"Fraunces,Georgia,serif\" font-size=\"24\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"400\" >2</text><text x=\"268\" y=\"148\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"16\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"700\" >Ship</text><text x=\"268\" y=\"174\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"600\" >industry rate paid</text><text x=\"268\" y=\"192\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#B9CBE6\" text-anchor=\"middle\" font-weight=\"600\" >provisionally</text><path d=\"M350 130h12M357 125l5 5l-5 5\" stroke=\"#A2ABB7\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><rect x=\"366\" y=\"46\" width=\"156\" height=\"168\" rx=\"12\" fill=\"rgba(237,240,244,.04)\" stroke=\"#E8C27A\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><circle cx=\"444\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#E8C27A\" stroke-width=\"2.4\"/><text x=\"444\" y=\"101\" font-family=\"Fraunces,Georgia,serif\" font-size=\"24\" fill=\"#E8C27A\" text-anchor=\"middle\" font-weight=\"400\" >3</text><text x=\"444\" y=\"148\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"16\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"700\" >Verify</text><text x=\"444\" y=\"174\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#E8C27A\" text-anchor=\"middle\" font-weight=\"600\" >actual duties checked</text><text x=\"444\" y=\"192\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#E8C27A\" text-anchor=\"middle\" font-weight=\"600\" >after the year ends</text><path d=\"M526 130h12M533 125l5 5l-5 5\" stroke=\"#A2ABB7\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><rect x=\"542\" y=\"46\" width=\"156\" height=\"168\" rx=\"12\" fill=\"rgba(237,240,244,.04)\" stroke=\"#A9C7B0\" stroke-opacity=\".55\" stroke-width=\"1.5\"/><circle cx=\"620\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#A9C7B0\" stroke-width=\"2.4\"/><text x=\"620\" y=\"101\" font-family=\"Fraunces,Georgia,serif\" font-size=\"24\" fill=\"#A9C7B0\" text-anchor=\"middle\" font-weight=\"400\" >4</text><text x=\"620\" y=\"148\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"16\" fill=\"#EDF0F4\" text-anchor=\"middle\" font-weight=\"700\" >Settle</text><text x=\"620\" y=\"174\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A9C7B0\" text-anchor=\"middle\" font-weight=\"600\" >the difference paid</text><text x=\"620\" y=\"192\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A9C7B0\" text-anchor=\"middle\" font-weight=\"600\" >or recovered</text><path d=\"M30 240H690\" stroke=\"rgba(237,240,244,.16)\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"360\" y=\"268\" font-family=\"Hanken Grotesk,system-ui,sans-serif\" font-size=\"12.5\" fill=\"#A2ABB7\" text-anchor=\"middle\" font-weight=\"400\" >One choice covers every eligible shipment of the product for the year.</text></svg>",
+    "caption": "Settling up once a year. How an annual assessment could work, as proposed here."
+   },
+   "CBIC could begin by examining the actual duties paid by a representative sample of exporters claiming standard rates. This would help determine an appropriate monetary threshold and identify products for which the industry average itself needs revision. It would also establish where standard rates exceed the duties actually paid, so that corrections there could offset part of the additional expenditure. The CAG has already recommended [making better use of brand-rate data to review industry rates and automating the processing of individual claims](https://www.cag.gov.in/en/audit-report/details/123645).",
+   "When Kamani Engineering wrote to the Finance Ministry in 1972, establishing the duty content of a tonne of copper conductors involved examining physical invoices, import documents and manufacturing records. Much of that information is now generated electronically in the ordinary course of business.",
+   "The government last revised the threshold two years before the sweeping economic reforms of 1991. In the intervening years, we have introduced GST, digitised much of Customs administration and substantially altered the way Indian manufacturers participate in international trade. It would be surprising if the administrative calculation made in 1989 still held good in precisely the same measure.",
+   "India spends considerable diplomatic capital persuading its trading partners to bring down the cost of buying Indian goods. Some of the most useful concessions to our exporters may well be within our own power to make."
+  ],
+  "src": {
+   "https://eparlib.sansad.in/bitstream/123456789/4143/1/pac_5_212_1976.pdf": [
+    "Two Hundred and Twelfth Report: Customs Receipts, Public Accounts Committee (1975–76), Fifth Lok Sabha",
+    "Lok Sabha Secretariat, April 1976"
+   ],
+   "https://jawaharcustoms.gov.in/pdf/AM-2022/Vol%203%20of%20Appraising%20Manual.pdf": [
+    "Appraising Manual, Volume 3, including the Ministry of Finance communication of 18 October 1989 on the drawback threshold",
+    "Jawaharlal Nehru Custom House, 2022"
+   ],
+   "https://mumbaicustomszone3.gov.in/export-commissionerate-export-procedure": [
+    "Export Procedure: Duty Drawback",
+    "Export Commissionerate, Mumbai Customs Zone III"
+   ],
+   "https://content.dgft.gov.in/Website/Chapter_4_Revised_FTP_v1.2.2.pdf": [
+    "Foreign Trade Policy 2023, Chapter 4: Duty Exemption and Remission Schemes",
+    "Directorate General of Foreign Trade"
+   ],
+   "https://www.gstindiapathway.com/download.inc.php?oid=313": [
+    "Customs and Central Excise Duties Drawback Rules, 2017",
+    "Ministry of Finance (text via GST India Pathway)"
+   ],
+   "https://www.cag.gov.in/en/audit-report/details/123645": [
+    "Report No. 33 of 2025: Performance Audit of the Duty Drawback Scheme",
+    "Comptroller and Auditor General of India"
+   ],
+   "https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/2025/Report-No.-33-of-2025%2C--Government-%28English%29-esigned-06943c9f02e2db5.62455803.pdf": [
+    "Report No. 33 of 2025: Duty Drawback Scheme, full report",
+    "Comptroller and Auditor General of India"
+   ],
+   "https://avantiscdnprodstorage.blob.core.windows.net/legalupdatedocs/40083/CBIC-issued-a-circular-regarding-the-admissibility-of-AIR-of-duty-drawback-on-export-goods-manufactured-from-inputs-some-of-which-are-non-duty-paid-March032025.pdf": [
+    "Instruction on the Admissibility of the All Industry Rate of Duty Drawback on Export Goods Manufactured from Inputs Some of Which Are Non-Duty Paid, February 2025",
+    "Central Board of Indirect Taxes and Customs (text via Avantis)"
+   ],
+   "https://taxguru.in/custom-duty/admissibility-industry-rates-duty-drawback-export-goods-manufactured-inputs-nonduty-paid.html": [
+    "Circular No. 19/2005-Customs, 21 March 2005: Admissibility of All Industry Rates of Drawback on Goods Manufactured from Partly Non-Duty-Paid Inputs",
+    "Central Board of Excise and Customs (text via TaxGuru)"
+   ],
+   "https://mumbaicustomszone1.gov.in/writereaddata/images/Circular-No-14-Customs-2003.pdf": [
+    "Circular No. 14-Customs/2003, 6 March 2003: Fixation of Brand Rates of Drawback",
+    "Central Board of Excise and Customs"
+   ]
+  }
+ },
+ {
   "slug": "gold-lending-restrictions",
   "title": "The Curious Economics of India’s Gold Lending Restrictions",
   "date": "2026-12-20",
@@ -147,7 +321,73 @@ window.POSTS = [
    "The RBI should withdraw the prohibitions on financing gold purchases and on accepting bullion and regulated gold-backed financial instruments as collateral. The two reforms need not proceed at the same pace. The restrictions on accepting existing holdings as collateral could be withdrawn immediately, while the financing of fresh purchases could be liberalised in stages, allowing the RBI to assess the additional demand for gold, the extent of leverage and the repayment experience of borrowers. Banks and NBFCs should be free to decide the quantities they accept, the margins they require and the purposes for which they lend, through their board-approved lending policies. Existing requirements on capital adequacy, provisioning, exposure concentration, asset classification and borrower protection should continue to apply. Any further intervention to curb excessive leverage should rest on evidence of systemic risk and be reviewed periodically.",
    "India’s preference for gold has often been discussed in terms of the financial savings the economy could have mobilised had households invested elsewhere. Far less attention has been paid to the financing opportunities lost by restricting the use of wealth that households have already accumulated.",
    "India will continue to have an interest in reducing its dependence on imported gold and encouraging greater participation in domestic financial markets. Allowing households and businesses to put their existing gold to greater economic use would help deepen those very markets, while leaving financial institutions responsible for judging the commercial merits of the credit they extend."
-  ]
+  ],
+  "src": {
+   "https://sbi.bank.in/documents/13958/14472/Pre-GDP%2BQ2%2BFY27_SBI%2BResearch.pdf/fdb66d4c-54c2-155e-ad4b-da3a13e114ae?t=1794387761607": [
+    "Pre-GDP Q2 FY27",
+    "SBI Research, State Bank of India"
+   ],
+   "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025/jewellery": [
+    "Gold Demand Trends: Full Year 2025, Jewellery",
+    "World Gold Council"
+   ],
+   "https://rbi.org.in/SCRIPTS/BS_ViewMasDirections.aspx?id=13156": [
+    "Reserve Bank of India (Commercial Banks – Credit Facilities) Directions, 2025",
+    "Reserve Bank of India"
+   ],
+   "https://rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1079": [
+    "Annual Report, 2012–13",
+    "Reserve Bank of India"
+   ],
+   "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=99424": [
+    "Customs Duty on Articles of Jewellery and of Goldsmiths’ or Silversmiths’ Wares Revised from 10% to 15%, 17 September 2013",
+    "Press Information Bureau, Ministry of Finance"
+   ],
+   "https://rbi.org.in/scripts/NotificationUser.aspx?Id=7997&Mode=0": [
+    "Lending against Gold, Circular RBI/2012-13/509, 27 May 2013",
+    "Reserve Bank of India"
+   ],
+   "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=7695&Mode=0": [
+    "Bank Finance for Purchase of Gold, Circular RBI/2012-13/296, 19 November 2012",
+    "Reserve Bank of India"
+   ],
+   "https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx?ID=699": [
+    "Report of the Working Group to Study the Issues Related to Gold Imports and Gold Loans NBFCs in India, February 2013",
+    "Reserve Bank of India"
+   ],
+   "https://www.agloc.org/pdf/Rao_Committee_Report.pdf": [
+    "Report of the Working Group to Study the Issues Related to Gold Imports and Gold Loans NBFCs in India (K.U.B. Rao Committee), full text",
+    "Reserve Bank of India (text via AGLOC)"
+   ],
+   "https://dea.gov.in/schemes-services/gold-monetisation-scheme-2015": [
+    "Gold Monetisation Scheme, 2015",
+    "Department of Economic Affairs, Ministry of Finance"
+   ],
+   "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2115009&lang=2&reg=48": [
+    "Discontinuation of the Medium and Long Term Government Deposit Components of the Gold Monetisation Scheme, 25 March 2025",
+    "Press Information Bureau, Ministry of Finance"
+   ],
+   "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQGOLD25032025.pdf": [
+    "Gold Monetisation Scheme: Frequently Asked Questions, March 2025",
+    "Reserve Bank of India"
+   ],
+   "https://rbi.org.in/commonman/english/Scripts/Notification.aspx?Id=2003": [
+    "Sovereign Gold Bonds: Maximum Limit of Investment and Acceptance as Collateral, Clarification, 20 October 2016",
+    "Reserve Bank of India"
+   ],
+   "https://rbi.org.in/scripts/FS_FAQs.aspx?Id=110&fn=2": [
+    "Gold Monetisation Scheme, 2015: Frequently Asked Questions",
+    "Reserve Bank of India"
+   ],
+   "https://rbi.org.in/scripts/FS_Notification.aspx?Id=12859": [
+    "Reserve Bank of India (Lending Against Gold and Silver Collateral) Directions, 2025",
+    "Reserve Bank of India"
+   ],
+   "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12735": [
+    "Gold Loans: Irregular Practices Observed in Grant of Loans against Pledge of Gold Ornaments and Jewellery, 30 September 2024",
+    "Reserve Bank of India"
+   ]
+  }
  },
  {
   "slug": "sixteenth-percent-defence-licensing",
@@ -218,7 +458,41 @@ window.POSTS = [
    "The Government should also examine how manufacturers use the two routes, drawing on aggregate numbers of production intimations and capacity-revision applications, processing times and discussions with industry. That would show whether the uncertainty is mainly documentary or is producing avoidable applications, so that further changes can target demonstrated problems without disclosing sensitive production details.",
    "India has already allowed greater flexibility in ammunition production. Completing that reform means giving manufacturers a clear basis for accepting larger orders, while directing additional scrutiny to the changes that genuinely require it.",
    "The aim should be to make fuller use of approved factories without compromising the safeguards on which reliable domestic defence supply depends."
-  ]
+  ],
+  "src": {
+   "https://www.mha.gov.in/sites/default/files/2022-10/Notificationdated27102017regardingPowersconferredbysection44oftheArmsAct1959%5B1%5D.PDF": [
+    "Notification of 27 October 2017 Amending the Arms Rules, 2016",
+    "Ministry of Home Affairs"
+   ],
+   "https://www.mha.gov.in/sites/default/files/2022-10/notificationdated_18012022%5B1%5D.PDF": [
+    "Notification of 18 January 2022 Amending the Arms Rules, 2016",
+    "Ministry of Home Affairs"
+   ],
+   "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2273824": [
+    "Defence Production Soars to a Record Rs 1.78 Lakh Crore in Financial Year 2025-26, 17 June 2026",
+    "Press Information Bureau, Ministry of Defence"
+   ],
+   "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=110722": [
+    "Streamlining the Procedure for Grant of Industrial Licenses, 20 October 2014",
+    "Press Information Bureau, Ministry of Commerce and Industry"
+   ],
+   "https://www.indiacode.nic.in/bitstream/123456789/1398/1/A1959-54.pdf": [
+    "The Arms Act, 1959",
+    "India Code, Ministry of Law and Justice"
+   ],
+   "https://www.mha.gov.in/sites/default/files/2022-08/ArmsRuleNotification2016%5B1%5D.pdf": [
+    "The Arms Rules, 2016",
+    "Ministry of Home Affairs"
+   ],
+   "https://www.dpiit.gov.in/static/uploads/2026/03/863a5fef349d79a1bba316c4b51eaacb.pdf": [
+    "Annual Report, 2025–26",
+    "Department for Promotion of Industry and Internal Trade"
+   ],
+   "https://ndal-alis.gov.in/armslicence/": [
+    "National Database of Arms Licences: Arms Licence Issuance System",
+    "Ministry of Home Affairs"
+   ]
+  }
  },
  {
   "slug": "redefining-affordable-housing",
@@ -295,6 +569,44 @@ window.POSTS = [
    "A single national ₹45 lakh GST ceiling ignores large differences in land and construction costs across cities.",
    "Taxation, priority-sector lending and housing subsidies each define \"affordable\" differently.",
    "The proposed reform involves location-linked ceilings reviewed every three years, a graduated concession and reforms that expand housing supply."
-  ]
+  ],
+  "src": {
+   "https://gstcouncil.gov.in/sites/default/files/2024-02/faq-real-estate-sector.pdf": [
+    "Frequently Asked Questions on the Real Estate Sector",
+    "GST Council"
+   ],
+   "https://gstcouncil.gov.in/sites/default/files/2024-02/faq_ii_real-estate-sector.pdf": [
+    "Frequently Asked Questions on the Real Estate Sector, Part II",
+    "GST Council"
+   ],
+   "https://www.nhb.org.in/wp-content/uploads/2026/06/National-Press-Release-RESIDEX-Mar26.pdf": [
+    "RESIDEX: National Press Release for the Quarter Ending March 2026",
+    "National Housing Bank"
+   ],
+   "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12826": [
+    "Master Circular: Housing Finance for UCBs, 1 April 2025",
+    "Reserve Bank of India"
+   ],
+   "https://www.niti.gov.in/sites/default/files/2026-01/A_Comprehensive_Framework_to_Promote_Affordable_Housing.pdf": [
+    "A Comprehensive Framework to Promote Affordable Housing, January 2026",
+    "NITI Aayog"
+   ],
+   "https://pmay-urban.gov.in/uploads/guidelines/66ebafc0d7996-Operational-Guidelines-of-PMAY-U-2.pdf": [
+    "Operational Guidelines of Pradhan Mantri Awas Yojana – Urban 2.0",
+    "Ministry of Housing and Urban Affairs"
+   ],
+   "https://www.fortuneindia.com/real-estate/credai-seeks-affordable-housing-definition-based-on-size-not-price-expects-policy-framework-in-six-months/162515": [
+    "CREDAI Seeks Affordable Housing Definition Based on Size, Not Price",
+    "Fortune India"
+   ],
+   "https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf/b6240d88-c54c-d2b6-04ee-5703d0bcde4f": [
+    "The Income-tax Act, 2025",
+    "Income Tax Department, Ministry of Finance"
+   ],
+   "https://www.moneycontrol.com/news/business/real-estate/naredco-seeks-higher-home-loan-interest-deduction-settlement-commission-revival-in-budget-13786564.html": [
+    "NAREDCO Seeks Higher Home Loan Interest Deduction, Settlement Commission Revival in Budget",
+    "Moneycontrol"
+   ]
+  }
  }
 ];

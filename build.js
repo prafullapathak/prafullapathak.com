@@ -78,8 +78,9 @@ const ogImage = cover => {
   if (!cover) return SITE + '/og.jpg';
   if (/^https?:/.test(cover)) return cover;
   const c = String(cover).trim().replace(/^\//, '');
-  const jpg = c.replace(/\.(webp|png|jpe?g)$/i, '-og.jpg');
-  return SITE + '/' + (fs.existsSync(path.join(ROOT, jpg)) ? jpg : c);
+  /* a 1200 x 630 share image (1.91:1, the shape X, LinkedIn, Facebook and WhatsApp use), else the older 1200 x 750 one */
+  const share = c.replace(/\.(webp|png|jpe?g)$/i, '-share.jpg'), jpg = c.replace(/\.(webp|png|jpe?g)$/i, '-og.jpg');
+  return SITE + '/' + (fs.existsSync(path.join(ROOT, share)) ? share : fs.existsSync(path.join(ROOT, jpg)) ? jpg : c);
 };
 
 fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true });
@@ -98,9 +99,19 @@ for (const p of POSTS) {
              .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
              .replace(/<meta property="og:image:(width|height)" content="[^"]*">\n?/g, '');
   h = setTag(h, 'name', 'description', d);
-  for (const [k, v] of [['og:type', 'article'], ['og:title', t], ['og:description', d], ['og:url', url], ['og:image', img], ['og:image:alt', t],
-                        ['article:published_time', esc(p.date)], ['article:author', 'Prafulla Pathak']]) h = setTag(h, 'property', k, v);
-  for (const [k, v] of [['twitter:card', 'summary_large_image'], ['twitter:title', t], ['twitter:description', d], ['twitter:image', img]]) h = setTag(h, 'name', k, v);
+  const wide = /-share\.jpg$/.test(img), alt = esc(p.title + ': cover illustration for the essay by Prafulla Pathak');
+  for (const [k, v] of [['og:type', 'article'], ['og:title', t], ['og:description', d], ['og:url', url], ['og:image', img], ['og:image:secure_url', img],
+                        ['og:image:type', 'image/jpeg'], ['og:image:width', '1200'], ['og:image:height', wide ? '630' : '750'], ['og:image:alt', alt],
+                        ['og:locale', 'en_IN'], ['article:published_time', esc(p.date) + 'T08:00:00+05:30'], ['article:author', 'Prafulla Pathak'],
+                        ['article:section', 'The Fine Print']]) h = setTag(h, 'property', k, v);
+  /* structured data: search engines and some link previews read this to show the essay as an article */
+  const ldj = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.dek, image: [img], datePublished: p.date + 'T08:00:00+05:30',
+    author: { '@type': 'Person', name: 'Prafulla Pathak', url: SITE }, publisher: { '@type': 'Person', name: 'Prafulla Pathak', url: SITE },
+    mainEntityOfPage: url, isPartOf: { '@type': 'Blog', name: 'The Fine Print', url: SITE + '/blog' }, keywords: (p.tags || []).join(', ') };
+  h = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, '');
+  h = h.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ldj).replace(/</g, '\\u003c')}</script>\n</head>`);
+  for (const tg of (p.tags || [])) h = h.replace('</head>', `<meta property="article:tag" content="${esc(tg)}">\n</head>`);
+  for (const [k, v] of [['twitter:card', 'summary_large_image'], ['twitter:title', t], ['twitter:description', d], ['twitter:image', img], ['twitter:image:alt', alt], ['author', 'Prafulla Pathak']]) h = setTag(h, 'name', k, v);
   h = h.replace(/<body([^>]*)>/, `<body$1>\n<noscript><main style="max-width:680px;margin:0 auto;padding:110px 22px 48px;font:18px/1.7 Georgia,serif"><p><a href="/blog">The Fine Print</a> · ${fmt(p.date)} · Prafulla Pathak</p><h1>${t}</h1><p><em>${d}</em></p>\n${body}\n</main></noscript>`);
   fs.writeFileSync(path.join(OUT, 'blog', p.slug + '.html'), h);
 }

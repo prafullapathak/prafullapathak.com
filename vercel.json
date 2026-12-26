@@ -35,5 +35,12 @@
  ],
  "trailingSlash": false,
  "buildCommand": "node build.js",
- "outputDirectory": "public"
+ "outputDirectory": "public",
+ "redirects": [
+  {
+   "source": "/blog/diminishing-returns-solar-power",
+   "destination": "/blog/india-solar-bet",
+   "permanent": true
+  }
+ ]
 }
