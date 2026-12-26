@@ -62,6 +62,9 @@ if (fromFiles.length) {
   POSTS = [...bySlug.values()];
   fs.writeFileSync(path.join(OUT, 'posts.js'), '/* generated at deploy from posts.js + /posts */\nwindow.POSTS = ' + JSON.stringify(POSTS, null, 1) + ';\n');
 }
+/* phones download a ready-made PDF when one exists in /pdf */
+for (const p of POSTS) p.pdf = fs.existsSync(path.join(ROOT, 'pdf', p.slug + '.pdf'));
+fs.writeFileSync(path.join(OUT, 'posts.js'), '/* generated at deploy from posts.js + /posts */\nwindow.POSTS = ' + JSON.stringify(POSTS, null, 1) + ';\n');
 console.log(`Posts: ${POSTS.length} (${fromFiles.length} from /posts)`);
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
