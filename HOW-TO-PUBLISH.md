@@ -46,3 +46,10 @@ prafullapathak.com/blog/india-needs-faster-ports (made from the title).
 Finished essays that are not yet live are kept in `drafts.js`. That file is
 never copied to the live site. To publish one, move its whole block from
 `drafts.js` to the top of the list in `posts.js`, set its date, and upload both files.
+
+## PDFs on phones
+Phones and in-app browsers (X, LinkedIn, WhatsApp) cannot print a page, so
+"Download PDF" on a phone gives them a ready-made file from the `pdf` folder,
+named after the essay's address (e.g. pdf/duty-drawback-1989-rule.pdf).
+A new essay without one still works: phones fall back to the browser's own
+print-to-PDF. Ask for a PDF to be made whenever you publish or edit an essay.

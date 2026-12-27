@@ -36,7 +36,7 @@ window.POSTS = [
    "Customs",
    "Exports"
   ],
-  "cover": "covers/duty-drawback.webp",
+  "cover": "covers/drawback.webp",
   "stats": [
    {
     "v": "80%",
