@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Prafulla Pathak</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#141A22">
+<meta name="theme-color" content="#101824">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <script>(function(){try{var s=localStorage.getItem('pp-light');var l=s===null?matchMedia('(prefers-color-scheme: light)').matches:s==='1';if(l)document.documentElement.classList.add('light')}catch(e){}})()</script>
@@ -13,8 +13,8 @@
 @font-face{font-family:"Fraunces";src:url(/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Fraunces";src:url(/fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Hanken";src:url(/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#171D25;--text:#EDF0F4;--muted:#A2ABB7;--acc:#F2A88A;--line:rgba(237,240,244,.14)}
-html.light{--bg:#DDE3EB;--text:#171D25;--muted:#56606E;--acc:#8B2635;--line:rgba(23,29,37,.14)}
+:root{--bg:#121A25;--text:#EEF2F8;--muted:#9FAABA;--acc:#F2A88A;--line:rgba(238,242,248,.14)}
+html.light{--bg:#EAF0F6;--text:#121A25;--muted:#56606E;--acc:#8B2635;--line:rgba(18,26,37,.14)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
 body{min-height:100vh;display:grid;place-items:center;padding:32px 22px;font:400 16px/1.6 Hanken,system-ui,sans-serif}
@@ -29,8 +29,24 @@ nav{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 nav a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:500;font-size:15px;transition:border-color .25s,color .25s}
 nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
 </style>
-</head>
-<body>
+<style id="mistglow">body{isolation:isolate}
+.mist{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.mist i{position:absolute;display:block;border-radius:50%;width:70vmax;height:70vmax;will-change:transform;animation:mg1 46s ease-in-out infinite alternate}
+.mist i:nth-child(1){top:-30vmax;right:-22vmax;background:radial-gradient(closest-side,rgba(64,102,168,.34),rgba(64,102,168,0))}
+.mist i:nth-child(2){bottom:-34vmax;left:-26vmax;background:radial-gradient(closest-side,rgba(92,70,146,.30),rgba(92,70,146,0));animation-name:mg2;animation-duration:58s}
+.mist i:nth-child(3){top:38%;left:42%;width:46vmax;height:46vmax;background:radial-gradient(closest-side,rgba(150,76,92,.20),rgba(150,76,92,0));animation-name:mg3;animation-duration:64s}
+html.light .mist i:nth-child(1){background:radial-gradient(closest-side,rgba(150,186,232,.55),rgba(150,186,232,0))}
+html.light .mist i:nth-child(2){background:radial-gradient(closest-side,rgba(206,186,232,.50),rgba(206,186,232,0))}
+html.light .mist i:nth-child(3){background:radial-gradient(closest-side,rgba(246,200,182,.42),rgba(246,200,182,0))}
+@keyframes mg1{to{transform:translate3d(-14vmax,12vmax,0) scale(1.12)}}
+@keyframes mg2{to{transform:translate3d(16vmax,-10vmax,0) scale(1.1)}}
+@keyframes mg3{0%{transform:translate3d(-10vmax,-8vmax,0)}100%{transform:translate3d(8vmax,10vmax,0) scale(1.18)}}
+@media (max-width:700px){.mist i{width:95vmax;height:95vmax}.mist i:nth-child(1){top:-38vmax;right:-45vmax}.mist i:nth-child(2){bottom:-40vmax;left:-50vmax}.mist i:nth-child(3){width:70vmax;height:70vmax;left:10%;top:30%}
+.mist{opacity:1.0}.mist i{filter:saturate(1.25)}.mist i:nth-child(1){background:radial-gradient(closest-side,rgba(70,112,186,.46),rgba(70,112,186,0))}.mist i:nth-child(2){background:radial-gradient(closest-side,rgba(104,78,164,.40),rgba(104,78,164,0))}.mist i:nth-child(3){background:radial-gradient(closest-side,rgba(168,84,102,.28),rgba(168,84,102,0))}
+html.light .mist i:nth-child(1){background:radial-gradient(closest-side,rgba(132,174,230,.66),rgba(132,174,230,0))}html.light .mist i:nth-child(2){background:radial-gradient(closest-side,rgba(196,170,230,.60),rgba(196,170,230,0))}html.light .mist i:nth-child(3){background:radial-gradient(closest-side,rgba(244,186,164,.52),rgba(244,186,164,0))}}
+@media (prefers-reduced-motion:reduce){.mist i{animation:none}}
+@media print{.mist{display:none}}</style></head>
+<body><div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
 <p class="k">Error 404</p>
 <h1>Not in the <em>fine print</em><b>*</b></h1>
