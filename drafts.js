@@ -9,6 +9,7 @@
 window.DRAFTS = [
  {
   "slug": "india-solar-bet",
+  "topic": "Energy",
   "title": "Is India Making the Most of Its Solar Bet?",
   "date": "2026-12-27",
   "dek": "India has become remarkably good at generating inexpensive solar electricity. With installed capacity crossing 180 GW, the economics of putting that electricity to productive use deserve closer attention.",
@@ -323,6 +324,7 @@ window.DRAFTS = [
  },
  {
   "slug": "recycle-industrial-land",
+  "topic": "Urban development",
   "title": "India Should Recycle Its Industrial Land",
   "date": "2026-12-13",
   "dek": "Industrial policy should manage the productive life of land after allotment, not only create new parks.",

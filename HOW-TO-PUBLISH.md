@@ -53,3 +53,15 @@ Phones and in-app browsers (X, LinkedIn, WhatsApp) cannot print a page, so
 named after the essay's address (e.g. pdf/duty-drawback-1989-rule.pdf).
 A new essay without one still works: phones fall back to the browser's own
 print-to-PDF. Ask for a PDF to be made whenever you publish or edit an essay.
+
+## Newsletter, replies, RSS, chart downloads and topics
+
+- **Email sign-up.** Each essay ends with a sign-up box, and the blog page has one too. Until a newsletter exists, a sign-up arrives as an email to contact@prafullapathak.com. To connect a free Substack newsletter, open `blog.html`, find `window.NEWS=''` and put the Substack name between the quotes (for thefineprint.substack.com, write `window.NEWS='thefineprint'`).
+- **Reply.** The "Write a reply" button opens an email to contact@prafullapathak.com with the essay's title as the subject.
+- **RSS.** The feed at prafullapathak.com/feed.xml updates by itself whenever an essay is published.
+- **Chart downloads.** Chart images live in the `figs` folder as `<slug>-1.png`, `-2.png` and so on. An essay with no images there simply shows no "Save chart" buttons.
+- **Topics.** Give each essay one broad `topic` in posts.js (for example Trade, Finance, Defence, Urban development, Energy). The blog page lists the topics, and prafullapathak.com/blog?topic=trade opens one topic directly.
+
+## Research (working papers and reports)
+
+The Research section on the home page is in `index.html`, under `<!-- RESEARCH -->`. The cover image goes in the `research` folder as `research/sbr-wp-01-2026.jpg`. NFPRC's website doesn't let other sites show its images, so each cover has to be saved here. Until a cover is there, a plain green cover with the title is shown instead.

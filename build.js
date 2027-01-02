@@ -64,6 +64,8 @@ if (fromFiles.length) {
 }
 /* phones download a ready-made PDF when one exists in /pdf */
 for (const p of POSTS) p.pdf = fs.existsSync(path.join(ROOT, 'pdf', p.slug + '.pdf'));
+/* charts that readers can save: figs/<slug>-1.png, -2.png ... made by the chart script */
+for (const p of POSTS) { let n = 0; while (fs.existsSync(path.join(ROOT, 'figs', `${p.slug}-${n + 1}.png`))) n++; p.figs = n; }
 fs.writeFileSync(path.join(OUT, 'posts.js'), '/* generated at deploy from posts.js + /posts */\nwindow.POSTS = ' + JSON.stringify(POSTS, null, 1) + ';\n');
 console.log(`Posts: ${POSTS.length} (${fromFiles.length} from /posts)`);
 
@@ -127,6 +129,23 @@ for (const [u, pr] of pages) xml += `  <url><loc>${SITE}/${u}</loc><lastmod>${to
 for (const p of POSTS) xml += `  <url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${esc(p.date)}</lastmod><priority>0.7</priority></url>\n`;
 xml += '</urlset>\n';
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), xml);
+/* RSS feed of published essays at /feed.xml, for feed readers and aggregators */
+{
+  const NOW = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+  const pub = POSTS.filter(p => !p.publishOn || String(p.publishOn) <= NOW).filter(p => String(p.date) <= NOW)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const rfc = d => new Date(String(d) + 'T08:00:00+05:30').toUTCString();
+  const img = c => { if (!c) return ''; const b = c.replace(/\.(webp|png|jpe?g)$/i, ''); for (const s of ['-share.jpg', '-og.jpg']) if (fs.existsSync(path.join(ROOT, b + s))) return `${SITE}/${b}${s}`; return ''; };
+  let r = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">\n<channel>\n<title>The Fine Print · Prafulla Pathak</title>\n<link>${SITE}/blog</link>\n<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n<description>Notes on policy, institutions and how things actually work.</description>\n<language>en-in</language>\n`;
+  if (pub[0]) r += `<lastBuildDate>${rfc(pub[0].date)}</lastBuildDate>\n`;
+  for (const p of pub) {
+    const u = `${SITE}/blog/${p.slug}`, im = img(p.cover);
+    r += `<item>\n<title>${esc(p.title)}</title>\n<link>${u}</link>\n<guid isPermaLink="true">${u}</guid>\n<pubDate>${rfc(p.date)}</pubDate>\n<author>contact@prafullapathak.com (Prafulla Pathak)</author>\n${p.topic ? `<category>${esc(p.topic)}</category>\n` : ''}<description>${esc(p.dek || '')}</description>\n${im ? `<media:content url="${im}" medium="image" type="image/jpeg"/>\n` : ''}</item>\n`;
+  }
+  r += '</channel>\n</rss>\n';
+  fs.writeFileSync(path.join(OUT, 'feed.xml'), r);
+}
+
 
 
 /* stamp this deploy onto key file links so browsers always fetch the newest copy */
